@@ -2,13 +2,13 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>&lt;no title&gt; &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+    <title>Modeling &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
   
   
@@ -28,38 +28,44 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '06-modeling';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="State-space representation" href="07-state-space.html" />
+    <link rel="prev" title="System response properties" href="05-system-properties.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -122,8 +128,6 @@
       
       
       
-        
-      
       <div class="bd-sidebar-primary bd-sidebar">
         
 
@@ -179,15 +183,17 @@
                 </a>
             </li>
         </ul>
-        <ul class="nav bd-sidenav">
+        <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -373,7 +379,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1><no title></h1>
+    <h1>Modeling</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -382,9 +388,37 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="simple visible nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-physical-system-to-an-equation-of-motion">From a physical system to an equation of motion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measuring-motion-from-static-equilibrium">Measuring motion from static equilibrium</a></li>
 </ul>
-
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-forces-and-damping">Restoring forces and damping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-springs-and-rotational-stiffness">Linear springs and rotational stiffness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viscous-damping">Viscous damping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-stiffness-and-simplified-mechanical-models">Equivalent stiffness and simplified mechanical models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-elastic-structure-can-act-like-a-spring">An elastic structure can act like a spring</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#springs-in-parallel-and-series">Springs in parallel and series</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-angle-approximations-and-linearization">Small-angle approximations and linearization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-a-coupled-flywheelmass-system">Worked example: A coupled flywheel–mass system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relate-the-spring-deformations-to-the-coordinates">Relate the spring deformations to the coordinates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-the-rotational-and-translational-balances">Apply the rotational and translational balances</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtain-the-force-to-displacement-transfer-function">Obtain the force-to-displacement transfer function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-a-quarter-car-suspension">Worked example: A quarter-car suspension</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-the-forces-using-relative-motion">Write the forces using relative motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eliminate-the-wheel-displacement-in-the-laplace-domain">Eliminate the wheel displacement in the Laplace domain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-check-the-model">Interpret and check the model</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a></li>
+</ul>
             </nav>
         </div>
     </div>
@@ -395,7 +429,423 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  
+  <section class="tex2jax_ignore mathjax_ignore" id="modeling">
+<h1>Modeling<a class="headerlink" href="#modeling" title="Link to this heading">#</a></h1>
+<p>In the preceding chapters, we used differential equations and transfer functions to predict system responses. We now turn to an earlier step in that process: <strong>constructing the model from the physical system</strong>. A transfer function is useful only if the underlying equations capture the forces, motion, and assumptions relevant to the engineering question.</p>
+<p>This chapter focuses on mechanical systems with translational and rotational motion. We will model inertia, elasticity, and damping; simplify combinations of mechanical elements; and use small-angle approximations to obtain linear equations. Two worked examples then connect the physical model to a transfer function: a coupled flywheel–mass system and a quarter-car suspension.</p>
+<!-- Adapted from AA312.Winter.2026/lectures/module_01.pdf, pages 64–79. The slides use c for damping; this chapter uses b to match the preceding chapters. Diagrams are redrawn for this book. -->
+<section id="from-a-physical-system-to-an-equation-of-motion">
+<h2>From a physical system to an equation of motion<a class="headerlink" href="#from-a-physical-system-to-an-equation-of-motion" title="Link to this heading">#</a></h2>
+<p>A mechanical model usually combines four ingredients: <strong>inertia</strong>, which resists acceleration; <strong>restoring forces</strong>, which tend to return the system toward equilibrium; <strong>damping forces</strong>, which dissipate energy; and <strong>applied forces or torques</strong>, which excite the motion. Newton’s laws connect these ingredients:</p>
+<div class="math notranslate nohighlight">
+\[\sum F=m\ddot{x},
+\qquad
+\sum M_O=I_O\ddot{\theta}.\]</div>
+<p>The first equation describes translation along a chosen axis. The second describes planar rotation about a fixed axis through <span class="math notranslate nohighlight">\(O\)</span>, with moment of inertia <span class="math notranslate nohighlight">\(I_O\)</span> about that axis. Forces and moments must be summed with a consistent sign convention.</p>
+<p>A useful modeling procedure is:</p>
+<ol class="arabic simple">
+<li><p><strong>Define the objective.</strong> Identify the prescribed input and the quantity you want to predict. An input might be a force, a torque, or the motion of a support.</p></li>
+<li><p><strong>Choose coordinates and reference positions.</strong> Specify the positive direction of each displacement or angle and decide whether the coordinates are measured from an undeformed configuration or from static equilibrium.</p></li>
+<li><p><strong>State the assumptions.</strong> For example, specify whether a support is fixed, a connection is rigid, a beam’s mass is negligible, or motion is restricted to small deflections.</p></li>
+<li><p><strong>Draw a free-body diagram for each moving body.</strong> Include the forces or torques acting on that body. Forces between two bodies appear with opposite directions on their respective diagrams.</p></li>
+<li><p><strong>Relate forces to motion.</strong> Express spring deformations, relative velocities, and geometric constraints in terms of the chosen coordinates, then apply Newton’s laws.</p></li>
+<li><p><strong>Check and use the equations.</strong> Check units, signs, and simple limiting cases. If the equations are LTI, take the Laplace transform with zero initial state and solve for the desired output-to-input ratio.</p></li>
+</ol>
+<section id="measuring-motion-from-static-equilibrium">
+<h3>Measuring motion from static equilibrium<a class="headerlink" href="#measuring-motion-from-static-equilibrium" title="Link to this heading">#</a></h3>
+<p>Gravity need not appear explicitly in every equation of motion. If we measure displacement from <strong>static equilibrium</strong>, the constant forces that balance there cancel when we write the equation for deviations from that position.</p>
+<div class="example admonition" id="ch6-vertical-equilibrium">
+<p class="admonition-title">Example: A vertical mass and spring</p>
+<p>A mass <span class="math notranslate nohighlight">\(m\)</span> hangs from a vertical spring with stiffness <span class="math notranslate nohighlight">\(k\)</span>. Let <span class="math notranslate nohighlight">\(q(t)\)</span> be the spring’s extension from its unstretched length, positive downward, and let <span class="math notranslate nohighlight">\(u(t)\)</span> be an additional downward force. The equation of motion is</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{q}=mg-kq+u(t).\]</div>
+<p>With no additional force, the equilibrium extension is <span class="math notranslate nohighlight">\(q_{\mathrm{eq}}=mg/k\)</span>. Define the displacement from this equilibrium as <span class="math notranslate nohighlight">\(x(t)=q(t)-q_{\mathrm{eq}}\)</span>. Since <span class="math notranslate nohighlight">\(q_{\mathrm{eq}}\)</span> is constant,</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}=mg-k\left(x+\frac{mg}{k}\right)+u(t)
+\quad\Longrightarrow\quad
+m\ddot{x}+kx=u(t).\]</div>
+<p>Gravity has shifted the equilibrium position, but it has not changed the stiffness of this linear spring model. It was included in the force balance and then canceled; it was not neglected.</p>
+</div>
+<p>This cancellation applies to constant forces balanced at equilibrium. A force or torque that changes with the configuration can still affect the dynamics, as we will see for a pendulum.</p>
+</section>
+</section>
+<section id="restoring-forces-and-damping">
+<h2>Restoring forces and damping<a class="headerlink" href="#restoring-forces-and-damping" title="Link to this heading">#</a></h2>
+<section id="linear-springs-and-rotational-stiffness">
+<h3>Linear springs and rotational stiffness<a class="headerlink" href="#linear-springs-and-rotational-stiffness" title="Link to this heading">#</a></h3>
+<p>For a spring attached to a fixed support, a displacement <span class="math notranslate nohighlight">\(x\)</span> from the reference equilibrium gives the incremental restoring force</p>
+<div class="math notranslate nohighlight">
+\[F_{\mathrm{spring}}=-kx,
+\qquad k&gt;0.\]</div>
+<p>The minus sign means that the force opposes the displacement. If the spring connects two moving bodies, its deformation depends on their <strong>relative displacement</strong>. For coordinates <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> measured in the same positive direction, the force on body 2 is</p>
+<div class="math notranslate nohighlight">
+\[F_{\mathrm{spring},2}=-k(x_2-x_1),\]</div>
+<p>and the force on body 1 is equal and opposite. A spring does not resist a common translation of both ends: if <span class="math notranslate nohighlight">\(x_1=x_2\)</span>, its deformation does not change.</p>
+<figure class="align-center" id="fig-ch6-spring-two-masses">
+<a class="reference internal image-reference" href="_images/modeling-spring-two-masses.svg"><img alt="Two masses m1 and m2 are connected by one spring k. Both displacements are measured to the right from separate equilibrium reference positions. For the illustrated case x2 greater than x1, the spring pulls mass 1 rightward and mass 2 leftward with equal magnitudes k times x2 minus x1." src="_images/modeling-spring-two-masses.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 11 </span><span class="caption-text">A spring connecting two moving masses responds to the relative displacement <span class="math notranslate nohighlight">\(x_2-x_1\)</span>. Both coordinates are measured from equilibrium in the same positive direction. In the illustrated case, <span class="math notranslate nohighlight">\(x_2&gt;x_1\)</span>, so the incremental forces pull the masses toward each other: <span class="math notranslate nohighlight">\(F_1=k(x_2-x_1)\)</span> and <span class="math notranslate nohighlight">\(F_2=-k(x_2-x_1)\)</span>.</span><a class="headerlink" href="#fig-ch6-spring-two-masses" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A <strong>torsional spring</strong> provides a restoring torque rather than a force:</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{spring}}=-k_\theta\theta.\]</div>
+<p><a class="reference internal" href="#fig-ch6-linear-torsional-springs"><span class="std std-numref">Fig. 12</span></a> compares the two spring models. In each case, a positive displacement produces a restoring action in the negative direction.</p>
+<figure class="align-center" id="fig-ch6-linear-torsional-springs">
+<a class="reference internal image-reference" href="_images/modeling-linear-torsional-springs.svg"><img alt="A linear spring connects a fixed wall to a body displaced to the right from equilibrium, with its restoring force pointing left. A torsional spring connects a fixed support to a rotating body; positive angle is counterclockwise, while the restoring torque is clockwise. Dashed references mark zero displacement and zero angle." src="_images/modeling-linear-torsional-springs.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Linear and torsional springs. Left: a positive extension <span class="math notranslate nohighlight">\(x\)</span> gives <span class="math notranslate nohighlight">\(F_{\mathrm{spring}}=-kx\)</span>. Right: a positive counterclockwise angle <span class="math notranslate nohighlight">\(\theta\)</span> gives the clockwise restoring torque <span class="math notranslate nohighlight">\(M_{\mathrm{spring}}=-k_\theta\theta\)</span>. The spring force or torque reverses direction when the displacement or angle changes sign.</span><a class="headerlink" href="#fig-ch6-linear-torsional-springs" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Translational stiffness <span class="math notranslate nohighlight">\(k\)</span> has units of N/m, while torsional stiffness <span class="math notranslate nohighlight">\(k_\theta\)</span> has units of N·m/rad. A translational spring can also generate a restoring torque through a lever arm. If its extension is approximately <span class="math notranslate nohighlight">\(R\theta\)</span> and its force acts tangentially at radius <span class="math notranslate nohighlight">\(R\)</span>, its restoring torque is approximately <span class="math notranslate nohighlight">\(-kR^2\theta\)</span>. One factor of <span class="math notranslate nohighlight">\(R\)</span> comes from the extension and the other from the moment arm.</p>
+<figure class="align-center" id="fig-ch6-spring-rotating-arm">
+<a class="reference internal image-reference" href="_images/modeling-spring-rotating-arm.svg"><img alt="A rigid arm of length R pivots at one end and connects to a translational spring at its tip, with the other spring end anchored below. The spring is unstretched when the arm is horizontal. A small counterclockwise rotation raises the tip and extends the spring by approximately R theta. The first-order moment diagram shows a downward restoring force with moment arm R, giving a clockwise torque approximately minus k R squared theta." src="_images/modeling-spring-rotating-arm.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">A translational spring acting through a rotational arm. The spring is unstretched in the horizontal reference configuration. For a small positive rotation, the extension is <span class="math notranslate nohighlight">\(x\approx R\theta\)</span>. To first order, the spring force is vertical and its moment arm is <span class="math notranslate nohighlight">\(R\)</span>, giving <span class="math notranslate nohighlight">\(M_{\mathrm{spring}}\approx-kR^2\theta\)</span> and an equivalent angular stiffness <span class="math notranslate nohighlight">\(k_{\theta,\mathrm{eq}}=kR^2\)</span>. Only the spring’s contribution to the moment balance is shown.</span><a class="headerlink" href="#fig-ch6-spring-rotating-arm" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="viscous-damping">
+<h3>Viscous damping<a class="headerlink" href="#viscous-damping" title="Link to this heading">#</a></h3>
+<p>An ideal <strong>viscous damper</strong> produces a force proportional to relative velocity. For a damper connected to a fixed support,</p>
+<div class="math notranslate nohighlight">
+\[F_{\mathrm{damper}}=-b\dot{x},
+\qquad b\geq0.\]</div>
+<p>For a damper between two moving bodies, the force on body 2 is</p>
+<div class="math notranslate nohighlight">
+\[F_{\mathrm{damper},2}=-b(\dot{x}_2-\dot{x}_1).\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(b\)</span> has units of N·s/m. A rotational viscous damper similarly gives <span class="math notranslate nohighlight">\(M_{\mathrm{damper}}=-b_\theta\dot{\theta}\)</span>, where <span class="math notranslate nohighlight">\(b_\theta\)</span> has units of N·m·s/rad. Unlike a spring, a viscous damper produces no force when its ends have the same velocity, even if their relative displacement is nonzero.</p>
+<p>For a damper with one end fixed, its instantaneous power delivered to the moving body is <span class="math notranslate nohighlight">\(F_{\mathrm{damper}}\dot{x}=-b\dot{x}^2\leq0\)</span>: it removes mechanical energy. Linear viscous damping is an approximation, however. Dry friction and high-speed aerodynamic drag generally require different force laws and can lead to nonlinear models.</p>
+<p>Combining a fixed spring and damper with a translating mass gives the familiar model</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}+b\dot{x}+kx=u(t).\]</div>
+<p>The same force laws will appear in larger systems, but the displacement and velocity entering each element must be measured between its two ends.</p>
+</section>
+</section>
+<section id="equivalent-stiffness-and-simplified-mechanical-models">
+<h2>Equivalent stiffness and simplified mechanical models<a class="headerlink" href="#equivalent-stiffness-and-simplified-mechanical-models" title="Link to this heading">#</a></h2>
+<section id="an-elastic-structure-can-act-like-a-spring">
+<h3>An elastic structure can act like a spring<a class="headerlink" href="#an-elastic-structure-can-act-like-a-spring" title="Link to this heading">#</a></h3>
+<p>Not every restoring force comes from a coil spring. A beam, rod, cable, or other elastic structure can sometimes be replaced by an <strong>equivalent spring</strong> at the location where it connects to the rest of the system. If a small static force <span class="math notranslate nohighlight">\(F\)</span> causes a displacement <span class="math notranslate nohighlight">\(x\)</span> at that location, the equivalent stiffness is <span class="math notranslate nohighlight">\(k_{\mathrm{eq}}=F/x\)</span>.</p>
+<figure class="align-center" id="fig-ch6-equivalent-beam">
+<a class="reference internal image-reference" href="_images/modeling-equivalent-beam.svg"><img alt="A cantilever beam with a tip mass bends under a downward force. An equivalent vertical spring and mass represent the same tip displacement and static stiffness, with k equivalent equal to 3 E I b divided by L cubed." src="_images/modeling-equivalent-beam.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">A flexible beam can supply the restoring force in a lumped mass–spring model. For the tip-loaded cantilever shown, <span class="math notranslate nohighlight">\(k_{\mathrm{eq}}=3EI_b/L^3\)</span>, assuming small deflections and negligible beam inertia relative to the attached mass.</span><a class="headerlink" href="#fig-ch6-equivalent-beam" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The table below gives several useful static stiffnesses for uniform, linearly elastic members. Here, <span class="math notranslate nohighlight">\(E\)</span> is Young’s modulus, <span class="math notranslate nohighlight">\(A\)</span> is cross-sectional area, <span class="math notranslate nohighlight">\(L\)</span> is length, and <span class="math notranslate nohighlight">\(I_b\)</span> is the <strong>second moment of area</strong> of the beam’s cross section. The subscript distinguishes <span class="math notranslate nohighlight">\(I_b\)</span>, with units of m<span class="math notranslate nohighlight">\(^4\)</span>, from a body’s mass moment of inertia, with units of kg·m<span class="math notranslate nohighlight">\(^2\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Member and loading</p></th>
+<th class="head text-left"><p>Displacement used in <span class="math notranslate nohighlight">\(F/x\)</span></p></th>
+<th class="head text-left"><p>Equivalent stiffness</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Axially loaded bar, one end fixed</p></td>
+<td class="text-left"><p>Axial displacement of the loaded end</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(EA/L\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Cantilever beam, transverse force at its free end</p></td>
+<td class="text-left"><p>Transverse tip deflection</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(3EI_b/L^3\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Simply supported beam, transverse force at midspan</p></td>
+<td class="text-left"><p>Midspan deflection</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(48EI_b/L^3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Beam fixed at both ends, transverse force at midspan</p></td>
+<td class="text-left"><p>Midspan deflection</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(192EI_b/L^3\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Beam fixed at one end and guided at the other, transverse end force</p></td>
+<td class="text-left"><p>Guided-end displacement, with end rotation prevented</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(12EI_b/L^3\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bending formulas use small-deflection Euler–Bernoulli beam theory. Their different numerical factors reflect the different supports and loading locations: the same material and cross section do not imply the same stiffness.</p>
+<p>Replacing the member by a <strong>massless</strong> spring also neglects its distributed inertia. This can be appropriate when an attached mass dominates and the frequencies of interest are well below the member’s own natural frequencies. If the member’s inertia matters, its static stiffness alone is not a complete dynamic model.</p>
+</section>
+<section id="springs-in-parallel-and-series">
+<h3>Springs in parallel and series<a class="headerlink" href="#springs-in-parallel-and-series" title="Link to this heading">#</a></h3>
+<p>Spring combinations are determined by <strong>motion and force compatibility</strong>, not simply by how the drawing looks.</p>
+<p>For springs in <strong>parallel</strong>, both ends share the same relative displacement <span class="math notranslate nohighlight">\(x\)</span>. Their forces add:</p>
+<div class="math notranslate nohighlight">
+\[F=k_1x+k_2x=(k_1+k_2)x,
+\qquad k_{\mathrm{eq}}=k_1+k_2.\]</div>
+<p>For springs in <strong>series</strong>, a massless intermediate junction transmits the same force <span class="math notranslate nohighlight">\(F\)</span> through both springs, while their extensions add:</p>
+<div class="math notranslate nohighlight">
+\[x=\frac{F}{k_1}+\frac{F}{k_2},
+\qquad
+\frac{1}{k_{\mathrm{eq}}}=\frac{1}{k_1}+\frac{1}{k_2}.\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(k_{\mathrm{eq}}=k_1k_2/(k_1+k_2)\)</span>. The massless-junction assumption matters: a moving mass between the springs needs its own force balance and cannot generally be eliminated by this static combination.</p>
+<figure class="align-center" id="fig-ch6-spring-networks">
+<a class="reference internal image-reference" href="_images/modeling-spring-networks.svg"><img alt="Parallel, series, and mixed spring networks connect a fixed support to an applied force through massless junctions. The mixed network has springs k1 and k3 in parallel, followed by spring k2 in series." src="_images/modeling-spring-networks.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Equivalent spring networks. Parallel elements share a displacement; series elements transmit the same force through a massless junction. The bars in the diagram are rigid and massless.</span><a class="headerlink" href="#fig-ch6-spring-networks" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Networks containing only ideal viscous dampers have analogous rules: parallel damping coefficients add, and series coefficients combine through their reciprocals. An arbitrary mixed spring–damper network, however, must be analyzed using its actual relative motions and force balances.</p>
+<div class="example admonition" id="ch6-beam-spring-series">
+<p class="admonition-title">Example: A beam and spring supporting a mass</p>
+<p>A cantilever beam supplies an equivalent stiffness <span class="math notranslate nohighlight">\(k_1=3EI_b/L^3\)</span>. Its tip connects through a spring <span class="math notranslate nohighlight">\(k_2\)</span> to a mass <span class="math notranslate nohighlight">\(m\)</span>. Neglect the beam’s inertia and measure the mass displacement from static equilibrium.</p>
+<p>The mass’s displacement is the sum of the beam-tip deflection and the extension of <span class="math notranslate nohighlight">\(k_2\)</span>. The same incremental force passes through both, so they act in series:</p>
+<div class="math notranslate nohighlight">
+\[k_{\mathrm{eq}}=\left(\frac{1}{k_1}+\frac{1}{k_2}\right)^{-1},
+\qquad
+m\ddot{x}+k_{\mathrm{eq}}x=u(t).\]</div>
+<p>The undamped natural frequency is <span class="math notranslate nohighlight">\(\omega_n=\sqrt{k_{\mathrm{eq}}/m}\)</span>. Either compliant element can lower this frequency; using only the stiffer element would overestimate the effective stiffness.</p>
+<p>If an additional spring <span class="math notranslate nohighlight">\(k_3\)</span> connects the beam tip directly to a fixed support, it acts in parallel with <span class="math notranslate nohighlight">\(k_1\)</span>. This pair is then in series with <span class="math notranslate nohighlight">\(k_2\)</span>, giving</p>
+<div class="math notranslate nohighlight">
+\[k_{\mathrm{eq}}=
+\left(\frac{1}{k_1+k_3}+\frac{1}{k_2}\right)^{-1}.\]</div>
+<p>For example, if all three stiffnesses equal <span class="math notranslate nohighlight">\(k_0\)</span>, then <span class="math notranslate nohighlight">\(k_{\mathrm{eq}}=2k_0/3\)</span>.</p>
+</div>
+</section>
+</section>
+<section id="small-angle-approximations-and-linearization">
+<h2>Small-angle approximations and linearization<a class="headerlink" href="#small-angle-approximations-and-linearization" title="Link to this heading">#</a></h2>
+<p>Physical force laws can depend nonlinearly on the coordinates. We can often obtain a useful linear model by describing <strong>small deviations from an equilibrium</strong> and retaining only first-order terms.</p>
+<p>Consider a pendulum with a fixed pivot, moment of inertia <span class="math notranslate nohighlight">\(I\)</span> about the pivot, and mass <span class="math notranslate nohighlight">\(m\)</span> whose center of mass is a distance <span class="math notranslate nohighlight">\(\ell\)</span> from the pivot. A torsional spring and, optionally, a rotational viscous damper act at the pivot. Let <span class="math notranslate nohighlight">\(\theta\)</span> be measured from the hanging equilibrium and let the applied torque <span class="math notranslate nohighlight">\(\tau(t)\)</span> be positive in the direction of increasing <span class="math notranslate nohighlight">\(\theta\)</span>.</p>
+<figure class="align-center" id="fig-ch6-pendulum">
+<a class="reference internal image-reference" href="_images/modeling-pendulum.svg"><img alt="A pendulum swings about a fixed pivot with a torsional spring. Angle theta is measured counterclockwise from downward vertical. Applied torque tau is positive counterclockwise, and gravity acts downward at the mass." src="_images/modeling-pendulum.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 16 </span><span class="caption-text">The gravitational moment depends on the pendulum angle. A rotational damper, if present, adds the torque <span class="math notranslate nohighlight">\(-b_\theta\dot{\theta}\)</span> to the model shown.</span><a class="headerlink" href="#fig-ch6-pendulum" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Gravity acts with a perpendicular moment arm <span class="math notranslate nohighlight">\(\ell\sin\theta\)</span>, so the rotational equation is</p>
+<div class="math notranslate nohighlight">
+\[I\ddot{\theta}+b_\theta\dot{\theta}
++k_\theta\theta+mg\ell\sin\theta=\tau(t).\]</div>
+<p>The term <span class="math notranslate nohighlight">\(\sin\theta\)</span> makes this equation nonlinear. For small angles <strong>measured in radians</strong>, the Taylor expansions give</p>
+<div class="math notranslate nohighlight">
+\[\sin\theta=\theta-\frac{\theta^3}{6}+\cdots\approx\theta,
+\qquad
+\cos\theta=1-\frac{\theta^2}{2}+\cdots\approx1.\]</div>
+<p>Retaining the first-order terms in the equation of motion yields</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch6-linear-pendulum">
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq-ch6-linear-pendulum" title="Link to this equation">#</a></span>\[I\ddot{\theta}+b_\theta\dot{\theta}
++(k_\theta+mg\ell)\theta=\tau(t).\]</div>
+<p>Unlike the constant gravity force in the vertical spring example, the gravitational torque changes with the configuration. Its linear contribution <span class="math notranslate nohighlight">\(mg\ell\theta\)</span> therefore remains and supplies an additional restoring stiffness about the hanging equilibrium.</p>
+<p>With constant parameters, the approximate dynamics are LTI. Their natural frequency and damping ratio are</p>
+<div class="math notranslate nohighlight">
+\[\omega_n=\sqrt{\frac{k_\theta+mg\ell}{I}},
+\qquad
+\zeta=\frac{b_\theta}{2\sqrt{I(k_\theta+mg\ell)}}.\]</div>
+<p>For a point mass on a massless rod, <span class="math notranslate nohighlight">\(I=m\ell^2\)</span>. With no spring or damping, this reduces to the familiar small-angle frequency <span class="math notranslate nohighlight">\(\omega_n=\sqrt{g/\ell}\)</span>. The torque-to-angle transfer function, from zero initial state, is</p>
+<div class="math notranslate nohighlight">
+\[\frac{\Theta(s)}{\mathcal{T}(s)}
+=\frac{1}{Is^2+b_\theta s+k_\theta+mg\ell},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathcal{T}(s)=\mathcal{L}\{\tau(t)\}(s)\)</span>.</p>
+<p>Linearization is a <strong>local approximation</strong>, not a change in the underlying physics. Its accuracy depends on the size of the angular excursion and the task. For example, at <span class="math notranslate nohighlight">\(\theta=0.1\)</span> rad, replacing <span class="math notranslate nohighlight">\(\sin\theta\)</span> by <span class="math notranslate nohighlight">\(\theta\)</span> has a relative error of about <span class="math notranslate nohighlight">\(0.17\%\)</span>. A different equilibrium can give a different linearized stiffness, and large-angle motion requires the nonlinear equation.</p>
+</section>
+<section id="worked-example-a-coupled-flywheelmass-system">
+<h2>Worked example: A coupled flywheel–mass system<a class="headerlink" href="#worked-example-a-coupled-flywheelmass-system" title="Link to this heading">#</a></h2>
+<p>A flywheel of radius <span class="math notranslate nohighlight">\(R\)</span> rotates about a fixed axis with moment of inertia <span class="math notranslate nohighlight">\(I\)</span>. A massless cable wraps around the rim without slipping. Each cable end connects to a spring of stiffness <span class="math notranslate nohighlight">\(k\)</span>: the left spring connects to ground, and the right spring connects to a translating mass <span class="math notranslate nohighlight">\(m\)</span>. An additional force <span class="math notranslate nohighlight">\(u(t)\)</span> acts downward on the mass.</p>
+<p>Let <span class="math notranslate nohighlight">\(x(t)\)</span> be the mass’s downward displacement and <span class="math notranslate nohighlight">\(\theta(t)\)</span> the flywheel’s counterclockwise rotation, both measured from static equilibrium. We neglect bearing friction and damping, and assume the cable stays taut. Static gravity and preload forces are already balanced at the reference equilibrium; the forces below are increments from that balance.</p>
+<figure class="align-center" id="fig-ch6-flywheel-mass">
+<a class="reference internal image-reference" href="_images/modeling-flywheel-mass.svg"><img alt="A no-slip cable wraps around a fixed-axis flywheel of radius R and inertia I. Its left end connects through spring k to ground; its right end connects through spring k to mass m. Positive theta is counterclockwise and positive x is downward. Incremental force diagrams show upward force k R theta at the left rim, downward force k times x plus R theta at the right rim, and the corresponding upward spring force on the mass." src="_images/modeling-flywheel-mass.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 17 </span><span class="caption-text">A coupled rotational–translational model and its incremental force diagrams. Pivot reactions are omitted from the flywheel diagram because their moment about the pivot is zero. Gravity and preload cancel when the static equilibrium balance is subtracted.</span><a class="headerlink" href="#fig-ch6-flywheel-mass" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="relate-the-spring-deformations-to-the-coordinates">
+<h3>Relate the spring deformations to the coordinates<a class="headerlink" href="#relate-the-spring-deformations-to-the-coordinates" title="Link to this heading">#</a></h3>
+<p>The no-slip condition gives cable travel <span class="math notranslate nohighlight">\(R\theta\)</span>. Positive counterclockwise rotation moves the left cable end downward and the right cable end upward. The left spring therefore shortens by <span class="math notranslate nohighlight">\(R\theta\)</span>, while the right spring’s extension increases by <span class="math notranslate nohighlight">\(x+R\theta\)</span>.</p>
+<p>The incremental force on the left rim is <span class="math notranslate nohighlight">\(kR\theta\)</span> upward. On the right rim, it is <span class="math notranslate nohighlight">\(k(x+R\theta)\)</span> downward. Both produce clockwise restoring moments for positive <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span>. On the mass, the right spring supplies the opposite force, upward.</p>
+</section>
+<section id="apply-the-rotational-and-translational-balances">
+<h3>Apply the rotational and translational balances<a class="headerlink" href="#apply-the-rotational-and-translational-balances" title="Link to this heading">#</a></h3>
+<p>Taking counterclockwise moments about the flywheel pivot gives</p>
+<div class="math notranslate nohighlight">
+\[I\ddot{\theta}=-R(kR\theta)-R\bigl(k(x+R\theta)\bigr).\]</div>
+<p>The mass’s downward force balance is <span class="math notranslate nohighlight">\(m\ddot{x}=u-k(x+R\theta)\)</span>. Rearranging gives the coupled equations</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch6-flywheel-eom">
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq-ch6-flywheel-eom" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+I\ddot{\theta}+2kR^2\theta+kRx&amp;=0,\\
+m\ddot{x}+kx+kR\theta&amp;=u(t).
+\end{aligned}\end{split}\]</div>
+<p>The right spring’s deformation involves both coordinates, so the equations are coupled. The no-slip condition relates cable motion to rotation, but the elastic spring between the cable and mass still allows <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span> to vary independently.</p>
+</section>
+<section id="obtain-the-force-to-displacement-transfer-function">
+<h3>Obtain the force-to-displacement transfer function<a class="headerlink" href="#obtain-the-force-to-displacement-transfer-function" title="Link to this heading">#</a></h3>
+<p>Set the initial displacement, angle, and their velocities to zero, then take Laplace transforms:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(Is^2+2kR^2)\Theta(s)+kRX(s)&amp;=0,\\
+(ms^2+k)X(s)+kR\Theta(s)&amp;=U(s).
+\end{aligned}\end{split}\]</div>
+<p>Eliminating <span class="math notranslate nohighlight">\(\Theta(s)\)</span> gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch6-flywheel-transfer">
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq-ch6-flywheel-transfer" title="Link to this equation">#</a></span>\[\frac{X(s)}{U(s)}
+=\frac{Is^2+2kR^2}
+{(ms^2+k)(Is^2+2kR^2)-k^2R^2}.\]</div>
+<p>There are two useful checks. The denominator is fourth order, consistent with two independent coordinates, each governed by a second-order equation. At <span class="math notranslate nohighlight">\(s=0\)</span>, the static compliance is <span class="math notranslate nohighlight">\(G(0)=2/k\)</span>: the two equal springs act in series when the flywheel is free to rotate. Because this model has no damping, that static compliance is not a guarantee that a step response settles to a final value.</p>
+</section>
+</section>
+<section id="worked-example-a-quarter-car-suspension">
+<h2>Worked example: A quarter-car suspension<a class="headerlink" href="#worked-example-a-quarter-car-suspension" title="Link to this heading">#</a></h2>
+<p>A quarter-car model represents one wheel and the portion of the chassis it supports. The <strong>sprung mass</strong> <span class="math notranslate nohighlight">\(m\)</span> represents the chassis, while the <strong>unsprung mass</strong> <span class="math notranslate nohighlight">\(m_w\)</span> represents the wheel and associated moving hardware. A suspension spring <span class="math notranslate nohighlight">\(k\)</span> and damper <span class="math notranslate nohighlight">\(b\)</span> connect the two masses in parallel. The tire supplies an additional vertical stiffness <span class="math notranslate nohighlight">\(k_w\)</span> between the wheel and the road.</p>
+<p>Let <span class="math notranslate nohighlight">\(y(t)\)</span> be chassis displacement, <span class="math notranslate nohighlight">\(z(t)\)</span> wheel displacement, and <span class="math notranslate nohighlight">\(u(t)\)</span> prescribed road displacement, all positive upward. The mass coordinates are measured from the static equilibrium over a level road, and <span class="math notranslate nohighlight">\(u=0\)</span> is the reference road height. We assume small vertical motion, linear elements, negligible tire damping, and continuous tire contact with the road.</p>
+<p>Our output is the chassis motion, so the desired transfer function is <span class="math notranslate nohighlight">\(G(s)=Y(s)/U(s)\)</span>. Here the input is a <strong>displacement</strong>, rather than an applied force.</p>
+<figure class="align-center" id="fig-ch6-quarter-car">
+<a class="reference internal image-reference" href="_images/modeling-quarter-car.svg"><img alt="A chassis mass m with upward displacement y is connected to wheel mass m w, with upward displacement z, by spring k and damper b in parallel. Tire stiffness k w connects the wheel to prescribed road displacement u. Incremental force diagrams show suspension force F s upward on the chassis and downward on the wheel, and tire force F t upward on the wheel." src="_images/modeling-quarter-car.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 18 </span><span class="caption-text">A two-mass quarter-car model. The force arrows indicate the positive directions for the signed incremental forces <span class="math notranslate nohighlight">\(F_s\)</span> and <span class="math notranslate nohighlight">\(F_t\)</span>; negative values reverse those directions. Weight and static support forces cancel at equilibrium.</span><a class="headerlink" href="#fig-ch6-quarter-car" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="write-the-forces-using-relative-motion">
+<h3>Write the forces using relative motion<a class="headerlink" href="#write-the-forces-using-relative-motion" title="Link to this heading">#</a></h3>
+<p>The upward suspension force on the chassis is</p>
+<div class="math notranslate nohighlight">
+\[F_s=k(z-y)+b(\dot{z}-\dot{y}).\]</div>
+<p>The force on the wheel from the same connection is <span class="math notranslate nohighlight">\(-F_s\)</span>. The tire supplies the upward incremental force <span class="math notranslate nohighlight">\(F_t=k_w(u-z)\)</span>. Thus, a rising wheel relative to the chassis pushes the chassis upward, while a rising road relative to the wheel pushes the wheel upward.</p>
+<p>Applying Newton’s second law to each mass gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+m\ddot{y}&amp;=k(z-y)+b(\dot{z}-\dot{y}),\\
+m_w\ddot{z}&amp;=k(y-z)+b(\dot{y}-\dot{z})+k_w(u-z).
+\end{aligned}\end{split}\]</div>
+<p>Collecting the terms associated with each coordinate,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch6-quarter-car-eom">
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq-ch6-quarter-car-eom" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+m\ddot{y}+b\dot{y}+ky&amp;=b\dot{z}+kz,\\
+m_w\ddot{z}+b\dot{z}+(k+k_w)z&amp;=b\dot{y}+ky+k_wu.
+\end{aligned}\end{split}\]</div>
+<p>The suspension forces are equal and opposite on the two masses. Checking this pair is a useful way to catch a sign error before performing any algebra.</p>
+</section>
+<section id="eliminate-the-wheel-displacement-in-the-laplace-domain">
+<h3>Eliminate the wheel displacement in the Laplace domain<a class="headerlink" href="#eliminate-the-wheel-displacement-in-the-laplace-domain" title="Link to this heading">#</a></h3>
+<p>From zero initial state, the transformed equations are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+(ms^2+bs+k)Y(s)&amp;=(bs+k)Z(s),\\
+(m_ws^2+bs+k+k_w)Z(s)&amp;=(bs+k)Y(s)+k_wU(s).
+\end{aligned}\end{split}\]</div>
+<p>For readability, define <span class="math notranslate nohighlight">\(A(s)=ms^2+bs+k\)</span> and <span class="math notranslate nohighlight">\(B(s)=m_ws^2+bs+k+k_w\)</span>. Multiply the first equation by <span class="math notranslate nohighlight">\(B(s)\)</span> and use the second to eliminate <span class="math notranslate nohighlight">\(Z(s)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[A(s)B(s)Y(s)=(bs+k)^2Y(s)+k_w(bs+k)U(s).\]</div>
+<p>The road-to-chassis transfer function is therefore</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch6-quarter-car-transfer">
+<span class="eqno">(21)<a class="headerlink" href="#equation-eq-ch6-quarter-car-transfer" title="Link to this equation">#</a></span>\[G(s)=\frac{Y(s)}{U(s)}
+=\frac{k_w(bs+k)}
+{(ms^2+bs+k)(m_ws^2+bs+k+k_w)-(bs+k)^2}.\]</div>
+<p>Expanding the denominator gives an equivalent form,</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{k_w(bs+k)}{\Delta(s)},\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\Delta(s)={}&amp;mm_ws^4+b(m+m_w)s^3\\
+&amp;+\bigl[m(k+k_w)+m_wk\bigr]s^2+bk_ws+kk_w.
+\end{aligned}\end{split}\]</div>
+</section>
+<section id="interpret-and-check-the-model">
+<h3>Interpret and check the model<a class="headerlink" href="#interpret-and-check-the-model" title="Link to this heading">#</a></h3>
+<p>The fourth-order denominator reflects the two moving masses. The transfer function is dimensionless because it relates one displacement to another. At <span class="math notranslate nohighlight">\(s=0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[G(0)=\frac{k_wk}{kk_w}=1.\]</div>
+<p>For positive masses and stiffnesses with <span class="math notranslate nohighlight">\(b&gt;0\)</span>, the model’s natural motions decay. If the road rises to a new constant height and remains there, the chassis eventually rises by the same amount. During the transient, however, the chassis and wheel can move differently, creating the suspension motion that the spring and damper act on.</p>
+<p>This model predicts vertical motion under the assumptions stated above. It does not describe tire lift-off, suspension travel stops, nonlinear damping, or pitch and roll of the full vehicle. Changing the output—for example, to suspension travel <span class="math notranslate nohighlight">\(y-z\)</span>—would give a different transfer function from the same equations of motion.</p>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch6-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 13 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>What should you specify before writing an equation of motion? Why is a free-body diagram needed for each moving body?</p></li>
+<li><p>Why does gravity disappear from the equation for a vertical linear spring–mass system when displacement is measured from static equilibrium? Has gravity been neglected?</p></li>
+<li><p>A damper connects two bodies moving with the same velocity. Does it exert an incremental force? What if their positions are different?</p></li>
+<li><p>What distinguishes springs in series from springs in parallel? Why does an intermediate mass prevent a simple series-stiffness reduction?</p></li>
+<li><p>When can a flexible beam be replaced by a massless equivalent spring? What is the difference between <span class="math notranslate nohighlight">\(I_b\)</span> in beam stiffness and <span class="math notranslate nohighlight">\(I\)</span> in rotational dynamics?</p></li>
+<li><p>What assumption gives <span class="math notranslate nohighlight">\(\sin\theta\approx\theta\)</span>, and why must the angle be expressed in radians? Does the resulting LTI model describe arbitrary pendulum motion?</p></li>
+<li><p>In the flywheel example, why does the spring torque contain <span class="math notranslate nohighlight">\(R^2\)</span>? Why are both <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span> needed despite the no-slip condition?</p></li>
+<li><p>In the quarter-car model, what are the input and output? Why is <span class="math notranslate nohighlight">\(Y(s)/U(s)\)</span> dimensionless, and what does its static gain of one mean?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong>Specify the input, output, coordinates, positive directions, reference configuration, and assumptions.</strong> Each body’s free-body diagram identifies the forces used in its own Newton’s-law equation and makes interaction-force pairs explicit.</p></li>
+<li><p><strong>The constant weight is balanced by the spring preload at equilibrium.</strong> Subtracting that balance removes both constant terms. Gravity was included; it shifts the reference position.</p></li>
+<li><p><strong>An ideal viscous damper exerts no force when its ends have the same velocity.</strong> Its force depends on relative velocity, not relative position. A spring between the bodies could still be deformed.</p></li>
+<li><p><strong>Parallel springs share a relative displacement; series springs transmit the same force through a massless junction.</strong> An intermediate mass can accelerate, so the spring forces need not be equal and the mass requires its own equation.</p></li>
+<li><p><strong>When linear static stiffness captures the relevant deformation and the beam’s inertia can be neglected.</strong> The area moment <span class="math notranslate nohighlight">\(I_b\)</span> has units of m<span class="math notranslate nohighlight">\(^4\)</span>; the mass moment of inertia <span class="math notranslate nohighlight">\(I\)</span> has units of kg·m<span class="math notranslate nohighlight">\(^2\)</span>.</p></li>
+<li><p><strong>Small angular deviations about the chosen equilibrium.</strong> The Taylor expansion has leading term <span class="math notranslate nohighlight">\(\theta\)</span> when the angle is in radians. The linear model is local and generally does not describe large-angle motion accurately.</p></li>
+<li><p><strong>One factor of <span class="math notranslate nohighlight">\(R\)</span> converts rotation into spring deformation; the other converts force into moment.</strong> No slip fixes cable travel at the rim, but the spring between cable and mass can deform, leaving two independent coordinates.</p></li>
+<li><p><strong>The input is road height and the output is chassis displacement.</strong> Both transforms have the same units, so their ratio is dimensionless. With damping and a constant final road height, a static gain of one means the chassis ultimately changes height by the same amount.</p></li>
+</ol>
+</div>
+</section>
+<section id="problems">
+<h2>Problems<a class="headerlink" href="#problems" title="Link to this heading">#</a></h2>
+<div class="problem admonition" id="ch6-problem-moving-support">
+<p class="admonition-title">Problem 1: A moving support as the input</p>
+<p>A mass <span class="math notranslate nohighlight">\(m\)</span> moves horizontally and is connected to a moving support by a spring <span class="math notranslate nohighlight">\(k\)</span> and viscous damper <span class="math notranslate nohighlight">\(b\)</span> in parallel. Let <span class="math notranslate nohighlight">\(x(t)\)</span> be mass displacement and <span class="math notranslate nohighlight">\(u(t)\)</span> prescribed support displacement, measured in the same positive direction from equilibrium. No other horizontal force acts on the mass.</p>
+<ol class="arabic simple">
+<li><p>Draw the mass’s free-body diagram and write its equation of motion using relative displacement and velocity.</p></li>
+<li><p>From zero initial state, find <span class="math notranslate nohighlight">\(X(s)/U(s)\)</span>.</p></li>
+<li><p>Find the static gain and explain its physical meaning when <span class="math notranslate nohighlight">\(b&gt;0\)</span>.</p></li>
+<li><p>Compare this transfer function with the force-to-displacement transfer function <span class="math notranslate nohighlight">\(1/(ms^2+bs+k)\)</span>. Explain why specifying the input is part of defining the model.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch6-problem-beam-spring">
+<p class="admonition-title">Problem 2: A beam and spring in series</p>
+<p>A uniform cantilever has flexural rigidity <span class="math notranslate nohighlight">\(EI_b=20\)</span> N·m<span class="math notranslate nohighlight">\(^2\)</span> and length <span class="math notranslate nohighlight">\(L=0.5\)</span> m. Its tip connects through a vertical spring of stiffness <span class="math notranslate nohighlight">\(800\)</span> N/m to a mass of <span class="math notranslate nohighlight">\(2\)</span> kg. Neglect beam inertia and damping, and measure displacement from static equilibrium.</p>
+<ol class="arabic simple">
+<li><p>Calculate the beam’s equivalent tip stiffness.</p></li>
+<li><p>Find the combined stiffness experienced by the mass and its undamped natural frequency.</p></li>
+<li><p>Write the force-to-displacement transfer function for an additional force applied to the mass.</p></li>
+<li><p>Explain how the result changes if the beam becomes much stiffer than the connecting spring.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch6-problem-moment-arm">
+<p class="admonition-title">Problem 3: A spring acting through a moment arm</p>
+<p>A point mass <span class="math notranslate nohighlight">\(m\)</span> lies at the end of a massless pendulum rod of length <span class="math notranslate nohighlight">\(\ell\)</span>. A linear spring of stiffness <span class="math notranslate nohighlight">\(k\)</span> acts tangentially at radius <span class="math notranslate nohighlight">\(R\)</span> from the pivot. For small rotation <span class="math notranslate nohighlight">\(\theta\)</span> from the hanging equilibrium, assume the spring’s incremental extension is <span class="math notranslate nohighlight">\(R\theta\)</span> and its torque opposes <span class="math notranslate nohighlight">\(\theta\)</span>. An applied torque <span class="math notranslate nohighlight">\(\tau(t)\)</span> acts at the pivot; neglect damping.</p>
+<ol class="arabic simple">
+<li><p>Derive the small-angle equation of motion, including gravity.</p></li>
+<li><p>Identify the equivalent angular stiffness and natural frequency.</p></li>
+<li><p>Find <span class="math notranslate nohighlight">\(\Theta(s)/\mathcal{T}(s)\)</span> from zero initial state.</p></li>
+<li><p>Explain why replacing the spring torque by <span class="math notranslate nohighlight">\(-kR\theta\)</span> would be incorrect. Check the units of your torque expression.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch6-problem-unequal-flywheel-springs">
+<p class="admonition-title">Problem 4: Unequal springs in the flywheel model</p>
+<p>In the flywheel–mass example, replace the left spring by <span class="math notranslate nohighlight">\(k_L\)</span> and the right spring by <span class="math notranslate nohighlight">\(k_R\)</span>, with both stiffnesses positive. Keep the same coordinates, assumptions, and applied force.</p>
+<ol class="arabic simple">
+<li><p>Express each spring deformation in terms of <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(\theta\)</span>.</p></li>
+<li><p>Derive the two equations of motion and find <span class="math notranslate nohighlight">\(X(s)/U(s)\)</span>.</p></li>
+<li><p>Verify that setting <span class="math notranslate nohighlight">\(k_L=k_R=k\)</span> recovers <a class="reference internal" href="#equation-eq-ch6-flywheel-transfer">(19)</a>.</p></li>
+<li><p>Find the static compliance and interpret it using the series-spring rule. Explain why it does not imply that this undamped system has a settling step response.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch6-problem-rigid-tire">
+<p class="admonition-title">Problem 5: A limiting case of the quarter-car model</p>
+<p>Consider the quarter-car transfer function in <a class="reference internal" href="#equation-eq-ch6-quarter-car-transfer">(21)</a>, with positive masses, stiffnesses, and damping.</p>
+<ol class="arabic simple">
+<li><p>Verify the units of each term in the chassis and wheel equations of motion.</p></li>
+<li><p>Check the static gain directly from the factored transfer function.</p></li>
+<li><p>For fixed <span class="math notranslate nohighlight">\(s\)</span>, take the limit as <span class="math notranslate nohighlight">\(k_w\to\infty\)</span>. Explain why a very stiff tire makes <span class="math notranslate nohighlight">\(z(t)\)</span> follow the prescribed road motion and compare the resulting chassis model with the moving-support problem.</p></li>
+<li><p>Identify two physical effects omitted by the quarter-car model and explain a situation in which each could matter.</p></li>
+</ol>
+</div>
+</section>
+</section>
+
     <script type="text/x-thebe-config">
     {
         requestKernel: true,
@@ -426,6 +876,24 @@ document.write(`
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="05-system-properties.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">System response properties</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="07-state-space.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">State-space representation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -441,9 +909,37 @@ document.write(`
     <i class="fa-solid fa-list"></i> Contents
   </div>
   <nav class="bd-toc-nav page-toc">
-    <ul class="simple visible nav section-nav flex-column">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-physical-system-to-an-equation-of-motion">From a physical system to an equation of motion</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measuring-motion-from-static-equilibrium">Measuring motion from static equilibrium</a></li>
 </ul>
-
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-forces-and-damping">Restoring forces and damping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-springs-and-rotational-stiffness">Linear springs and rotational stiffness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viscous-damping">Viscous damping</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-stiffness-and-simplified-mechanical-models">Equivalent stiffness and simplified mechanical models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#an-elastic-structure-can-act-like-a-spring">An elastic structure can act like a spring</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#springs-in-parallel-and-series">Springs in parallel and series</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-angle-approximations-and-linearization">Small-angle approximations and linearization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-a-coupled-flywheelmass-system">Worked example: A coupled flywheel–mass system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#relate-the-spring-deformations-to-the-coordinates">Relate the spring deformations to the coordinates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-the-rotational-and-translational-balances">Apply the rotational and translational balances</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtain-the-force-to-displacement-transfer-function">Obtain the force-to-displacement transfer function</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-a-quarter-car-suspension">Worked example: A quarter-car suspension</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-the-forces-using-relative-motion">Write the forces using relative motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eliminate-the-wheel-displacement-in-the-laplace-domain">Eliminate the wheel displacement in the Laplace domain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpret-and-check-the-model">Interpret and check the model</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a></li>
+</ul>
   </nav></div>
 
 </div></div>

@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Linear Time-Invariant Systems &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,35 +28,37 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '02-LTI-systems';</script>
@@ -187,9 +189,11 @@
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -385,8 +389,14 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-lti-systems">Examples of LTI systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-response-from-impulses">Building a response from impulses</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-four-impulses-to-a-continuous-input">From four impulses to a continuous input</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolution-integral">Convolution integral</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#so-i-just-need-to-compute-the-convolution-to-solve-lti-systems">So I just need to compute the convolution to solve LTI systems?!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-convolution-to-the-laplace-transform">From convolution to the Laplace transform</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a></li>
 </ul>
             </nav>
         </div>
@@ -399,85 +409,323 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="linear-time-invariant-systems">
-<h1>Linear Time-Invariant Systems<a class="headerlink" href="#linear-time-invariant-systems" title="Permalink to this heading">#</a></h1>
-<p>As discussed in Chapter 1, we are restricting our focus to finite-dimensional <strong>linear time-invariant (LTI)</strong> dynamical systems.
-To further simplify our dynamics model, let us consider the case without a disturbance input. For now, let the control input <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> represent some external input and this can be used to account of any inputs to the system either from a human, controller, or the environment.</p>
-<p>Additionally, while our definitions are applicable to multi-dimensional systems, let us for now consider systems single control input and we are concerned with observing one variable, which we refer to the <em>output</em> variable. We refer to such single input single output system as a <strong>SISO</strong> system.</p>
-<p>It is often helpful to view dynamical systems via an <em>input-output</em> map <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> that accepts an input signal <span class="math notranslate nohighlight">\(u(t)\)</span> and generates an output signal <span class="math notranslate nohighlight">\(x(t)\)</span>, where <span class="math notranslate nohighlight">\(t \in \mathbb{R}_{\geq 0}\)</span> is the time index. For example, we can apply some force to a mass attached to a spring for a 5 seconds and measure how much distance the mass displaces over the next 10 seconds.
-Pictorially, we can represent this input-output relationship via a block diagram.</p>
-<p>(TODO: add block diagram figure)</p>
+<h1>Linear Time-Invariant Systems<a class="headerlink" href="#linear-time-invariant-systems" title="Link to this heading">#</a></h1>
+<p>As discussed in Chapter 1, we are restricting our focus to finite-dimensional <strong>linear time-invariant (LTI)</strong> dynamical systems. Recall that a dynamical system describes how a <strong>state</strong> <span class="math notranslate nohighlight">\(\mathbf{x}(t)\in\mathbb{R}^n\)</span> evolves over time in response to inputs. The state collects the variables needed to predict the system’s future behavior given its future inputs; for the mass–spring–damper system, these variables are position and velocity. In <a class="reference internal" href="01-introduction.html#equation-eq-ch1-dynamics">(1)</a>, we wrote the general dynamics as</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{x}}(t)=f\bigl(\mathbf{x}(t),\mathbf{u}(t),\mathbf{d}(t),t\bigr),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(t)\)</span> is the rate of change of the state, <span class="math notranslate nohighlight">\(\mathbf{u}(t)\in\mathbb{R}^m\)</span> is the control input, <span class="math notranslate nohighlight">\(\mathbf{d}(t)\in\mathbb{R}^p\)</span> is the disturbance input, and <span class="math notranslate nohighlight">\(f\)</span> specifies how the state and inputs determine this rate of change. Given an initial state <span class="math notranslate nohighlight">\(\mathbf{x}(t_0)\)</span> and the input signals, these dynamics determine how the state evolves.</p>
+<p>For this chapter, we omit the disturbance input by setting <span class="math notranslate nohighlight">\(\mathbf{d}(t)=\mathbf{0}\)</span>. We use <span class="math notranslate nohighlight">\(\mathbf{u}(t)\)</span> to denote the external input signal being studied, whether it is supplied by a human, a controller, or the environment; we do not model an additional, separate disturbance signal. For a time-invariant system, the dynamics have no explicit dependence on time, so we can write the reduced model as</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch2-dynamics">
+<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ch2-dynamics" title="Link to this equation">#</a></span>\[\dot{\mathbf{x}}(t)=f\bigl(\mathbf{x}(t),\mathbf{u}(t)\bigr).\]</div>
+<p>The state and input can still change with time; <em>time-invariant</em> means that the rule governing their evolution stays the same. For the linear systems considered here, <span class="math notranslate nohighlight">\(f\)</span> is linear in the state and input. For example, the mass–spring–damper model has constant parameters <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(b\)</span>, and <span class="math notranslate nohighlight">\(k\)</span>, even though its displacement, velocity, and applied force vary with time.</p>
+<p>While our definitions extend to systems with multiple inputs and outputs, we will initially consider one scalar input <span class="math notranslate nohighlight">\(u(t)\)</span> and one observed quantity, called the <strong>output</strong>. Such a system is a <strong>single-input, single-output (SISO)</strong> system. Having a single output does not mean the state has only one component: we might observe only the position of a mass even though its state includes both position and velocity.</p>
+<p>It is often helpful to view a dynamical system as an <em>input-output map</em> <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> that transforms an input signal <span class="math notranslate nohighlight">\(u(t)\)</span> into an output signal <span class="math notranslate nohighlight">\(x(t)=T\{u(t)\}\)</span>, where <span class="math notranslate nohighlight">\(t\geq 0\)</span> denotes time. For the mass–spring–damper system, the input is the applied force and the output is the mass’s displacement from equilibrium. We might apply a force for five seconds, then remove it and observe how the mass continues to move. The map <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> captures the entire response, both while the force is applied and after it is removed.</p>
+<p>Here, the scalar <span class="math notranslate nohighlight">\(x(t)\)</span> denotes the observed output, while the bold symbol <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> denotes the full state vector. To isolate the response to the input, we assume a zero initial state, <span class="math notranslate nohighlight">\(\mathbf{x}(0)=\mathbf{0}\)</span>, when using this LTI input-output map. For the mass–spring–damper system, this means the mass starts at equilibrium with zero velocity. We can represent the input-output relationship visually using a block diagram.</p>
+<figure class="align-center" id="fig-ch2-input-output-map">
+<a class="reference internal image-reference" href="_images/input-output-map.svg"><img alt="An input signal u(t) enters the system block T through a right-pointing arrow. A second arrow carries the output x(t) = T{u(t)} out of the block." src="_images/input-output-map.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 4 </span><span class="caption-text">The input-output map <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> transforms the input signal <span class="math notranslate nohighlight">\(u(t)\)</span> into the output signal <span class="math notranslate nohighlight">\(x(t)\)</span>. We assume zero initial state so that the output is due to the input alone.</span><a class="headerlink" href="#fig-ch2-input-output-map" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <p>The dynamics of the system governs what this input-output relationship looks like. Naturally, if the dynamics are “complex” then this relationship between the input <span class="math notranslate nohighlight">\(u(t)\)</span> and output <span class="math notranslate nohighlight">\(x(t)\)</span> is also complex, which can make analyzing the controlling (i.e.,selecting input <span class="math notranslate nohighlight">\(u(t)\)</span> to make the output <span class="math notranslate nohighlight">\(x(t)\)</span> behave a certain way) the system challenging.
 However, if this relationship, or the input-output map <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span>, satisfies a set of properties, then this can make analyzing and controlling the system tractable.</p>
 <p>Specifically, we consider systems that are <strong>linear time-invariant</strong>.</p>
 <div class="definition admonition">
 <p class="admonition-title">Definition (LTI systems)</p>
-<p>A <strong>linear, time-invariant (LTI) system</strong> <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> is an input-output mapping that has the following properties:</p>
-<ul class="simple">
-<li><p><strong>Homogeneity.</strong> Let <span class="math notranslate nohighlight">\(x(t)\)</span> be the system response to input <span class="math notranslate nohighlight">\(u(t)\)</span>: <span class="math notranslate nohighlight">\(x(t) = T\{u(t)\}\)</span>. Then <span class="math notranslate nohighlight">\(\alpha u(t) \rightarrow \alpha x(t) ,\, \alpha \in \mathbb{R}\)</span>. Equivalently, <span class="math notranslate nohighlight">\(T\{\alpha u(t)\} = \alpha x(t)\)</span>. This means scaling the input by <span class="math notranslate nohighlight">\(\alpha\)</span> will scale the output by <span class="math notranslate nohighlight">\(\alpha\)</span> as well.</p></li>
-<li><p><strong>Superposition.</strong> Let <span class="math notranslate nohighlight">\(x_{1}(t)\)</span> and <span class="math notranslate nohighlight">\(x_{2}(t)\)</span> be the responses to <span class="math notranslate nohighlight">\(u_{1}(t)\)</span>, <span class="math notranslate nohighlight">\(u_{2}(t)\)</span> respectively. Then <span class="math notranslate nohighlight">\(u_{1}(t) + u_{2}(t) \rightarrow x_{1}(t) + x_{2}(t)\)</span>. Equivalently: <span class="math notranslate nohighlight">\(T\{u_{1}(t)\)</span> + <span class="math notranslate nohighlight">\(u_{2}(t)\} = x_{1}(t) + x_{2}(t)\)</span>. This means summing two inputs will output the sum of the corresponding outputs of each input.</p></li>
-<li><p><strong>Time-invariance.</strong> Let <span class="math notranslate nohighlight">\(x(t)\)</span> be the system response to input <span class="math notranslate nohighlight">\(u(t)\)</span>. Then <span class="math notranslate nohighlight">\(u(t - \tau) \rightarrow x(t - \tau) ,\, \tau \in \mathbb{R}\)</span>. Equivalently: <span class="math notranslate nohighlight">\(T\{u(t - \tau)\} = x(t - \tau)\)</span>. This means that delaying the input also delays the output and would have behaved exactly the same had there been not delay.</p></li>
-</ul>
+<p>An input-output map <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> is <strong>linear and time-invariant (LTI)</strong> if it satisfies the three properties below. We consider the response from zero initial state and take signals to be zero for <span class="math notranslate nohighlight">\(t&lt;0\)</span>.</p>
+<p><strong>Homogeneity (scaling).</strong> Scaling an input by any real constant <span class="math notranslate nohighlight">\(\alpha\)</span> scales its output by the same constant. If <span class="math notranslate nohighlight">\(x(t)=T\{u(t)\}\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[T\{\alpha u(t)\}=\alpha x(t), \qquad \alpha\in\mathbb{R}.\]</div>
+<p><strong>Additivity.</strong> The response to a sum of inputs is the sum of their individual responses. If <span class="math notranslate nohighlight">\(x_1(t)=T\{u_1(t)\}\)</span> and <span class="math notranslate nohighlight">\(x_2(t)=T\{u_2(t)\}\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[T\{u_1(t)+u_2(t)\}=x_1(t)+x_2(t).\]</div>
+<p>Homogeneity and additivity together define <strong>linearity</strong> and give the <strong>superposition principle</strong>: for any real constants <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[T\{\alpha u_1(t)+\beta u_2(t)\}=\alpha x_1(t)+\beta x_2(t).\]</div>
+<p><strong>Time invariance.</strong> Delaying an input delays its output by the same amount, without changing the output’s shape or amplitude. If <span class="math notranslate nohighlight">\(x(t)=T\{u(t)\}\)</span>, then for any delay <span class="math notranslate nohighlight">\(\tau\geq 0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[T\{u(t-\tau)\}=x(t-\tau).\]</div>
+<p>Thus, the system responds in the same way regardless of when the input is applied.</p>
 </div>
 <p><i class="fas fa-video"></i> Check out this <a class="reference external" href="https://www.youtube.com/watch?v=3eDDTFcSC_Y">Youtube video</a> by Brian Douglas which offers a really nice visualization as to why LTI properties are nice!</p>
-<section id="convolution-integral">
-<h2>Convolution integral<a class="headerlink" href="#convolution-integral" title="Permalink to this heading">#</a></h2>
-<p>We are interested in what the output <span class="math notranslate nohighlight">\(x(t)\)</span> of an LTI system is like given an input signal <span class="math notranslate nohighlight">\(u(t)\)</span>. Before we can write down what <span class="math notranslate nohighlight">\(x(t)\)</span> is as a function of <span class="math notranslate nohighlight">\(u(t)\)</span>, let us first consider the response of <span class="math notranslate nohighlight">\(x(t)\)</span> when <span class="math notranslate nohighlight">\(u(t)\)</span> is a “small tap” which can be represented by a Dirac delta function.</p>
+<section id="examples-of-lti-systems">
+<h2>Examples of LTI systems<a class="headerlink" href="#examples-of-lti-systems" title="Link to this heading">#</a></h2>
+<p>The LTI properties apply to both simple input-output rules and systems described by differential equations. In each example below, we check linearity and time invariance separately. Inputs and outputs are taken to be zero for <span class="math notranslate nohighlight">\(t&lt;0\)</span>; systems with internal states start from rest.</p>
+<div class="example admonition" id="ch2-example-constant-gain">
+<p class="admonition-title">Example: Constant gain</p>
+<p>Consider the system <span class="math notranslate nohighlight">\(x(t)=2u(t)\)</span>, which scales the input by a fixed factor. It is <strong>linear</strong> because</p>
+<div class="math notranslate nohighlight">
+\[T\{\alpha u_1(t)+\beta u_2(t)\}
+=2\bigl(\alpha u_1(t)+\beta u_2(t)\bigr)
+=\alpha x_1(t)+\beta x_2(t).\]</div>
+<p>It is <strong>time-invariant</strong> because the response to <span class="math notranslate nohighlight">\(u(t-\tau)\)</span> is <span class="math notranslate nohighlight">\(2u(t-\tau)=x(t-\tau)\)</span>. Scaling the input and shifting it in time therefore produce the corresponding scaling and shift of the output. This is an LTI system with no memory: its output depends only on the current input.</p>
+</div>
+<div class="example admonition" id="ch2-example-integrator">
+<p class="admonition-title">Example: Accumulating an input</p>
+<p>Consider the accumulator, or <strong>integrator</strong>,</p>
+<div class="math notranslate nohighlight">
+\[x(t)=\int_0^t u(r)\,dr.\]</div>
+<p>This is the solution of <span class="math notranslate nohighlight">\(\dot{x}(t)=u(t)\)</span> with <span class="math notranslate nohighlight">\(x(0)=0\)</span>. For example, if <span class="math notranslate nohighlight">\(u(t)\)</span> is velocity, <span class="math notranslate nohighlight">\(x(t)\)</span> is displacement from the starting position. Unlike the constant-gain example, the output depends on the input’s history.</p>
+<p>The system is <strong>linear</strong> because integration preserves linear combinations:</p>
+<div class="math notranslate nohighlight">
+\[\int_0^t\bigl(\alpha u_1(r)+\beta u_2(r)\bigr)\,dr
+=\alpha x_1(t)+\beta x_2(t).\]</div>
+<p>To check <strong>time invariance</strong>, apply the delayed input <span class="math notranslate nohighlight">\(u(t-\tau)\)</span> for <span class="math notranslate nohighlight">\(\tau\geq0\)</span>. For <span class="math notranslate nohighlight">\(t\geq\tau\)</span>, changing the integration variable gives</p>
+<div class="math notranslate nohighlight">
+\[\int_0^t u(r-\tau)\,dr
+=\int_{-\tau}^{t-\tau}u(q)\,dq
+=\int_0^{t-\tau}u(q)\,dq
+=x(t-\tau).\]</div>
+<p>The second equality uses <span class="math notranslate nohighlight">\(u(q)=0\)</span> for <span class="math notranslate nohighlight">\(q&lt;0\)</span>. For <span class="math notranslate nohighlight">\(t&lt;\tau\)</span>, both the delayed-input response and the delayed original output are zero. The system is therefore time-invariant, and hence LTI.</p>
+</div>
+<div class="example admonition" id="ch2-problem-linear-ode-lti">
+<p class="admonition-title">Example: A linear ODE and the LTI property</p>
+<p>Consider the system</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}(t)+4\dot{x}(t)+5x(t)=u(t),
+\qquad x(0)=0,\quad \dot{x}(0)=0.\]</div>
+<p>We can determine whether the input-output map is LTI without solving the differential equation explicitly.</p>
+<p><strong>Check linearity.</strong> Let <span class="math notranslate nohighlight">\(x_1(t)\)</span> and <span class="math notranslate nohighlight">\(x_2(t)\)</span> be the responses to <span class="math notranslate nohighlight">\(u_1(t)\)</span> and <span class="math notranslate nohighlight">\(u_2(t)\)</span>, respectively, each from zero initial state. For arbitrary real constants <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>, define <span class="math notranslate nohighlight">\(y(t)=\alpha x_1(t)+\beta x_2(t)\)</span>. Substituting gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\ddot{y}+4\dot{y}+5y
+&amp;=\alpha\bigl(\ddot{x}_1+4\dot{x}_1+5x_1\bigr)\\
+&amp;\quad+\beta\bigl(\ddot{x}_2+4\dot{x}_2+5x_2\bigr)\\
+&amp;=\alpha u_1+\beta u_2.
+\end{aligned}\end{split}\]</div>
+<p>Also, <span class="math notranslate nohighlight">\(y(0)=\dot{y}(0)=0\)</span>. Thus, <span class="math notranslate nohighlight">\(y\)</span> satisfies both the equation and the initial conditions for the combined input. By uniqueness of the solution, it is the response to that input, so the system is <strong>linear</strong>.</p>
+<p><strong>Check time invariance.</strong> For a delay <span class="math notranslate nohighlight">\(\tau\geq0\)</span>, define <span class="math notranslate nohighlight">\(y(t)=x(t-\tau)\)</span>, using the zero extension of <span class="math notranslate nohighlight">\(x\)</span> before <span class="math notranslate nohighlight">\(t=0\)</span>. Because the coefficients are constant,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\ddot{y}(t)+4\dot{y}(t)+5y(t)
+&amp;=\ddot{x}(t-\tau)+4\dot{x}(t-\tau)+5x(t-\tau)\\
+&amp;=u(t-\tau).
+\end{aligned}\end{split}\]</div>
+<p>Before the delayed input arrives, the system remains at rest. At <span class="math notranslate nohighlight">\(t=\tau\)</span>, the delayed response begins with <span class="math notranslate nohighlight">\(y(\tau)=x(0)=0\)</span> and <span class="math notranslate nohighlight">\(\dot{y}(\tau)=\dot{x}(0)=0\)</span>. It therefore satisfies the conditions for the response to the delayed input. The system is <strong>time-invariant</strong>, and hence <strong>LTI</strong>.</p>
+<p>The zero initial state matters: if both original responses had the same fixed nonzero initial state, their linear combination would generally have a different initial state. The full input-output map would then fail the linearity test, even though the differential equation is linear.</p>
+<p><strong>Does every linear ODE define an LTI system?</strong> Now replace the coefficient <span class="math notranslate nohighlight">\(4\)</span> by <span class="math notranslate nohighlight">\(4+t\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}(t)+(4+t)\dot{x}(t)+5x(t)=u(t).\]</div>
+<p>With zero initial state, the system is still <strong>linear</strong>: the superposition calculation works because <span class="math notranslate nohighlight">\(4+t\)</span> is a prescribed coefficient independent of the input and output. It is, however, <strong>time-varying</strong>. Shifting the original equation gives</p>
+<div class="math notranslate nohighlight">
+\[\ddot{y}(t)+(4+t-\tau)\dot{y}(t)+5y(t)=u(t-\tau),\]</div>
+<p>so substituting the shifted response into the unshifted governing equation yields</p>
+<div class="math notranslate nohighlight">
+\[\ddot{y}(t)+(4+t)\dot{y}(t)+5y(t)
+=u(t-\tau)+\tau\dot{y}(t).\]</div>
+<p>The extra term is generally nonzero. Thus, a delayed input does not simply produce a delayed output: this system is linear but not time-invariant. A linear ODE does <strong>not</strong> necessarily define an LTI system.</p>
+</div>
+</section>
+<section id="building-a-response-from-impulses">
+<h2>Building a response from impulses<a class="headerlink" href="#building-a-response-from-impulses" title="Link to this heading">#</a></h2>
+<p>Before deriving a general expression for the output, let us see what the LTI properties predict for a few brief inputs. We will model each input as an impulse and build the response by adding scaled, delayed copies of the response to a single impulse.</p>
 <div class="definition admonition">
 <p class="admonition-title">Definition (Dirac delta function)</p>
-<p>The Dirac delta function, denoted as <span class="math notranslate nohighlight">\(\delta(t)\)</span>, is a mathematical construct that models an idealized impulse or “tap” at a specific point in time, typically <span class="math notranslate nohighlight">\(t = 0\)</span>. It is defined to be zero everywhere except at <span class="math notranslate nohighlight">\(t = 0\)</span>, where it is infinitely high in such a way that its integral over the entire real line is equal to one. In other words, <span class="math notranslate nohighlight">\(\int_{-\infty}^{\infty} \delta(t) \, dt = 1\)</span>.</p>
-<p>The Dirac delta function is a generalized function, or distribution, rather than a regular function in the traditional sense. It is defined by how it acts under an integral, rather than by its value at individual points.</p>
-<p>The Dirac delta function is widely used in engineering and physics to represent instantaneous impulses and to analyze systems’ responses to such inputs.</p>
+<p>The <strong>Dirac delta</strong>, denoted <span class="math notranslate nohighlight">\(\delta(t)\)</span>, represents an idealized <strong>unit impulse</strong> applied at <span class="math notranslate nohighlight">\(t=0\)</span>. It is concentrated at a single instant and has unit area:</p>
+<div class="math notranslate nohighlight">
+\[\delta(t)=0\quad\text{for }t\neq 0,
+\qquad
+\int_{-\infty}^{\infty}\delta(t)\,dt=1.\]</div>
+<p>One way to picture an impulse is as the limit of a rectangular pulse whose duration shrinks toward zero while its height increases, keeping its area equal to one. This idealization is useful for modeling a brief, sharp input, such as a tap on a vibrating structure.</p>
+<p>Strictly speaking, <span class="math notranslate nohighlight">\(\delta(t)\)</span> is a <strong>generalized function</strong>, or <strong>distribution</strong>, rather than an ordinary function with a well-defined height at <span class="math notranslate nohighlight">\(t=0\)</span>. Its defining feature is how it acts inside an integral: for a sufficiently smooth signal <span class="math notranslate nohighlight">\(g(t)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\int_{-\infty}^{\infty}g(t)\delta(t-\tau)\,dt=g(\tau).\]</div>
+<p>This is the <strong>sifting property</strong>: an impulse at <span class="math notranslate nohighlight">\(t=\tau\)</span> picks out the value of the signal at that instant. The shifted impulse <span class="math notranslate nohighlight">\(\delta(t-\tau)\)</span> still has unit area, while <span class="math notranslate nohighlight">\(A\delta(t-\tau)\)</span> has area <span class="math notranslate nohighlight">\(A\)</span>. Thus, the strength of an impulse is specified by its area, rather than its height.</p>
 </div>
-<p>If <span class="math notranslate nohighlight">\(u(t) = \delta(t)\)</span>, then let <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span> denote the output response of an LTI due to an impulse input.</p>
-<p>(TODO: add figure)</p>
-<p>Now, consider what the response would be to the following scenarios:</p>
-<ul class="simple">
-<li><p>Doubled the magnitude of the input <span class="math notranslate nohighlight">\(u(t) = 2 \delta(t)\)</span>. By to the homogeneity property, the output would double, <span class="math notranslate nohighlight">\(2\tilde{x}(t)\)</span>.</p></li>
-<li><p>Delayed the input by <span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(u(t) = \delta(t - \tau)\)</span>. By the time-invariance property, the output would be delayed by <span class="math notranslate nohighlight">\(\tau\)</span>, <span class="math notranslate nohighlight">\(\tilde{x}(t - \tau)\)</span>.</p></li>
-<li><p>Two taps at <span class="math notranslate nohighlight">\(t=0\)</span> and <span class="math notranslate nohighlight">\(t=\tau\)</span> were provided, <span class="math notranslate nohighlight">\(u(t) = \delta(t) + \delta(t - \tau)\)</span>. By the superposition property, the output would be <span class="math notranslate nohighlight">\(\tilde{x}(t) + \tilde{x}(t - \tau)\)</span>.</p></li>
-</ul>
-<p>Given this, now consider what would happen if we the input was <span class="math notranslate nohighlight">\(N\)</span> number of impulses with various magnitudes <span class="math notranslate nohighlight">\(u_k\)</span> and at different times <span class="math notranslate nohighlight">\(\tau_k\)</span>.</p>
+<p>Let <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span> denote the <strong>impulse response</strong> of the system: the output produced by a unit impulse when the initial state is zero. In our input-output notation,</p>
 <div class="math notranslate nohighlight">
-\[ u(t) = \sum_{k=0}^N u_k \delta(t - \tau_k) \]</div>
-<p>Given the LTI properties, the output would be,</p>
+\[\tilde{x}(t)=T\{\delta(t)\}.\]</div>
+<p>We will consider a <strong>causal</strong> system, meaning that its output cannot depend on future inputs. In particular, <span class="math notranslate nohighlight">\(\tilde{x}(t)=0\)</span> for <span class="math notranslate nohighlight">\(t&lt;0\)</span>: the system cannot respond before the impulse is applied.</p>
+<div class="example admonition" id="ch2-four-impulses">
+<p class="admonition-title">Example: Four impulses and their combined response</p>
+<p>Consider a system whose impulse response is</p>
 <div class="math notranslate nohighlight">
-\[ x(t) = \sum_{k=0}^N u_k \tilde{x}(t - \tau_k) \]</div>
-<p>Now, if instead of summation, let us consider an integral. Intuitively, we can represent a smooth input signal <span class="math notranslate nohighlight">\(u(t)\)</span> as the sum of many many many impulses of varying magnitudes all stacked up together.</p>
+\[\tilde{x}(t)=e^{-t}H(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(H(t)\)</span> is the unit step. A unit impulse at <span class="math notranslate nohighlight">\(t=0\)</span> therefore produces an output that starts at one and decays exponentially. An impulse with area <span class="math notranslate nohighlight">\(a_i\)</span> applied at time <span class="math notranslate nohighlight">\(\tau_i\)</span> produces <span class="math notranslate nohighlight">\(a_i\tilde{x}(t-\tau_i)\)</span>: the same response, scaled by <span class="math notranslate nohighlight">\(a_i\)</span> and shifted to begin at <span class="math notranslate nohighlight">\(\tau_i\)</span>.</p>
+<p>Now apply four impulses with different areas at different times:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Impulse <span class="math notranslate nohighlight">\(i\)</span></p></th>
+<th class="head text-left"><p>Time <span class="math notranslate nohighlight">\(\tau_i\)</span></p></th>
+<th class="head text-left"><p>Area <span class="math notranslate nohighlight">\(a_i\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0.5\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0.65\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1.5\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0.95\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>3</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(2.5\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1.25\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>4</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(3.5\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(1.55\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The input is</p>
 <div class="math notranslate nohighlight">
-\[u(t) = \int_0^t u(\tau) \delta(t-\tau) d\tau\]</div>
-<p>Then passing this input signal into our LTI system,</p>
+\[u_4(t)=0.65\delta(t-0.5)+0.95\delta(t-1.5)
++1.25\delta(t-2.5)+1.55\delta(t-3.5).\]</div>
+<p>By homogeneity, time invariance, and superposition, the output from zero initial state is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{eqnarray}
-x(t) &amp;=&amp; T\{ u(t) \} \\
-    &amp;=&amp; T \left\{ \int_0^t u(\tau) \delta(t-\tau) d\tau \right\} \\
-    &amp;=&amp; \int_0^t u(\tau) T\{ \delta(t-\tau)\} d\tau\\
-    &amp;=&amp; \int_0^t u(\tau) \tilde{x}(t - \tau) d\tau\\
-    &amp;=&amp; u(t) * \tilde{x}(t)
-\end{eqnarray}
-\end{split}\]</div>
-<p>The operator <span class="math notranslate nohighlight">\(*\)</span> is known as the <strong>convolution</strong> operator. This derivation shows that the <em>impulse response</em> <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span> of the LTI system completely characterizes its output behavior given any arbitrary input signal <span class="math notranslate nohighlight">\(u(t)\)</span>.</p>
+\[\begin{split}\begin{aligned}
+x_4(t)&amp;=\sum_{i=1}^{4}a_i\tilde{x}(t-\tau_i)\\
+&amp;=\sum_{i=1}^{4}a_i e^{-(t-\tau_i)}H(t-\tau_i).
+\end{aligned}\end{split}\]</div>
+<p>Each contribution is zero before its impulse arrives. Afterward, it decays while later contributions are added on top of it. In the top row of <a class="reference internal" href="#fig-ch2-impulse-superposition-limit"><span class="std std-numref">Fig. 5</span></a>, the four colors match each input impulse to its individual response; the dark curve is their sum. For this chosen system, the output jumps when an impulse arrives, then decays until the next impulse. Other impulse responses can produce different shapes, but the same addition rule applies.</p>
+</div>
+<section id="from-four-impulses-to-a-continuous-input">
+<h3>From four impulses to a continuous input<a class="headerlink" href="#from-four-impulses-to-a-continuous-input" title="Link to this heading">#</a></h3>
+<p>In the example above, we found the response to four separate impulses by adding their individual contributions. We now want to extend this idea to an input that varies continuously over a time interval, such as</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}u(t)=\begin{cases}
+0.5+0.3t,&amp;0\leq t&lt;4,\\
+0,&amp;\text{otherwise}.
+\end{cases}\end{split}\]</div>
+<p>To build the output, we can borrow an idea from calculus: <strong>approximating the area under a curve using rectangles</strong>. We divide the time interval into smaller intervals, approximate the input on each one by a constant height, and add the resulting rectangle areas. As the number of rectangles increases and their widths approach zero, the sum approaches the integral.</p>
+<p>Here, we take one additional step: replace each rectangle by an impulse with the <strong>same area</strong>. This gives us a finite collection of impulses whose responses we already know how to combine. For the input above, divide <span class="math notranslate nohighlight">\([0,4]\)</span> into <span class="math notranslate nohighlight">\(N\)</span> equal intervals of width <span class="math notranslate nohighlight">\(\Delta\tau=4/N\)</span>. The rectangle over interval <span class="math notranslate nohighlight">\(i\)</span> has height <span class="math notranslate nohighlight">\(u(\tau_i)\)</span>, evaluated at its midpoint <span class="math notranslate nohighlight">\(\tau_i=(i-\tfrac12)\Delta\tau\)</span>. We place an impulse at that midpoint with area</p>
+<div class="math notranslate nohighlight">
+\[a_i=u(\tau_i)\Delta\tau.\]</div>
+<p>The factor <span class="math notranslate nohighlight">\(u(\tau_i)\)</span> is the rectangle’s height, and <span class="math notranslate nohighlight">\(\Delta\tau\)</span> is its width. Their product represents the input accumulated over that interval. Taking <span class="math notranslate nohighlight">\(N=4\)</span> gives exactly the four impulses in the example above. Taking <span class="math notranslate nohighlight">\(N=16\)</span> or <span class="math notranslate nohighlight">\(N=64\)</span> gives more closely spaced impulses, each with a smaller area. The corresponding impulse-train input and its output are</p>
+<div class="math notranslate nohighlight">
+\[u_N(t)=\sum_{i=1}^{N}u(\tau_i)\Delta\tau\,\delta(t-\tau_i),
+\qquad
+x_N(t)=\sum_{i=1}^{N}u(\tau_i)\tilde{x}(t-\tau_i)\Delta\tau.\]</div>
+<p>The factor <span class="math notranslate nohighlight">\(\Delta\tau\)</span> is essential, just as the rectangle width is essential when approximating an integral. As the intervals become narrower, each impulse’s area shrinks. For this linear input, the midpoint rectangles—and therefore the impulses—have the same total area, <span class="math notranslate nohighlight">\(4.4\)</span>, at every refinement. Keeping the individual impulse areas fixed while adding more impulses would increase the total input strength instead of refining the approximation.</p>
+<p>To calculate the output at time <span class="math notranslate nohighlight">\(t\)</span>, we weight each rectangle’s area by <span class="math notranslate nohighlight">\(\tilde{x}(t-\tau_i)\)</span>, which describes how the system responds over the elapsed time since that impulse arrived. The expression for <span class="math notranslate nohighlight">\(x_N(t)\)</span> is therefore a <strong>Riemann sum</strong>: it adds contributions of the form <span class="math notranslate nohighlight">\(u(\tau_i)\tilde{x}(t-\tau_i)\Delta\tau\)</span>. As <span class="math notranslate nohighlight">\(N\to\infty\)</span> and <span class="math notranslate nohighlight">\(\Delta\tau\to 0\)</span>, this sum approaches the convolution integral.</p>
+<p>The impulse train approximates the input through its accumulated effect, rather than by matching its value at every instant. In <a class="reference internal" href="#fig-ch2-impulse-superposition-limit"><span class="std std-numref">Fig. 5</span></a>, the output’s jumps become smaller as the spacing decreases, and the summed response approaches the dashed continuous-input response. Just as increasingly narrow rectangles recover the area under a curve, increasingly closely spaced impulses recover the response to the input.</p>
+<figure class="align-center" id="fig-ch2-impulse-superposition-limit">
+<a class="reference internal image-reference" href="_images/impulse-superposition-limit.svg"><img alt="Three rows compare 4, 16, and 64 impulses over the interval from 0 to 4. The arrows on the left encode impulse areas, which shrink as the spacing decreases. On the right, scaled exponential responses add to form the output. The summed output approaches a dashed continuous-input response as the number of impulses increases." src="_images/impulse-superposition-limit.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 5 </span><span class="caption-text">From finite superposition to a continuous-input response, using <span class="math notranslate nohighlight">\(\tilde{x}(t)=e^{-t}H(t)\)</span>. In the top row, each colored response corresponds to one of the four impulses. All impulse trains have the same total area, <span class="math notranslate nohighlight">\(4.4\)</span>. Arrow lengths indicate impulse areas, not finite signal heights. With smaller time steps, the summed output approaches the response to <span class="math notranslate nohighlight">\(u(t)=0.5+0.3t\)</span> on <span class="math notranslate nohighlight">\(0\leq t&lt;4\)</span>, with zero input outside this interval.</span><a class="headerlink" href="#fig-ch2-impulse-superposition-limit" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="convolution-integral">
+<h2>Convolution integral<a class="headerlink" href="#convolution-integral" title="Link to this heading">#</a></h2>
+<p>In the preceding section, we approximated an input by impulses whose areas matched the rectangles under its curve. Adding the corresponding responses gave a Riemann sum that approached the output as the time steps became smaller. We now make that limiting construction precise and derive the <strong>convolution integral</strong>. The same reasoning applies beyond our particular example: for a causal LTI system with zero initial state, we can build the response to a general input from scaled, shifted copies of its impulse response.</p>
+<p>The Dirac delta’s sifting property provides the continuous counterpart of the finite impulse train:</p>
+<div class="math notranslate nohighlight">
+\[u(t)=\int_{-\infty}^{\infty}u(\tau)\delta(t-\tau)\,d\tau.\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\tau\)</span> labels the time of each impulse, and <span class="math notranslate nohighlight">\(u(\tau)\)</span> weights its contribution. The discrete impulse area <span class="math notranslate nohighlight">\(u(\tau_i)\Delta\tau\)</span> from the previous section is replaced by the differential contribution <span class="math notranslate nohighlight">\(u(\tau)\,d\tau\)</span> inside the integral.</p>
+<p>For inputs for which the integral exists, we can build the output by adding the corresponding scaled and delayed impulse responses:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x(t)
+&amp;=T\left\{\int_{-\infty}^{\infty}u(\tau)\delta(t-\tau)\,d\tau\right\}\\
+&amp;=\int_{-\infty}^{\infty}u(\tau)T\{\delta(t-\tau)\}\,d\tau\\
+&amp;=\int_{-\infty}^{\infty}u(\tau)\tilde{x}(t-\tau)\,d\tau.
+\end{aligned}\end{split}\]</div>
+<p>The second line uses linearity to combine the individual responses, and the third uses time invariance to replace each shifted impulse by its shifted response. Since our input is zero for <span class="math notranslate nohighlight">\(\tau&lt;0\)</span> and the system is causal, only impulses applied between <span class="math notranslate nohighlight">\(0\)</span> and the observation time <span class="math notranslate nohighlight">\(t\)</span> contribute. Thus, for <span class="math notranslate nohighlight">\(t\geq 0\)</span>,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch2-convolution-response">
+<span class="eqno">(7)<a class="headerlink" href="#equation-eq-ch2-convolution-response" title="Link to this equation">#</a></span>\[x(t)=\int_0^t u(\tau)\tilde{x}(t-\tau)\,d\tau
+=(u*\tilde{x})(t).\]</div>
+<p>This operation is called <strong>convolution</strong>, denoted by <span class="math notranslate nohighlight">\(*\)</span>. At time <span class="math notranslate nohighlight">\(t\)</span>, the factor <span class="math notranslate nohighlight">\(u(\tau)\)</span> weights the input’s contribution at each earlier time <span class="math notranslate nohighlight">\(\tau\)</span>, while <span class="math notranslate nohighlight">\(\tilde{x}(t-\tau)\)</span> describes how that contribution evolves over the elapsed time <span class="math notranslate nohighlight">\(t-\tau\)</span>. The integral adds all these contributions to obtain the current output. Knowing the impulse response therefore lets us determine the system’s response to any input for which the convolution exists, provided the initial state is zero.</p>
 <div class="definition admonition">
 <p class="admonition-title">Definition (Convolution)</p>
-<p>Given two functions <span class="math notranslate nohighlight">\(g(t)\)</span> and <span class="math notranslate nohighlight">\(h(t)\)</span>, the <strong>convolution</strong> is,</p>
+<p>The <strong>convolution</strong> of two causal signals <span class="math notranslate nohighlight">\(g(t)\)</span> and <span class="math notranslate nohighlight">\(h(t)\)</span> is a new signal, denoted <span class="math notranslate nohighlight">\(g*h\)</span>. Since both signals are zero for <span class="math notranslate nohighlight">\(t&lt;0\)</span>, their convolution is also zero for <span class="math notranslate nohighlight">\(t&lt;0\)</span> and is defined for <span class="math notranslate nohighlight">\(t\geq 0\)</span> by</p>
 <div class="math notranslate nohighlight">
-\[ (g * h)(t) = g(t) * h(t) = \int_0^t g(t) h(t - \tau) d\tau\]</div>
+\[(g*h)(t)=\int_0^t g(\tau)h(t-\tau)\,d\tau,\]</div>
+<p>provided the integral exists. Here, <span class="math notranslate nohighlight">\(\tau\)</span> is the integration variable, while <span class="math notranslate nohighlight">\(t\)</span> is the time at which we evaluate the resulting signal.</p>
 </div>
 <div class="exercise admonition" id="ch2-convolution-commutative">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 4 </span> (Commutativity of convolution)</p>
 <section id="exercise-content">
-<p>Show that the convolution operator is commutative, i.e., show that <span class="math notranslate nohighlight">\((g * h)(t) = (h * g)(t)\)</span>.</p>
+<p>Show that convolution is <strong>commutative</strong>:</p>
+<div class="math notranslate nohighlight">
+\[ (g*h)(t)=(h*g)(t). \]</div>
+<p>In other words, interchanging the two signals does not change their convolution.</p>
 </section>
 </div>
-<p><strong>Remark.</strong> You may have come across the convolution operator in the context of machine learning or computer vision (i.e. <em>convolutional</em> neural networks (CNNs)”). Indeed, the principles behind CNNs come from LTI theory: they encode the fact that the neural network’s outputs to image inputs should be translation-invariant, i.e. a cat that has been moved 5 pixels to the right is still a cat.</p>
+<p><strong>Remark.</strong> Convolution also appears in image processing and <em>convolutional neural networks</em> (CNNs). There, the signals vary over spatial coordinates rather than time, and a filter is applied across an image to detect features such as edges. The connection to LTI systems is that convolution with a fixed filter is linear and <strong>translation-equivariant</strong>: shifting the input shifts the output by the same amount. This is the spatial counterpart of time invariance.</p>
+<p>Equivariance is different from <strong>translation invariance</strong>, where shifting the input leaves the output unchanged. If a cat moves five pixels to the right in an image, a convolutional feature map should shift with it; an image classifier, by contrast, should ideally still report “cat.” Convolution supplies the equivariant operation, while other architectural choices help a network produce an approximately invariant classification. In practical CNNs, image boundaries, padding, and downsampling can affect exact equivariance.</p>
 </section>
-<section id="so-i-just-need-to-compute-the-convolution-to-solve-lti-systems">
-<h2>So I just need to compute the convolution to solve LTI systems?!<a class="headerlink" href="#so-i-just-need-to-compute-the-convolution-to-solve-lti-systems" title="Permalink to this heading">#</a></h2>
-<p>Suppose that we have an LTI system, and you knew what its impulse response was. Then to model how the system would respond to any input signal <span class="math notranslate nohighlight">\(u(t)\)</span>, all we need to to do is to compute the convolution integral, and then we are done.
-Well, computing the convolution can be hard. Even if we could do solve it (e.g., numerically), we would have to perform the computation every time for each different input <span class="math notranslate nohighlight">\(u(t)\)</span>, and additionally, we do not have much insight into what the response may look like before we start solving it.</p>
-<p>Ideally, we can avoid solving this somewhat nasty convolution integral, and be able to analyze and extract intrinsic properties of the system independent of the kinds of input we feed in.</p>
-<p>Thinking back to your calculus class, what did you do when you encountered a nasty integral? You tried to see if you could perform a <em>change-of-variables</em>! We will do this, but with a very special choice for a change of variable, and this is known as the Laplace Transform…to the next chapter!</p>
+<section id="from-convolution-to-the-laplace-transform">
+<h2>From convolution to the Laplace transform<a class="headerlink" href="#from-convolution-to-the-laplace-transform" title="Link to this heading">#</a></h2>
+<p>The convolution integral gives us a systematic way to determine the output of an LTI system: once we know its impulse response, we can construct its response to any input for which the integral exists, assuming zero initial state. This is a powerful result, but evaluating the integral can still be difficult. Even when numerical computation is straightforward, a different input requires a new calculation.</p>
+<p>We also want more than a time history for one particular input. Will the system’s response decay or grow? Will it oscillate? How do its physical parameters affect its behavior? Ideally, we would like tools that reveal these properties and simplify the calculation of individual responses.</p>
+<p>In calculus, a useful substitution can turn a difficult integral into a simpler one. A similar strategy motivates our next step: represent signals in a form that makes the operations we need easier to perform. The <strong>Laplace transform</strong> takes us from the time domain to the <strong><span class="math notranslate nohighlight">\(s\)</span>-domain</strong>, where convolution becomes multiplication. In the next chapter, we will develop this transform and use it to turn differential equations into algebraic equations, providing a new way to calculate responses and understand system behavior.</p>
+<div class="exercise admonition" id="ch2-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 5 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>Can a single-input, single-output system have more than one state variable? Give an example.</p></li>
+<li><p>If an LTI system produces <span class="math notranslate nohighlight">\(x(t)\)</span> in response to <span class="math notranslate nohighlight">\(u(t)\)</span>, what is its response to <span class="math notranslate nohighlight">\(3u(t-2)\)</span>, assuming zero initial state? Which LTI properties justify your answer?</p></li>
+<li><p>Does time invariance mean that the input and output must be constant in time? Explain.</p></li>
+<li><p>What does the area of a Dirac impulse represent? Why do we describe an impulse by its area rather than its height?</p></li>
+<li><p>What is an impulse response, and why is knowing it enough to determine an LTI system’s response to other inputs, assuming zero initial state?</p></li>
+<li><p>In the convolution integral, what do <span class="math notranslate nohighlight">\(u(\tau)\)</span> and <span class="math notranslate nohighlight">\(\tilde{x}(t-\tau)\)</span> represent? Why does the integral run from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(t\)</span> for a causal system whose input begins at <span class="math notranslate nohighlight">\(t=0\)</span>?</p></li>
+<li><p>A force is applied to a mass–spring–damper system and then removed. Must the displacement immediately become zero? Explain how the impulse response and the system’s past inputs help determine what happens next.</p></li>
+<li><p>If convolution already gives us the output, what do we gain by introducing the Laplace transform?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong>Yes.</strong> A mass–spring–damper system can have one force input and one position output, while its state contains both position and velocity.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(3x(t-2)\)</span>.</strong> Homogeneity scales the response by three, and time invariance delays it by two seconds.</p></li>
+<li><p><strong>No.</strong> Time invariance means that the system’s governing rule stays the same; its inputs and outputs can vary with time.</p></li>
+<li><p><strong>The area specifies the impulse’s strength.</strong> For a force input, it represents the momentum imparted. An ideal impulse has no ordinary finite height, so its area is the meaningful quantity.</p></li>
+<li><p><strong>The impulse response is the output caused by a unit impulse from zero initial state.</strong> Other inputs can be built from scaled, shifted impulses, whose responses combine through convolution.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(u(\tau)\)</span> weights the input contribution at time <span class="math notranslate nohighlight">\(\tau\)</span>, while <span class="math notranslate nohighlight">\(\tilde{x}(t-\tau)\)</span> describes its response after the elapsed time <span class="math notranslate nohighlight">\(t-\tau\)</span>.</strong> The limits include all past inputs since the input began, while causality excludes future inputs.</p></li>
+<li><p><strong>No.</strong> The mass can continue moving because it retains displacement and velocity. Convolution includes contributions from past inputs that can persist after the force is removed.</p></li>
+<li><p><strong>The Laplace transform simplifies calculations and helps reveal system behavior.</strong> It turns convolution into multiplication and constant-coefficient differential equations into algebraic equations.</p></li>
+</ol>
+</div>
+</section>
+<section id="problems">
+<h2>Problems<a class="headerlink" href="#problems" title="Link to this heading">#</a></h2>
+<p>For the algebraic input-output rules below, treat each equation as a rule defined for all real times <span class="math notranslate nohighlight">\(t\)</span>. Test the properties for arbitrary input signals, rather than for one particular choice of <span class="math notranslate nohighlight">\(u(t)\)</span>.</p>
+<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 1. -->
+<div class="problem admonition" id="ch2-problem-linearity">
+<p class="admonition-title">Problem 1: Linearity of input-output maps</p>
+<p>For each input-output rule below, determine whether the system is <strong>linear</strong> with respect to the input <span class="math notranslate nohighlight">\(u(t)\)</span>.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(x(t)=3u(t)+5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=[u(t)]^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=t\,u(t)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=3u(t)\)</span>.</p></li>
+</ol>
+<p>Justify each answer using homogeneity and additivity, or give a counterexample showing that one of these properties fails.</p>
+</div>
+<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 2. -->
+<div class="problem admonition" id="ch2-problem-time-invariance">
+<p class="admonition-title">Problem 2: Time invariance of input-output maps</p>
+<p>For each input-output rule below, determine whether the system is <strong>time-invariant</strong>.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(x(t)=3u(t)+5\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=[u(t)]^2\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=t\,u(t)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=\sin\bigl(u(t)\bigr)\)</span>.</p></li>
+</ol>
+<p>Justify each answer by comparing the response to a shifted input <span class="math notranslate nohighlight">\(u(t-\tau)\)</span> with the shifted original output <span class="math notranslate nohighlight">\(x(t-\tau)\)</span>. A time-invariant system must give the same result for every input and every time shift.</p>
+</div>
+<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 3. -->
+<div class="problem admonition" id="ch2-problem-identifying-lti">
+<p class="admonition-title">Problem 3: Identifying LTI systems</p>
+<p>For each input-output rule below, determine whether the system is <strong>linear and time-invariant (LTI)</strong>.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(x(t)=[u(t)]^2-2u(t)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=5u(t)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=\lvert u(t)\rvert\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(x(t)=u(t)\sin t\)</span>.</p></li>
+</ol>
+<p>For each LTI system, show that both linearity and time invariance hold. For each system that is not LTI, identify at least one property that fails and demonstrate the failure with a calculation or counterexample.</p>
+</div>
 </section>
 </section>
 
@@ -545,8 +793,14 @@ Well, computing the convolution can be hard. Even if we could do solve it (e.g.,
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-of-lti-systems">Examples of LTI systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-response-from-impulses">Building a response from impulses</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#from-four-impulses-to-a-continuous-input">From four impulses to a continuous input</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolution-integral">Convolution integral</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#so-i-just-need-to-compute-the-convolution-to-solve-lti-systems">So I just need to compute the convolution to solve LTI systems?!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-convolution-to-the-laplace-transform">From convolution to the Laplace transform</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a></li>
 </ul>
   </nav></div>
 

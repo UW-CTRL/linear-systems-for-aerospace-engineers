@@ -1,22 +1,80 @@
-.admonition.definition {
-    background-color: #f0f8ff;
-    border-left: 5px solid #1e90ff;
-    padding: 10px;
+/* Opaque surfaces keep box contrast independent of the page background. */
+:root {
+    --book-box-text: #1f2937;
+    --book-exercise-bg: #eff6ff;
+    --book-exercise-title-bg: #dbeafe;
+    --book-exercise-accent: #1d4ed8;
+    --book-example-bg: #fff7ed;
+    --book-example-title-bg: #ffedd5;
+    --book-example-accent: #9a3412;
+    --book-definition-bg: #f0fdf4;
+    --book-definition-title-bg: #dcfce7;
+    --book-definition-accent: #166534;
+    --book-problem-bg: #faf5ff;
+    --book-problem-title-bg: #f3e8ff;
+    --book-problem-accent: #6b21a8;
+}
+
+/* Jupyter Book sets data-theme for both manual and automatic theme changes. */
+html[data-theme="dark"] {
+    --book-box-text: #e5e7eb;
+    --book-exercise-bg: #14243a;
+    --book-exercise-title-bg: #1c3353;
+    --book-exercise-accent: #93c5fd;
+    --book-example-bg: #302117;
+    --book-example-title-bg: #452c1b;
+    --book-example-accent: #fdba74;
+    --book-definition-bg: #172b23;
+    --book-definition-title-bg: #203c2d;
+    --book-definition-accent: #86efac;
+    --book-problem-bg: #261b36;
+    --book-problem-title-bg: #38264d;
+    --book-problem-accent: #d8b4fe;
+}
+
+div.admonition.exercise {
+    --book-box-bg: var(--book-exercise-bg);
+    --book-box-title-bg: var(--book-exercise-title-bg);
+    --book-box-accent: var(--book-exercise-accent);
+}
+
+/* Examples may be plain admonitions or exercises with :class: example. */
+div.admonition.example {
+    --book-box-bg: var(--book-example-bg);
+    --book-box-title-bg: var(--book-example-title-bg);
+    --book-box-accent: var(--book-example-accent);
+}
+
+div.admonition.definition {
+    --book-box-bg: var(--book-definition-bg);
+    --book-box-title-bg: var(--book-definition-title-bg);
+    --book-box-accent: var(--book-definition-accent);
+}
+
+div.admonition.problem {
+    --book-box-bg: var(--book-problem-bg);
+    --book-box-title-bg: var(--book-problem-title-bg);
+    --book-box-accent: var(--book-problem-accent);
+}
+
+div.admonition:is(.exercise, .example, .definition, .problem) {
+    background-color: var(--book-box-bg);
+    color: var(--book-box-text);
+    border-color: var(--book-box-accent);
+    border-left-width: 4px;
     border-radius: 5px;
 }
 
-
-.admonition.example {
-    background-color: #f0fff0;
-    border-left: 5px solid #c0fa9b;
-    padding: 10px;
-    border-radius: 5px;
+div.admonition:is(.exercise, .example, .definition, .problem) > .admonition-title {
+    background-color: var(--book-box-title-bg);
+    color: var(--book-box-accent);
 }
 
+div.admonition:is(.exercise, .example, .definition, .problem) > .admonition-title::after {
+    color: var(--book-box-accent);
+}
 
-.exercise.example {
-    background-color: #f0fff0;
-    border-left: 5px solid #c0fa9b;
-    padding: 10px;
-    border-radius: 5px;
+div.admonition:is(.exercise, .example, .definition, .problem) a {
+    color: var(--book-box-accent);
+    text-decoration: underline;
 }

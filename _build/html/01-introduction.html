@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Introduction &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,35 +28,37 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '01-introduction';</script>
@@ -187,9 +189,11 @@
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -386,8 +390,8 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-model">What is a model?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamical-systems">Dynamical systems</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-of-dynamical-sytems">Taxonomy of dynamical sytems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamical-systems">Dynamical Systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-of-dynamical-systems">Taxonomy of Dynamical Systems</a></li>
 </ul>
             </nav>
         </div>
@@ -400,78 +404,143 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="introduction">
-<h1>Introduction<a class="headerlink" href="#introduction" title="Permalink to this heading">#</a></h1>
-<p>These course notes will introduce the mathematical tools and techniques to model and analyze linear time-invariant dynamical systems.
-The concepts covered in this course provide the basis for a rich history of techniques that are ubiquitous throughout science and engineering, including but not limited to aeronautics and astronautics, electrical and communications engineering, synthetic biology, seismology, finance, robotics, and data science / machine learning.</p>
-<p>In the context of aerospace engineering, linear analysis provides a powerful framework for modeling and analyzing dynamical systems (more on what dynamical systems are later).
-The ability to model systems and analyze their properties provide engineers with the insights and predictions on how a system may behave over time and how it may respond to external inputs (e.g., disturbances, vibrations). It is with these models and insights that enable engineers to design more performant and robust solutions. Without such models and analysis techniques, the presence of vibrations and other external disturbances can, for example, lead to structural failures in components and equipment, and render guidance and navigation systems unstable.</p>
-<p>We will begin with the definition of what a “model” means in an engineering context, and then work our way to the concept of a <em>linear time invariant dynamical system</em>.</p>
+<h1>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h1>
+<p>Welcome to these course notes, which introduce the fundamental mathematical tools and techniques used to model and analyze linear time-invariant (LTI) dynamical systems. The concepts covered here form the foundation for a wide range of methods that are deeply embedded in science and engineering practice, including fields such as aeronautics, astronautics, electrical and communications engineering, synthetic biology, seismology, finance, robotics, and data science/machine learning. Mastery of these techniques equips you with a versatile toolkit for understanding, predicting, and shaping the behavior of complex systems across many domains.</p>
+<p>In aerospace engineering, linear analysis serves as a foundational tool for modeling and understanding dynamical systems (we will discuss exactly what we mean by “dynamical systems” shortly). The ability to construct models and analyze their properties gives engineers critical insight into how a system will behave over time and how it will respond to external influences such as disturbances and vibrations. With these analytical tools, engineers are empowered to design solutions that are both high-performing and robust. In contrast, without reliable models and systematic analysis techniques, issues like vibrations and external disturbances can result in structural failures or instability in navigation and guidance systems.</p>
+<p>In this introductory chapter, we will start by defining what a “model” means in the context of engineering. From there, we will build toward the key concept of a <em>linear time-invariant dynamical system</em>.</p>
 <section id="what-is-a-model">
-<h2>What is a model?<a class="headerlink" href="#what-is-a-model" title="Permalink to this heading">#</a></h2>
-<p>Real-world phenomena are complex. From weather patterns, fluid flow, motion of an aircraft, heat flow, animal population, spread of diseases, etc. There are many factors that influence the behavior, all the way from the atomic level, to the gravitational pull of the moon. So how does one go about describing these phenomena and analyzing them?</p>
-<p>Well, we need a <strong>model</strong>! Simply put, a model is a mathematical representation of a phenomenon that you wish to describe.
-A model should be:</p>
+<h2>What is a model?<a class="headerlink" href="#what-is-a-model" title="Link to this heading">#</a></h2>
+<p>Real-world phenomena are inherently complex. Consider examples such as weather patterns, fluid flow, aircraft motion, heat transfer, animal populations, or the spread of diseases. Countless factors influence system behavior, from atomic interactions up to external effects like the gravitational pull of the moon. How, then, do we go about describing and analyzing the current and future behavior of such phenomena?</p>
+<p>The answer is: we use a <strong>model</strong>. A model is a mathematical representation of a phenomenon that you want to describe or understand. Ideally, a model should be:</p>
 <ul class="simple">
-<li><p><strong>Descriptive</strong>: Provide information about the key attributes of interest</p></li>
-<li><p><strong>Predictive</strong>: Describe how the attributes behave over time and space</p></li>
+<li><p><strong>Descriptive</strong>: capturing the key attributes or features of interest.</p></li>
+<li><p><strong>Predictive</strong>: allowing us to anticipate how these attributes change over time and space.</p></li>
 </ul>
-<p>Models are essential to the engineering design process: as engineers, we rely on models to explain and predict the behavior of a system, to iterate upon designs more quickly (e.g. by using computer simulation), and to leverage the tools of mathematical analysis to inform design, specification, and experimentation. Inversely, we may also wish to compress data gathered from experiments into a model which may otherwise be difficult to specify from first-order principles (This process is called <em>system identification</em>, and will be briefly introduced near the end of the course). Models are also necessary for <em>decision-making and control</em>, i.e. manipulating real-time inputs to a system in order to produce some desired behavior.</p>
-<p>With a model, we can answer questions like</p>
+<p>Models are fundamental to the engineering design process. As engineers, we rely on models to explain and predict system behavior, iterate on designs more rapidly (such as through computer simulations), and apply mathematical analysis to inform design decisions, specifications, and experiments. Conversely, we may sometimes wish to distill experimental data into a model when the underlying system is too complex to specify from basic principles, a process known as <em>system identification</em> (which we will briefly introduce later in the course). Models are also essential for <em>decision-making and control</em>: that is, shaping real-time system inputs so as to achieve desired behavior.</p>
+<p>Having a model enables us to answer a variety of questions, such as:</p>
 <ul class="simple">
-<li><p>Is there some underlying structure or patterns in how the phenomena evolves?</p></li>
-<li><p>How sensitive is the behavior to changes to the environment (i.e., disturbances)?</p></li>
-<li><p>Does the behavior evolve in an unbounded or chaotic way?</p></li>
-<li><p>How responsive is the behavior?</p></li>
-<li><p>Does the behavior eventually settle to some equilibrium condition?</p></li>
+<li><p>Are there underlying structures or patterns in how the phenomenon evolves?</p></li>
+<li><p>How sensitive is the behavior to environmental changes or disturbances?</p></li>
+<li><p>Does the system evolve chaotically, or in a stable way?</p></li>
+<li><p>How responsive is the system to different inputs?</p></li>
+<li><p>Does the system tend toward a particular equilibrium over time?</p></li>
+<li><p>How does the system respond when we introduce a controlled input?</p></li>
 </ul>
-<p>But as mentioned above, real-world phenomena are complex! Accurately describing every minute detail of a phenomenon would be impossible! There are many things in the real-world that are very difficult to explain and/or is just inherently random. So is coming up with a model a lost cause? Well…no. Accepting the fact that we cannot completely describe every minute detail of the phenomenon, we need to decide when a model is “good enough” for whatever engineering design problem you are working on. In other words, we need to decide on what is an appropriate level of abstraction.</p>
-<p>But deciding what level of abstraction is appropriate for your particular engineering task can be hard. You need to think about why you want to haver a model in the first place. For example, if you are designing a control system for a high-precision tracking task (e.g., controling a laser), then you may want to have have a very accurate model. Or if you are doing some rough calculations to help you sketch out some preliminary designs for an aircraft wing, you may want to start with a rough model at first.</p>
-<p>Below is an illustration of what it means to abstract away the finer details of the real-world and come up with a mathematical model to describe the relevant features of the phenomenon.</p>
-<p><img alt="" src="_images/model_abstraction.png" /></p>
-<p>Ultimately, the thing to note is that “all models are wrong, but some are useful” – George Box.
-This quote emphasizes the idea that while no model can perfectly capture the complexities of reality, a well-constructed model can still provide valuable insights and predictions.</p>
+<p>As mentioned above, the real world is messy and complex. Describing every detail of a phenomenon is impossible as some aspects are poorly understood or fundamentally random. Does this mean modeling is a lost cause? Not at all! Instead, we accept that we cannot capture every detail and focus on creating models that are “good enough” for our engineering objectives. Even if you can come up with a very detailed and high-fidelity model, there would be computational costs associated with running the model to predict the behavior. This leads to the idea of <strong>model abstraction</strong>, deciding what details to capture, and which to ignore, based on the purpose of the model.</p>
+<p>Choosing the right level of abstraction depends on your specific engineering task. Why do you need a model? For a high-precision tracking problem (like laser control), you might seek a detailed, accurate model. For quick, early-stage design calculations (such as sizing an aircraft wing), a simpler, more approximate model may suffice.</p>
+<p>The illustration below highlights the process of abstracting away the unnecessary details of the real world (complicated boundary), arriving at a mathematical model that describes only the most relevant features of the phenomenon.</p>
+<figure class="align-center" id="fig-ch1-model-abstraction">
+<img alt="An irregular shape labeled Real world is transformed into a smooth ellipse labeled Model world, illustrating the simplification involved in mathematical modeling." src="_images/model_abstraction.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1 </span><span class="caption-text">Model abstraction: a mathematical model simplifies a complex real-world phenomenon, retaining the features relevant to the task while omitting unnecessary detail.</span><a class="headerlink" href="#fig-ch1-model-abstraction" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Ultimately, remember the famous quote from statistician George Box: “All models are wrong, but some are useful.” No model can perfectly capture the full complexity of reality, but a well-chosen model can still provide valuable insights and reliable predictions.</p>
+<div class="exercise admonition" id="01-introduction-exercise-0">
+
+<p class="admonition-title"><span class="caption-number">Exercise 1 </span> (Deciding on the right level of abstraction)</p>
+<section id="exercise-content">
+<p>Pick an advanced topic you recently learned (e.g., orbital mechanics, thermodynamics, Bernoulli’s principle, volume integrals, rocket equation). How would you explain this to a 5-year-old? A high schooler? A college freshman? An English major?</p>
+</section>
+</div>
 </section>
 <section id="dynamical-systems">
-<h2>Dynamical systems<a class="headerlink" href="#dynamical-systems" title="Permalink to this heading">#</a></h2>
-<p>So far, we have used the term “system” and “phenomena” somewhat interchangeably. Let’s get a little more concrete as to what we mean by that.
-Suppose there is a phenomenon we wish to model. By phenomenon, it could be things like the motion of an aircraft, the population of wolves and rabbits in a forest, the bending of an aircraft wing during flight. Within this phenomenon, there is a set of pertinent quantities, or variables, that describe the key properties. We refer to these pertinent quantities as the <strong>state</strong>, a minimal set of variables needed to describe the phenomenon at any given time <span class="math notranslate nohighlight">\(t\)</span>. The state is often denoted by a vector <span class="math notranslate nohighlight">\(\mathbf{x}(t)\in\mathbb{R}^n\)</span>.</p>
-<p>There are also quantities, or variables, that are not part of the state but still affects the behavior of the system.
-There can be inputs into the system whose values can be selected by a user. These are referred to as <strong>control inputs</strong>, and often denoted by <span class="math notranslate nohighlight">\(\mathbf{u}(t)\in\mathbb{R}^m\)</span>.
-There are also inputs into the system whose values is not determined by a user, but rather, due to some external uncontrolled factors from the environment. These are referred to as <strong>disturbance inputs</strong>, and often denoted by <span class="math notranslate nohighlight">\(\mathbf{d}(t)\in\mathbb{R}^p\)</span>.</p>
-<p><strong>Example:</strong> Motion of an aircraft. The states are position, velocities, orientation and orientation rates, the control inputs are the flaps on the elevator, rudder, and ailerons, and disturbance inputs can be due to wind gusts.</p>
-<p><strong>Example:</strong> Population of wolves and rabbits in a forest. The state can be the number of wolves and rabbits, the control inputs are how many trees are cut down/planted, and disturbance inputs can be the climate (e.g., flood, drought, snow).</p>
-<p>Now, notice that the values of the state evolve over time. In fact, at time <span class="math notranslate nohighlight">\(t\)</span>, the rate of change of the state <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(t)\)</span> depends on the current state <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span>, control <span class="math notranslate nohighlight">\(\mathbf{u}(t)\)</span>, and disturbance <span class="math notranslate nohighlight">\(\mathbf{d}(t)\)</span>.
-As such, we can describe the time evolution of the state as  <em>first-order</em> ordinary differential equation where <span class="math notranslate nohighlight">\(f\)</span> is a function describing the <strong>dynamics</strong> of the system:</p>
+<h2>Dynamical Systems<a class="headerlink" href="#dynamical-systems" title="Link to this heading">#</a></h2>
+<p>Up to this point, we have used the terms “system” and “phenomena” somewhat interchangeably. Let’s now clarify exactly what we mean by these words in the context of modeling.</p>
+<p>Suppose we wish to model a particular phenomenon, like the motion of an aircraft, the population dynamics of wolves and rabbits in a forest, or the bending of an aircraft wing during flight. Within each phenomenon, there exists a set of critical quantities or variables that describe its essential characteristics. We call these quantities the <strong>state</strong>: the minimal set of variables required to completely describe the system at any given moment in time <span class="math notranslate nohighlight">\(t\)</span>. The state is commonly represented as a vector, denoted <span class="math notranslate nohighlight">\(\mathbf{x}(t)\in\mathbb{R}^n\)</span>.</p>
+<p>Beyond the state, other variables also influence the system’s behavior. Some of these variables are <strong>control inputs</strong>, denoted by <span class="math notranslate nohighlight">\(\mathbf{u}(t)\in\mathbb{R}^m\)</span>, whose values can be manipulated by a user or controller to affect the system. Others are <strong>disturbance inputs</strong>, denoted by <span class="math notranslate nohighlight">\(\mathbf{d}(t)\in\mathbb{R}^p\)</span>, whose values arise from external sources outside the user’s control—such as unknown environmental forces or random disturbances.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: Motion of an aircraft</p>
+<p>The state might consist of position, velocity, orientation, and angular rates. The control inputs include deflections of the elevator, rudder, and ailerons, while disturbance inputs could represent wind gusts.</p>
+</div>
+<div class="example admonition">
+<p class="admonition-title">Example: Population dynamics in a forest</p>
+<p>The state could include the number of wolves and rabbits; control inputs might correspond to deliberate changes in tree planting or harvesting; disturbance inputs could represent fluctuations due to climate events like floods, droughts, or snowfall.</p>
+</div>
+<p>The value of the system state changes over time. At each instant <span class="math notranslate nohighlight">\(t\)</span>, the rate of change of the state, <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(t)\)</span>, depends on the current state <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span>, control inputs <span class="math notranslate nohighlight">\(\mathbf{u}(t)\)</span>, and disturbance inputs <span class="math notranslate nohighlight">\(\mathbf{d}(t)\)</span>. This time evolution of the state can generally be expressed using a <em>first-order</em> ordinary differential equation, where the function <span class="math notranslate nohighlight">\(f\)</span> encapsulates the <strong>dynamics</strong> of the system:</p>
 <div class="math notranslate nohighlight" id="equation-eq-ch1-dynamics">
-<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ch1-dynamics" title="Permalink to this equation">#</a></span>\[\dot{\mathbf{x}}(t) = f(\mathbf{x}(t), \mathbf{u}(t), \mathbf{d}(t), t).\]</div>
+<span class="eqno">(1)<a class="headerlink" href="#equation-eq-ch1-dynamics" title="Link to this equation">#</a></span>\[\dot{\mathbf{x}}(t) = f(\mathbf{x}(t), \mathbf{u}(t), \mathbf{d}(t), t).\]</div>
 <!-- {eq}`cs_14` -->
 <p>Collectively, we refer to the dynamics (i.e., first-order ODE), state, control, and disturbance as a <strong>dynamical system</strong>.</p>
 <p>Essentially, we have a first-order ODE. To compute the state at any time in the future given the current (initial) state, we can simply integrate the dynamics.</p>
 <div class="math notranslate nohighlight" id="equation-eq-ch1-dynamics-solution">
-<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ch1-dynamics-solution" title="Permalink to this equation">#</a></span>\[\mathbf{x}(t_f) = \mathbf{x}(t_0)  + \int_{t_0}^{t_f} f(\mathbf{x}(\tau), \mathbf{u}(\tau), \mathbf{d}(\tau), \tau) d\tau\]</div>
+<span class="eqno">(2)<a class="headerlink" href="#equation-eq-ch1-dynamics-solution" title="Link to this equation">#</a></span>\[\mathbf{x}(t_f) = \mathbf{x}(t_0)  + \int_{t_0}^{t_f} f(\mathbf{x}(\tau), \mathbf{u}(\tau), \mathbf{d}(\tau), \tau) d\tau\]</div>
 <div class="exercise admonition" id="ch1-dynamics">
 
-<p class="admonition-title"><span class="caption-number">Exercise 1 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 2 </span></p>
 <section id="exercise-content">
 <p>List other examples of dynamical systems.</p>
 </section>
 </div>
 </section>
-<section id="taxonomy-of-dynamical-sytems">
-<h2>Taxonomy of dynamical sytems<a class="headerlink" href="#taxonomy-of-dynamical-sytems" title="Permalink to this heading">#</a></h2>
-<p>We have just described what a dynamical system is, and we can see that dynamical systems are everywhere, from chemistry, biology, ecology, finance, engineering, etc. Let’s now focus more on dynamical systems in the context of aerospace engineering. In aerospace engineering, we will come across many <em>physical</em> systems (e.g., rigid bodies, structures, aircraft) that are governed by <em>physics</em> where the motion of objects are due to forces and moments. In other words, we are interested in <em>mechanical dynamical systems</em> which are systems that are governed by Newton’s 2nd law of motion, <span class="math notranslate nohighlight">\(\Sigma F=m\ddot{x}\)</span>.</p>
-<p>**Example: ** (TODO) Mass-spring-damper system.</p>
-<p>Even though we are restricting our study to mechanical dynamical systems, there still can be many different classes of dynamical systems. Let’s take a look at the following taxonomy.</p>
-<p><strong>TODO: Add diagram of taxonomy</strong></p>
+<section id="taxonomy-of-dynamical-systems">
+<h2>Taxonomy of Dynamical Systems<a class="headerlink" href="#taxonomy-of-dynamical-systems" title="Link to this heading">#</a></h2>
+<p>We have defined what a dynamical system is and seen that such systems appear in countless fields: chemistry, biology, ecology, finance, engineering, and many more. Let’s now narrow our focus to dynamical systems as encountered in aerospace engineering. In this context, we often deal with <em>physical</em> systems (such as rigid bodies, structural components, or entire aircraft) whose motion results from forces and moments, and whose behavior is governed by <em>physics</em>. Specifically, we are interested in <strong>mechanical dynamical systems</strong>, which are governed by Newton’s second law: <span class="math notranslate nohighlight">\(\Sigma F = m\ddot{x}\)</span>.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: Mass–spring–damper system</p>
+<p>Consider a mass <span class="math notranslate nohighlight">\(m\)</span> that moves horizontally and is connected to a fixed wall by a spring and a damper in parallel. An external force <span class="math notranslate nohighlight">\(u(t)\)</span> acts on the mass. This simple model can represent, for example, the motion of a piece of equipment on a vibration-isolating mount.</p>
+<figure class="align-center" id="fig-ch1-mass-spring-damper">
+<a class="reference internal image-reference" href="_images/mass-spring-damper-introduction.svg"><img alt="A mass m is connected to a fixed wall by a spring k and damper b in parallel on a frictionless surface. Displacement x(t) is positive to the right from the unforced equilibrium position, and the applied force u(t) is positive to the right." src="_images/mass-spring-damper-introduction.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">The mass–spring–damper system. The dashed line marks the equilibrium reference for the mass’s left edge; the illustrated displacement is positive.</span><a class="headerlink" href="#fig-ch1-mass-spring-damper" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>What do we want to predict?</strong> We care about the mass’s <strong>position</strong>, described by its displacement <span class="math notranslate nohighlight">\(x(t)\)</span> from the equilibrium position when no external force is applied. We take motion and forces to the right as positive. Our goal is to predict <span class="math notranslate nohighlight">\(x(t)\)</span> given the applied force and the initial conditions.</p>
+<p><strong>Identify the forces.</strong> Assume that the mass is constant, the surface is frictionless, and the spring and damper are linear, with constant stiffness <span class="math notranslate nohighlight">\(k&gt;0\)</span> and damping coefficient <span class="math notranslate nohighlight">\(b\geq 0\)</span>. The horizontal forces on the mass are:</p>
 <ul class="simple">
-<li><p><strong>Infinite vs finite dimensional</strong>: This refers to the size of the state vector. If there are a finite number of quantities we care about, then this is obviously a finite dimensional problem, e.g., position and orientation of an aircraft. Alternatively, if we are considering, say fluid flow or a continuous beam structure, then there are <em>infinite</em> number of molecules that we want to model. The latter typically results in a partial differential equation, but practically, these infinite dimensional problems are often broken down into a finite, albeit many, components, turning an infinite-dimensional problem into a finite one. This is essentially what happens in computational fluid dynamics (CFD) and finite element analysis (FEA). In this course, we are interested in <strong>finite-dimensional</strong> dynamical systems.</p></li>
-<li><p><strong>Linear vs nonlinear</strong>: The dynamics function <span class="math notranslate nohighlight">\(f\)</span> can be linear or nonlinear with respect to its input arguments. Linear dynamical systems are nice because they have nice and predictable properties, and we are able to leverage techniques from linear algebra. While nonlinear dynamics are harder to analyze and each type of nonlinear is unique. That is, techniques for a type of nonlinearity does not typically transfer to a different type of nonlinearity. In this course, we are interested in <strong>linear</strong> dynamical systems.</p></li>
-<li><p><strong>Time-invariant vs time-varying</strong>: Not only do the dynamics depend on state, control and disturbances, but it can also depend on time. Meaning the dynamics of the system may change depending on the time of day it is even though the initial conditions may be the same. For example, traffic flow is different during peak hours than it is during the middle of the night. Naturally, working with time-varying dynamics is more challenging. In this course, we are interested in <strong>time-invariant</strong> dynamical systems.</p></li>
+<li><p>The applied force: <span class="math notranslate nohighlight">\(F_{\mathrm{applied}}(t)=u(t)\)</span>.</p></li>
+<li><p>The spring force: <span class="math notranslate nohighlight">\(F_{\mathrm{spring}}(t)=-kx(t)\)</span>. The spring opposes displacement from equilibrium.</p></li>
+<li><p>The damping force: <span class="math notranslate nohighlight">\(F_{\mathrm{damper}}(t)=-b\dot{x}(t)\)</span>. The damper opposes the mass’s velocity relative to the fixed wall.</p></li>
 </ul>
-<p>The focus on <strong>linear time-invariant (LTI) dynamical systems</strong> may seem restrictive.
-In fact, one could argue that nothing in the real-world truly an LTI system. So why do we even bother studying LTI systems? Well, it’s because we can actually solve them! With the power of linear algebra, we can actually model, analyze, and perform computation with LTI systems.</p>
-<p>It turns out that the theory developed for linear analysis works quite well in practice, even for analyzing and controlling systems with nonlinear dynamics. In particular, by computing the 1st-order Taylor expansion (i.e., the <em>linearization</em> of a nonlinear system at an operating point), it is possible to apply the tools of linear analysis to local neighborhoods of nonlinear systems. In fact, iteratively repeating this process in a <em>feedback loop</em> forms the basis of many modern control techniques.
-Similarly, the richness of linear system theory provides promising practical directions for structural design as well: by building systems that have structural properties that closely approximate linear systems, engineers can build systems that are easier to control.</p>
+<p>The weight and normal force balance vertically, so they do not enter the horizontal equation of motion. The minus signs above encode the force directions: for instance, a positive displacement produces a spring force to the left, while a negative displacement produces a spring force to the right.</p>
+<p><strong>Apply Newton’s second law.</strong> The sum of the horizontal forces equals mass times acceleration:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch1-msd-force-balance">
+<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ch1-msd-force-balance" title="Link to this equation">#</a></span>\[m\ddot{x}(t)=u(t)-b\dot{x}(t)-kx(t).\]</div>
+<p>Rearranging gives the <strong>equation of motion</strong>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch1-msd-motion">
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ch1-msd-motion" title="Link to this equation">#</a></span>\[m\ddot{x}(t)+b\dot{x}(t)+kx(t)=u(t).\]</div>
+<p>This is a second-order ordinary differential equation. To predict the motion, we need both the initial position <span class="math notranslate nohighlight">\(x(t_0)\)</span> and the initial velocity <span class="math notranslate nohighlight">\(\dot{x}(t_0)\)</span>, along with the input <span class="math notranslate nohighlight">\(u(t)\)</span> for the time interval of interest.</p>
+<p><strong>Connect to the state.</strong> Even though position is the quantity we care about, position alone is not enough to predict the future: two masses at the same position can move in different directions or at different speeds. We therefore choose the two-component state</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}(t)=\begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}
+=\begin{bmatrix}x(t)\\\dot{x}(t)\end{bmatrix}.\end{split}\]</div>
+<p>Here, the scalar <span class="math notranslate nohighlight">\(x(t)\)</span> is the displacement, while the bold symbol <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> is the state vector. The equation of motion can now be written as two first-order equations:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch1-msd-state">
+<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ch1-msd-state" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+\dot{x}_1(t)&amp;=x_2(t),\\
+\dot{x}_2(t)&amp;=-\frac{k}{m}x_1(t)-\frac{b}{m}x_2(t)+\frac{1}{m}u(t).
+\end{aligned}\end{split}\]</div>
+<p>The position we want to observe is the <strong>output</strong>, <span class="math notranslate nohighlight">\(y(t)=x_1(t)\)</span>. This example has a finite-dimensional state, and its dynamics are linear and time-invariant when <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(b\)</span>, and <span class="math notranslate nohighlight">\(k\)</span> are constant—the system types we discuss next.</p>
+</div>
+<p>Even within the realm of mechanical dynamical systems, there exists a wide variety of system types. To better understand these, let’s consider the following taxonomy:</p>
+<figure class="align-center" id="fig-ch1-dynamical-systems-taxonomy">
+<a class="reference internal image-reference" href="_images/dynamical-systems-taxonomy.svg"><img alt="Mechanical dynamical systems branch into finite-dimensional and infinite-dimensional systems, then into linear and nonlinear systems, and finally into time-invariant and time-varying systems. All eight combinations are shown. The finite-dimensional, linear, time-invariant branch is highlighted as the course focus." src="_images/dynamical-systems-taxonomy.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 3 </span><span class="caption-text">A taxonomy of mechanical dynamical systems. Each path combines three independent distinctions: state dimension, linearity, and time dependence. The blue path marks the finite-dimensional, linear, time-invariant systems studied in this course.</span><a class="headerlink" href="#fig-ch1-dynamical-systems-taxonomy" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Infinite vs. Finite Dimensional:</strong> The dimensionality refers to the size of the state vector describing the system. When only a finite number of variables are required (such as the position and orientation of an aircraft), the system is said to be finite dimensional. In contrast, modeling a fluid flow or a continuous beam theoretically involves an <em>infinite</em> number of degrees of freedom (e.g., the positions of all the fluid particles), which leads to partial differential equations since there is a continuum in both time and space. However, in practice, solving PDEs involves discretizing the problem, breaking it into a large but finite number of components, using techniques such as computational fluid dynamics (CFD) or finite element analysis (FEA). In this course, we focus on <strong>finite-dimensional</strong> dynamical systems.</p></li>
+<li><p><strong>Linear vs. Nonlinear:</strong> The system dynamics, described by the function <span class="math notranslate nohighlight">\(f\)</span>, may be linear or nonlinear in their inputs. <em>Linear</em> dynamical systems are particularly attractive because they possess predictable properties, and we can leverage powerful tools from linear algebra to analyze them. <em>Nonlinear</em> systems, on the other hand, are generally much more challenging: each nonlinear phenomenon can exhibit unique behavior, and analytical techniques do not typically transfer between different types of nonlinearities. For the purposes of this course, we concentrate on <strong>linear</strong> dynamical systems.</p></li>
+<li><p><strong>Time-Invariant vs. Time-Varying:</strong> Some systems possess dynamics that are constant over time (time-invariant), while others can change as time progresses (time-varying). For example, the traffic flow on a road can change dramatically between rush hour and late at night, illustrating time-varying dynamics. Time-invariant systems are generally easier to analyze and design for. In this course, we are interested in <strong>time-invariant</strong> dynamical systems.</p></li>
+</ul>
+<p>Our focus on <strong>linear time-invariant (LTI) dynamical systems</strong> might at first seem overly restrictive. After all, it is fair to say that no real-world system is truly LTI. So, why dedicate so much attention to these systems? The key reason is that LTI systems are <em>solvable</em>. Thanks to linear algebra, we can rigorously model, analyze, and compute with LTI systems.</p>
+<p>Moreover, the tools and theory developed for linear systems often work surprisingly well in practice, even when analyzing and controlling nonlinear systems. By taking the first-order Taylor expansion (i.e., <em>linearizing</em> a nonlinear system around an operating point), we can apply linear system analysis locally. Iteratively applying this linearization in a <em>feedback loop</em> is a core concept in many modern control algorithms.</p>
+<p>Similarly, the depth and versatility of linear system theory influences how engineers design structures: by building systems whose properties approximate those of linear systems, we can create engineered systems that are easier to analyze and control.</p>
+<div class="exercise admonition" id="01-introduction-exercise-2">
+
+<p class="admonition-title"><span class="caption-number">Exercise 3 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ul class="simple">
+<li><p>As an engineer, why is it important to have a model of the system you are studying?</p></li>
+<li><p>Is a more complex and detailed model always better?</p></li>
+<li><p>What does LTI stand for?</p></li>
+<li><p>Why should we care about LTI systems even though almost all real-world systems are not LTI?</p></li>
+</ul>
+</section>
+</div>
 </section>
 </section>
 
@@ -540,8 +609,8 @@ Similarly, the richness of linear system theory provides promising practical dir
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-a-model">What is a model?</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamical-systems">Dynamical systems</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-of-dynamical-sytems">Taxonomy of dynamical sytems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamical-systems">Dynamical Systems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#taxonomy-of-dynamical-systems">Taxonomy of Dynamical Systems</a></li>
 </ul>
   </nav></div>
 

@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Modal decomposition &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,35 +28,37 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '08-modal-decomposition';</script>
@@ -187,9 +189,11 @@
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -403,21 +407,21 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="modal-decomposition">
-<h1>Modal decomposition<a class="headerlink" href="#modal-decomposition" title="Permalink to this heading">#</a></h1>
-<p>In the previous chapter, the concept of state space representation and dynamics were introduced. As reminder, we are represent all relevant and necessary information about the system in the form of a <strong>state vector</strong> <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> and describe how the the values of the state vector changes as a function of time and input <span class="math notranslate nohighlight">\(\mathbf{u}(t)\)</span> using a <strong>first-order ordinary differential equation</strong> <span class="math notranslate nohighlight">\(\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})\)</span>. Yet, computing the solution <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> given the dynamics and control signal (see <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(11)</a>) in closed form is not straightforward given the integral and matrix exponential.</p>
+<h1>Modal decomposition<a class="headerlink" href="#modal-decomposition" title="Link to this heading">#</a></h1>
+<p>In the previous chapter, the concept of state space representation and dynamics were introduced. As reminder, we are represent all relevant and necessary information about the system in the form of a <strong>state vector</strong> <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> and describe how the the values of the state vector changes as a function of time and input <span class="math notranslate nohighlight">\(\mathbf{u}(t)\)</span> using a <strong>first-order ordinary differential equation</strong> <span class="math notranslate nohighlight">\(\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})\)</span>. Yet, computing the solution <span class="math notranslate nohighlight">\(\mathbf{t}\)</span> given the dynamics and control signal (see <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(25)</a>) in closed form is not straightforward given the integral and matrix exponential.</p>
 <p>To simplify the problem a little further, with the hopes of obtaining a closed-formed solution for describing the motion of the system, consider the case where there is no input <span class="math notranslate nohighlight">\(\mathbf{u}(t)=0\)</span> for all <span class="math notranslate nohighlight">\(t\)</span>. But instead, the system will move due to non-zero initial conditions. For instance, consider a beam, we are interested in how it may behave given some initial displacement.
 What we will discover is that the motion, while it may look complex at a first glance, is actually a result of a combination of simpler motions, each with a certain direction and frequency. In fact, given that we are concerned with <em>linear</em> time-invariant systems of multiple dimensions, these directions and frequences actually correspond to the eigenvectors and eigenvalues of the system respectively.</p>
 <section id="free-vibrations-undamped-state-space-approach">
-<h2>Free vibrations (Undamped): State-space approach<a class="headerlink" href="#free-vibrations-undamped-state-space-approach" title="Permalink to this heading">#</a></h2>
+<h2>Free vibrations (Undamped): State-space approach<a class="headerlink" href="#free-vibrations-undamped-state-space-approach" title="Link to this heading">#</a></h2>
 <p>As mentioned above, we consider the case with zero input, and we are interested in how the system responds to non-zero initial conditions. The term <em>free vibrations</em> refer to this setting—the system is allowed to freely move (we will later see that the motion can be viewed as vibrations). Additionally, we will consider the undamped case, i.e., the damping term is zero.</p>
-<p>Recall from <a class="reference internal" href="07-state-space.html#equation-eq-ch7-general-2nd-order-dynamics">(9)</a>, a general second-order <span class="math notranslate nohighlight">\(n\)</span>-dimensional system can be written as,</p>
+<p>Recall from <a class="reference internal" href="07-state-space.html#equation-eq-ch7-general-2nd-order-dynamics">(23)</a>, a general second-order <span class="math notranslate nohighlight">\(n\)</span>-dimensional system can be written as,</p>
 <div class="math notranslate nohighlight">
 \[ M\ddot{\mathbf{x}} + C\dot{\mathbf{x}} + K{\mathbf{x}} = B\mathbf{u} , \quad \mathbf{x}\in\mathbb{R}^n, \: \mathbf{u} \in \mathbb{R}^m,\]</div>
 <p>With no damping and no control inputs, we end up with</p>
 <div class="math notranslate nohighlight">
 \[ M\ddot{\mathbf{x}}  + K{\mathbf{x}} = 0 \]</div>
 <p>Now, the goal is to determine an expression for <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> which describes how each of the variables (e.g., positions of each mass) behaves over time.
-To do this, we leverage the closed-form expression for state space dynamics <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(11)</a>.
+To do this, we leverage the closed-form expression for state space dynamics <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(25)</a>.
 Hence first, we need to convert our second order system above into the standard state space dynamics form (first order equation).</p>
 <p>Using state augmentation, we have</p>
 <div class="math notranslate nohighlight">
@@ -427,13 +431,13 @@ Hence first, we need to convert our second order system above into the standard 
 <p>The equation of motion <span class="math notranslate nohighlight">\( M \ddot{x} + K x = 0 \)</span> can be rearranged to <span class="math notranslate nohighlight">\(\ddot{x} = -M^{-1}Kx\)</span>.
 Thus the first order state space dynamics become</p>
 <div class="math notranslate nohighlight" id="equation-eq-ch8-undamped-state-space-dynamics">
-<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ch8-undamped-state-space-dynamics" title="Permalink to this equation">#</a></span>\[\begin{split}\dot{\mathbf{q}} = \begin{bmatrix} \dot{x} \\ \ddot{x} \end{bmatrix} = \underbrace{\begin{bmatrix} 0 &amp; I \\ -M^{-1}K &amp; 0 \end{bmatrix}}_{A \text{ matrix}}\begin{bmatrix} x \\ \dot{x} \end{bmatrix}\end{split}\]</div>
-<p>Using <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(11)</a>, we see that the solution is,</p>
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-ch8-undamped-state-space-dynamics" title="Link to this equation">#</a></span>\[\begin{split}\dot{\mathbf{q}} = \begin{bmatrix} \dot{x} \\ \ddot{x} \end{bmatrix} = \underbrace{\begin{bmatrix} 0 &amp; I \\ -M^{-1}K &amp; 0 \end{bmatrix}}_{A \text{ matrix}}\begin{bmatrix} x \\ \dot{x} \end{bmatrix}\end{split}\]</div>
+<p>Using <a class="reference internal" href="07-state-space.html#equation-eq-ch7-state-space-solution">(25)</a>, we see that the solution is,</p>
 <div class="math notranslate nohighlight">
 \[ \mathbf{q}(t) = e^{At}\mathbf{q}(0)\]</div>
 <p>But notice that the matrix exponential term is non-trivial. Sure, we can call a function and it will spit out a number, but it doesn’t quite provide any insight how <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> changes over time. For instance, is there any structure or predictable patterns? Perhaps if we analyzed <span class="math notranslate nohighlight">\(e^{At}\)</span> from a different perspective, or a different reference frame, the structure or pattern could become more obvious…</p>
 <section id="try-a-clever-change-of-variables-eigen-decomposition">
-<h3>Try a clever change of variables: Eigen decomposition!<a class="headerlink" href="#try-a-clever-change-of-variables-eigen-decomposition" title="Permalink to this heading">#</a></h3>
+<h3>Try a clever change of variables: Eigen decomposition!<a class="headerlink" href="#try-a-clever-change-of-variables-eigen-decomposition" title="Link to this heading">#</a></h3>
 <p>Assume that the matrix <span class="math notranslate nohighlight">\(A\)</span> is eigen decomposable, with eigenvectors and eigenvalues <span class="math notranslate nohighlight">\((\mathbf{v}_1, \lambda_1), (\mathbf{v}_2, \lambda_2), \ldots, (\mathbf{v}_{2n}, \lambda_{2n})\)</span>.
 Note that there are <span class="math notranslate nohighlight">\(2n\)</span> eigenvectors/values because since <span class="math notranslate nohighlight">\(\mathbf{x} \in \mathbb{R}^n\)</span>,  <span class="math notranslate nohighlight">\(A \in \mathbb{R}^{2n \times 2n}\)</span>.
 Then we have <span class="math notranslate nohighlight">\(A = VDV^{-1}\)</span> where <span class="math notranslate nohighlight">\(V = [\mathbf{v}_1,\ldots, \mathbf{v}_{2n}]\)</span> and eigenvalues <span class="math notranslate nohighlight">\(D = \text{diag}([\lambda_1, \ldots, \lambda_{2n}])\)</span>.</p>
@@ -489,13 +493,13 @@ Using the expression we have for <span class="math notranslate nohighlight">\(\m
 &amp;= \alpha_1e^{\lambda_1 t}\mathbf{v}_1 + \ldots + \alpha_{2n}e^{\lambda_{2n} t}\mathbf{v}_{2n}\\ 
 &amp;= \sum_{i=1}^{2n} \alpha_ie^{\lambda_i t}\mathbf{v}_i
 \end{split}\]</div>
-<p>So what can we conclude after all this? Well, the solution <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> is simply the linear combination of the eigenvalues where the coefficients <span class="math notranslate nohighlight">\(\alpha_ie^{\lambda_i t}\)</span> depend on the initial conditions projected into the eigenbasis and eigenvalue. So finding the solution to <span class="math notranslate nohighlight">\( M\ddot{\mathbf{x}}  + K{\mathbf{x}} = 0 \)</span> boils down to finding the eigenvalues and eigenvectors of the <span class="math notranslate nohighlight">\(A\)</span> matrix with size <span class="math notranslate nohighlight">\(2n \times 2n\)</span> from <a class="reference internal" href="#equation-eq-ch8-undamped-state-space-dynamics">(12)</a>.</p>
+<p>So what can we conclude after all this? Well, the solution <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> is simply the linear combination of the eigenvalues where the coefficients <span class="math notranslate nohighlight">\(\alpha_ie^{\lambda_i t}\)</span> depend on the initial conditions projected into the eigenbasis and eigenvalue. So finding the solution to <span class="math notranslate nohighlight">\( M\ddot{\mathbf{x}}  + K{\mathbf{x}} = 0 \)</span> boils down to finding the eigenvalues and eigenvectors of the <span class="math notranslate nohighlight">\(A\)</span> matrix with size <span class="math notranslate nohighlight">\(2n \times 2n\)</span> from <a class="reference internal" href="#equation-eq-ch8-undamped-state-space-dynamics">(26)</a>.</p>
 <p>So are we done? Is that as much structure we can possibly extract from the problem? Not quite. There are a few things to note.
 First, the original problem was to find <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span>, but now, with the state space augmentation, we are now solving for <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> which is twice is big as <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span>. Furthermore, <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> consists of <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(t)\)</span> which can alternatively be obtained by differentiating <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span>. So essentially, by augmenting the state to conform to the standard state space dynamics formulation, we have made the problem slightly redundant.</p>
 <p>Let’s take a closer look at <span class="math notranslate nohighlight">\(A\)</span> and see if there anything we can do to hopefully simplfy the problem further.</p>
 </section>
 <section id="long-derivation">
-<h3>Long derivation<a class="headerlink" href="#long-derivation" title="Permalink to this heading">#</a></h3>
+<h3>Long derivation<a class="headerlink" href="#long-derivation" title="Link to this heading">#</a></h3>
 <p>We have
 <span class="math notranslate nohighlight">\( A = \begin{bmatrix} 0 &amp; I \\ -M^{-1}K &amp; 0 \end{bmatrix}\)</span> and we wish to find the eigenvalue and vectors.
 Let <span class="math notranslate nohighlight">\((\lambda, \mathbf{v})\)</span> be an eigenvalue-vector pair. In particular, let’s divide <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> into two equal components, <span class="math notranslate nohighlight">\(\mathbf{v} = \begin{bmatrix} \mathbf{v}^{x} \\ \mathbf{v}^{\dot{x}} \end{bmatrix}\)</span>. Then the eigenpairs should satisfy</p>
@@ -534,7 +538,7 @@ With this in mind, and using Euler’s formula and trusting that the imaginary p
 <p>The eigenvectors are referred to as <strong>mode shapes</strong> or the <strong>modes</strong> of the system, while the eigenvalues are referred to as the  <strong>natural (angular) frequencies</strong> of the system.</p>
 </section>
 <section id="practical-approach">
-<h3>Practical approach<a class="headerlink" href="#practical-approach" title="Permalink to this heading">#</a></h3>
+<h3>Practical approach<a class="headerlink" href="#practical-approach" title="Link to this heading">#</a></h3>
 <p>So that derivation above was somewhat long, and a little redundant in that the we are mainly interested in finding <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> and not <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span>.
 So now let’s summarize the steps needed to compute the solution, taking into the account all the insights we gained from the above derivation.</p>
 <p>We wish to solve the problem <span class="math notranslate nohighlight">\( M\ddot{\mathbf{x}}  + K{\mathbf{x}} = 0 \)</span>, with initial conditions <span class="math notranslate nohighlight">\(\mathbf{x}(0) = \mathbf{x}_0\)</span> and <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(0) = \dot{\mathbf{x}}_0\)</span>.</p>

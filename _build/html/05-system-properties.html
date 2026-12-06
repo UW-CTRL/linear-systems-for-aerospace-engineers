@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>System response properties &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,41 +28,43 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '05-system-properties';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="State-space representation" href="07-state-space.html" />
+    <link rel="next" title="Modeling" href="06-modeling.html" />
     <link rel="prev" title="The Transfer Function" href="04-transfer-function.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -187,9 +189,11 @@
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -385,9 +389,17 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-response">Transient response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-response">Transient response</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-response-of-a-second-order-system">Step response of a second-order system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-transient-behavior">Measures of transient behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pole-locations-and-transient-specifications">Pole locations and transient specifications</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-response">Steady-state response</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability">Stability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability">Stability</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-stability-from-the-poles">Checking stability from the poles</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -400,85 +412,300 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="system-response-properties">
-<h1>System response properties<a class="headerlink" href="#system-response-properties" title="Permalink to this heading">#</a></h1>
-<p>The output response will be excited due to an input, such as an impulse or step. The nature of the excitation will depend on transfer function, specifically, the poles and zeros.
-This response can be decomposed the response into two parts: the transient response, and the steady-state response.</p>
-<p>Assuming the system is <em>stable</em> (more on this in a bit), let us introduce and describe the transient response and steady-state response.</p>
+<h1>System response properties<a class="headerlink" href="#system-response-properties" title="Link to this heading">#</a></h1>
+<p>In Chapter 4, we used transfer functions to calculate system responses and connected the poles to exponential decay and oscillation. We now examine the features of those responses that matter in engineering: how quickly the output settles, how much it overshoots, and what behavior remains in the long term. These features depend on the system’s poles and zeros as well as the applied input. Unless stated otherwise, we will consider responses from zero initial state, with particular emphasis on the unit-step response.</p>
+<p>For a stable system whose natural response decays, it is useful to separate the output into a <strong>transient response</strong>, which dies away over time, and a <strong>steady-state response</strong>, which describes the behavior that remains. For a step input, the steady-state response is a constant final value, while the transient describes how the output approaches it. We begin by studying these two parts for second-order systems, then introduce a more precise description of stability.</p>
 <section id="transient-response">
-<h2>Transient response<a class="headerlink" href="#transient-response" title="Permalink to this heading">#</a></h2>
-<p>The transient response refers to the short-term response of the output; how it immediately responds to the input, such as how quickly it tracks the input, how much it overshoots, or much it oscillates.
-For general transfer functions, finding a closed form solution for the transient response can be difficult. One would solve for the time response of the output by taking the inverse Laplace transform, and then extract properties from that analytic expression.
-However, for second-order systems, key transient response properties can be immediately inferred by looking at the characteristic equation.</p>
-<p>Recall that a standard second-order system (from <a class="reference internal" href="04-transfer-function.html#equation-eq-ch4-msd">(5)</a>), is</p>
+<h2>Transient response<a class="headerlink" href="#transient-response" title="Link to this heading">#</a></h2>
+<p>The <strong>transient response</strong> is the part of the output that dies away as the system approaches its steady-state behavior. For a step input, it determines how quickly the output reaches its final value, whether it overshoots, and how much it oscillates along the way. We can measure these features from a computed response, but standard second-order models also give useful formulas that connect them directly to the poles.</p>
+<section id="step-response-of-a-second-order-system">
+<h3>Step response of a second-order system<a class="headerlink" href="#step-response-of-a-second-order-system" title="Link to this heading">#</a></h3>
+<p>Recall the standard second-order transfer function from <a class="reference internal" href="04-transfer-function.html#equation-eq-ch4-2nd-order-system">(14)</a>:</p>
 <div class="math notranslate nohighlight">
-\[G(s) = K \frac{\omega_n^2}{s^2 + 2 \zeta \omega_n s + \omega_n^2}.\]</div>
-<p>Let us complete the square in the denominator,</p>
+\[G(s)=K\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}.\]</div>
+<p>For the formulas below, assume <span class="math notranslate nohighlight">\(K&gt;0\)</span>, <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span>, and an <strong>underdamped</strong> system with <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>. Define the exponential decay rate and damped natural frequency as</p>
 <div class="math notranslate nohighlight">
-\[G(s) = K \frac{\omega_n^2}{(s + \sigma)^2 + \omega_n^2(1 - \zeta^2)}, \qquad \sigma = \zeta\omega_n.\]</div>
-<p>Let us consider the step response <span class="math notranslate nohighlight">\(U(s) = \frac{1}{s}\)</span>. Then we have
-<span class="math notranslate nohighlight">\(X(s) = \frac{1}{s}\frac{K\omega_n^2}{(s + \sigma)^2 + \omega_n^2(1 - \zeta^2)}\)</span></p>
-<p>Applying partial fractions, we have</p>
+\[\sigma=\zeta\omega_n,
+\qquad
+\omega_d=\omega_n\sqrt{1-\zeta^2}.\]</div>
+<p>The poles are <span class="math notranslate nohighlight">\(-\sigma\pm i\omega_d\)</span>. Completing the square gives</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{\omega_n^2}{(s+\sigma)^2+\omega_d^2}.\]</div>
+<p>For a unit step input and zero initial state, <span class="math notranslate nohighlight">\(U(s)=1/s\)</span>. Partial fractions give</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+X(s)&amp;=\frac{K\omega_n^2}{s\bigl((s+\sigma)^2+\omega_d^2\bigr)}\\
+&amp;=K\left[\frac{1}{s}
+-\frac{s+\sigma}{(s+\sigma)^2+\omega_d^2}
+-\frac{\sigma}{(s+\sigma)^2+\omega_d^2}\right].
+\end{aligned}\end{split}\]</div>
+<p>Taking the inverse Laplace transform yields</p>
 <div class="math notranslate nohighlight" id="equation-eq-5-step-response-time">
-<span class="eqno">(7)<a class="headerlink" href="#equation-eq-5-step-response-time" title="Permalink to this equation">#</a></span>\[X(s) = K \left( 1 - e^{-\sigma t} \cos (\omega_n\sqrt{1 - \zeta^2}t) - \frac{\zeta}{\sqrt{1 - \zeta^2}} e^{-\sigma t} \sin(\omega_n\sqrt{1 - \zeta} t) \right)\]</div>
-<p>The step response is shown below for various values of <span class="math notranslate nohighlight">\(0 &lt; \zeta \leq 1\)</span>.</p>
-<p>TOOD: Add figure</p>
-<!-- Consider the step response for some value of $0 < \zeta \leq 1$.  -->
-<p>We can describe some key characteristics of the transient response.</p>
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq-5-step-response-time" title="Link to this equation">#</a></span>\[x(t)=K\left[1-e^{-\sigma t}
+\left(\cos(\omega_d t)+\frac{\sigma}{\omega_d}\sin(\omega_d t)\right)\right],
+\qquad t\geq 0.\]</div>
+<p>The constant term <span class="math notranslate nohighlight">\(K\)</span> is the steady-state value. The remaining terms form the transient response: an oscillation whose amplitude decays exponentially. A larger <span class="math notranslate nohighlight">\(\sigma\)</span> produces faster decay, while <span class="math notranslate nohighlight">\(\omega_d\)</span> determines the oscillation frequency.</p>
+<p><a class="reference internal" href="#fig-ch5-second-order-step-responses"><span class="std std-numref">Fig. 9</span></a> compares several damping ratios. The critically damped curve, <span class="math notranslate nohighlight">\(\zeta=1\)</span>, is included for comparison; its step response is <span class="math notranslate nohighlight">\(x(t)=K[1-(1+\omega_n t)e^{-\omega_n t}]\)</span>, rather than the underdamped expression above.</p>
+<figure class="align-center" id="fig-ch5-second-order-step-responses">
+<a class="reference internal image-reference" href="_images/second-order-step-responses.svg"><img alt="Normalized second-order unit-step responses for damping ratios 0.2, 0.5, 0.7, and 1. The underdamped responses overshoot and oscillate with diminishing amplitude, while the critically damped response rises monotonically. A shaded band marks values within 2 percent of the final value." src="_images/second-order-step-responses.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 9 </span><span class="caption-text">Second-order step responses from zero initial state, plotted against normalized time <span class="math notranslate nohighlight">\(\omega_n t\)</span>. Each curve approaches <span class="math notranslate nohighlight">\(x(t)/K=1\)</span>. The shaded region is the <span class="math notranslate nohighlight">\(2\%\)</span> settling band; a response has settled only after it enters this band and stays there.</span><a class="headerlink" href="#fig-ch5-second-order-step-responses" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="measures-of-transient-behavior">
+<h3>Measures of transient behavior<a class="headerlink" href="#measures-of-transient-behavior" title="Link to this heading">#</a></h3>
+<p>The following measures describe the step response of this standard model. The peak-time and overshoot formulas are exact for <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>; the settling-time and rise-time estimates are approximations.</p>
+<p><strong>Settling time, <span class="math notranslate nohighlight">\(t_s\)</span>.</strong> This is the time after which the response remains within a specified tolerance of its final value. For a tolerance <span class="math notranslate nohighlight">\(\epsilon\)</span>, the requirement is</p>
+<div class="math notranslate nohighlight">
+\[\lvert x(t)-K\rvert\leq\epsilon K
+\qquad\text{for all }t\geq t_s.\]</div>
+<p>Common choices are <span class="math notranslate nohighlight">\(\epsilon=0.02\)</span> and <span class="math notranslate nohighlight">\(0.01\)</span>. Using the dominant decay factor <span class="math notranslate nohighlight">\(e^{-\sigma t}\)</span> gives the familiar estimates</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+t_s&amp;\approx\frac{-\ln\epsilon}{\sigma},\\
+t_s&amp;\approx\frac{4}{\zeta\omega_n} &amp;&amp;\text{for a }2\%\text{ band},\\
+t_s&amp;\approx\frac{4.6}{\zeta\omega_n} &amp;&amp;\text{for a }1\%\text{ band}.
+\end{aligned}\end{split}\]</div>
+<p>These estimates do not locate the exact last crossing of the tolerance band. A conservative bound follows from <span class="math notranslate nohighlight">\(\lvert x(t)-K\rvert/K\leq e^{-\sigma t}/\sqrt{1-\zeta^2}\)</span>: once <span class="math notranslate nohighlight">\(t\geq\ln\!\bigl(1/(\epsilon\sqrt{1-\zeta^2})\bigr)/\sigma\)</span>, the response is guaranteed to remain within the band.</p>
+<p><strong>Rise time, <span class="math notranslate nohighlight">\(t_r\)</span>.</strong> We use the <strong>10–90% convention</strong>: <span class="math notranslate nohighlight">\(t_r=t_{90}-t_{10}\)</span>, where <span class="math notranslate nohighlight">\(t_{10}\)</span> and <span class="math notranslate nohighlight">\(t_{90}\)</span> are the first times the response reaches <span class="math notranslate nohighlight">\(0.1K\)</span> and <span class="math notranslate nohighlight">\(0.9K\)</span>. These crossing times can be found numerically from <a class="reference internal" href="#equation-eq-5-step-response-time">(15)</a>. A rough rule of thumb for moderate damping is <span class="math notranslate nohighlight">\(t_r\approx 1.8/\omega_n\)</span>, but the actual value also depends on <span class="math notranslate nohighlight">\(\zeta\)</span>.</p>
+<p><strong>Peak time, <span class="math notranslate nohighlight">\(t_p\)</span>.</strong> This is the time of the first maximum. Differentiating <a class="reference internal" href="#equation-eq-5-step-response-time">(15)</a> and finding the first positive stationary point gives</p>
+<div class="math notranslate nohighlight">
+\[t_p=\frac{\pi}{\omega_d}
+=\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}.\]</div>
+<p><strong>Maximum overshoot, <span class="math notranslate nohighlight">\(M_p\)</span>.</strong> This is the amount by which the first peak exceeds the final value, normalized by that final value:</p>
+<div class="math notranslate nohighlight">
+\[M_p=\frac{x(t_p)-K}{K}
+=\exp\left(-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}\right).\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(M_p=0.3\)</span> means that the peak is <span class="math notranslate nohighlight">\(30\%\)</span> above the final value, so <span class="math notranslate nohighlight">\(x(t_p)=1.3K\)</span>. For the standard model, overshoot depends only on <span class="math notranslate nohighlight">\(\zeta\)</span>, while peak time also depends on <span class="math notranslate nohighlight">\(\omega_n\)</span>.</p>
+</section>
+<section id="pole-locations-and-transient-specifications">
+<h3>Pole locations and transient specifications<a class="headerlink" href="#pole-locations-and-transient-specifications" title="Link to this heading">#</a></h3>
+<p>The transient measures above have a geometric interpretation in the complex <strong><span class="math notranslate nohighlight">\(s\)</span>-plane</strong>. For an underdamped pole pair <span class="math notranslate nohighlight">\(p,\bar p=-\sigma\pm i\omega_d\)</span>, the distance left of the imaginary axis is <span class="math notranslate nohighlight">\(\sigma\)</span>, the distance above or below the real axis is <span class="math notranslate nohighlight">\(\omega_d\)</span>, and the distance from the origin is <span class="math notranslate nohighlight">\(\omega_n\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\sigma=-\operatorname{Re}(p),
+\qquad
+\omega_d=\lvert\operatorname{Im}(p)\rvert,
+\qquad
+\omega_n=\lvert p\rvert=\sqrt{\sigma^2+\omega_d^2}.\]</div>
+<p>If <span class="math notranslate nohighlight">\(\theta\)</span> is measured from the negative real axis to the upper pole, then <span class="math notranslate nohighlight">\(\zeta=\cos\theta=\sigma/\omega_n\)</span>. These relationships are illustrated in <a class="reference internal" href="#fig-ch5-transient-pole-regions"><span class="std std-numref">Fig. 10</span></a>.</p>
+<figure class="align-center" id="fig-ch5-transient-pole-regions">
+<a class="reference internal image-reference" href="_images/transient-pole-regions.svg"><img alt="The left panel locates a conjugate pole pair at minus sigma plus or minus i omega d, showing sigma as the horizontal distance from the imaginary axis, omega d as the vertical distance from the real axis, and omega n as the radial distance from the origin. The right panel shows a vertical settling-time boundary, damping-ratio rays for an overshoot constraint, a natural-frequency circle for an approximate rise-time constraint, and horizontal peak-time boundaries. The shaded region satisfies all four illustrated constraints." src="_images/transient-pole-regions.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Pole geometry and illustrative transient-response constraints for the standard underdamped second-order model. Time is measured in seconds. On the right, the shaded region combines <span class="math notranslate nohighlight">\(\sigma\geq2\)</span>, <span class="math notranslate nohighlight">\(\zeta\geq0.591\)</span>, <span class="math notranslate nohighlight">\(\omega_n\geq3\)</span>, and <span class="math notranslate nohighlight">\(\omega_d\geq2\)</span>. Settling- and rise-time boundaries use approximations; overshoot and peak-time boundaries use the exact formulas. The marked pair <span class="math notranslate nohighlight">\(p=-3\pm2.5i\)</span> lies in the intersection.</span><a class="headerlink" href="#fig-ch5-transient-pole-regions" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Transient requirement</p></th>
+<th class="head text-left"><p>Corresponding region in the left half-plane</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Shorter settling time</p></td>
+<td class="text-left"><p>Farther left: using the <span class="math notranslate nohighlight">\(2\%\)</span> estimate, <span class="math notranslate nohighlight">\(t_s\lesssim T_s\)</span> suggests <span class="math notranslate nohighlight">\(\sigma\gtrsim4/T_s\)</span>, or <span class="math notranslate nohighlight">\(\operatorname{Re}(p)\lesssim-4/T_s\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Smaller overshoot</p></td>
+<td class="text-left"><p>Within a wedge about the negative real axis: <span class="math notranslate nohighlight">\(M_p\leq M_{\max}\)</span> requires <span class="math notranslate nohighlight">\(\zeta\geq\zeta_{\min}\)</span>, so <span class="math notranslate nohighlight">\(\theta\leq\cos^{-1}(\zeta_{\min})\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Shorter rise time</p></td>
+<td class="text-left"><p>Outside a circle centered at the origin: the rough estimate <span class="math notranslate nohighlight">\(t_r\approx1.8/\omega_n\)</span> suggests <span class="math notranslate nohighlight">\(\omega_n\gtrsim1.8/T_r\)</span> for a target <span class="math notranslate nohighlight">\(T_r\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Earlier first peak</p></td>
+<td class="text-left"><p>Farther from the real axis: <span class="math notranslate nohighlight">\(t_p\leq T_p\)</span> requires <span class="math notranslate nohighlight">\(\omega_d\geq\pi/T_p\)</span>, giving two regions above and below a horizontal band.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a specified fractional overshoot <span class="math notranslate nohighlight">\(0&lt;M_{\max}&lt;1\)</span>, the damping-ratio boundary is</p>
+<div class="math notranslate nohighlight">
+\[\zeta_{\min}=\frac{-\ln M_{\max}}
+{\sqrt{\pi^2+(\ln M_{\max})^2}}.\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(M_{\max}=0.1\)</span> gives <span class="math notranslate nohighlight">\(\zeta_{\min}\approx0.591\)</span>. The right panel combines this <span class="math notranslate nohighlight">\(10\%\)</span> overshoot limit with targets of <span class="math notranslate nohighlight">\(2\)</span> seconds for settling, <span class="math notranslate nohighlight">\(0.6\)</span> seconds for rise time, and <span class="math notranslate nohighlight">\(\pi/2\)</span> seconds for peak time. The shaded intersection is a guide to candidate pole locations; the actual settling and rise times should be checked from the response because their boundary formulas are approximate.</p>
+<p>These regions make the tradeoffs visible. Moving a pole changes several quantities at once, so meeting one target does not automatically satisfy the others. Choosing poles in their common region helps translate response requirements into constraints on physical parameters or controller design. The geometric interpretation applies to the standard second-order model used here; additional poles or zeros can change the response.</p>
+<div class="example admonition" id="ch5-transient-pole-design">
+<p class="admonition-title">Example: Choosing poles to meet transient requirements</p>
+<p>Choose a unit-static-gain second-order model whose unit-step response, from zero initial state, meets the following targets:</p>
 <ul class="simple">
-<li><p><strong>Settling time <span class="math notranslate nohighlight">\(t_s\)</span>:</strong> The time it takes for the step response to reach <span class="math notranslate nohighlight">\(X\)</span>% of the final value, where <span class="math notranslate nohighlight">\(X\)</span> is usually 1 or 2. For a 1% settling time, we have <span class="math notranslate nohighlight">\(t_s \approx \frac{4.6}{\sigma}\)</span>. More generally, for <span class="math notranslate nohighlight">\(X\)</span>% settling time, <span class="math notranslate nohighlight">\(t_s = \frac{\ln\frac{X}{100}}{-\sigma}\)</span>.</p></li>
-<li><p><strong>Rise time <span class="math notranslate nohighlight">\(t_r\)</span>:</strong> The time it takes for the response to from <span class="math notranslate nohighlight">\(10\%\)</span> to <span class="math notranslate nohighlight">\(90\%\)</span> of the final value. One could find this value exactly by doing a lot of algebra on <a class="reference internal" href="#equation-eq-5-step-response-time">(7)</a> and computing the time for <span class="math notranslate nohighlight">\(0.1K\)</span> and <span class="math notranslate nohighlight">\(0.9K\)</span>. A <em>rough</em> estimate for rise time is <span class="math notranslate nohighlight">\(t_r \approx \frac{1.8}{\omega_n}\)</span>.</p></li>
-<li><p><strong>Peak time <span class="math notranslate nohighlight">\(t_p\)</span>:</strong> The time it takes for the response it reach its maximum value. Peak time can found by finding the first stationary point of <a class="reference internal" href="#equation-eq-5-step-response-time">(7)</a>. That is, take the derivative, set it zero, and find the smallest time <span class="math notranslate nohighlight">\(t\)</span> for the stationary points. The peak time has a nice closed-form solution <span class="math notranslate nohighlight">\(t_p = \frac{\pi}{\omega_n \sqrt{1 - \zeta^2}}\)</span></p></li>
-<li><p><strong>Maximum overshoot <span class="math notranslate nohighlight">\(M_p\)</span>:</strong> The magnitude of the system’s maximum
-value normalized to its final value (e.g. <span class="math notranslate nohighlight">\(M_p\)</span> = 0.3 indicates that the system’s maximum value exceeds its final value by 30%). Similar to peak time, this can be solved of analytically. The resulting closed-form expression is <span class="math notranslate nohighlight">\(M_p = e^{-\frac{\pi\zeta}{\sqrt{1 - \zeta^2}}}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(2\%\)</span> settling time: <span class="math notranslate nohighlight">\(t_s\leq2\)</span> s.</p></li>
+<li><p>10–90% rise time: <span class="math notranslate nohighlight">\(t_r\leq0.6\)</span> s.</p></li>
+<li><p>Maximum overshoot: <span class="math notranslate nohighlight">\(M_p\leq0.1\)</span>, or <span class="math notranslate nohighlight">\(10\%\)</span>.</p></li>
+<li><p>First peak time: <span class="math notranslate nohighlight">\(t_p\leq\pi/2\)</span> s.</p></li>
 </ul>
-<p>These properties describe the transient properties of a system’s response to a step input. When designing parameters or controllers for a system, you may want the response to have some constraints on, for example, the settling time, and/or maximum overshoot. Using the equations and constraining them based on design requirements, we can effectively constrain value for <span class="math notranslate nohighlight">\(\zeta\)</span> and <span class="math notranslate nohighlight">\(\omega_n\)</span>, or alternatively, the poles of the system. You will see more of this in your feedback controls course.</p>
+<p><strong>Translate the targets into pole regions.</strong> Using the formulas above gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\sigma&amp;\gtrsim\frac{4}{2}=2 &amp;&amp;\text{(settling-time estimate)},\\
+\omega_n&amp;\gtrsim\frac{1.8}{0.6}=3 &amp;&amp;\text{(rise-time estimate)},\\
+\zeta&amp;\geq\frac{-\ln(0.1)}{\sqrt{\pi^2+\ln^2(0.1)}}\approx0.591
+&amp;&amp;\text{(overshoot)},\\
+\omega_d&amp;\geq\frac{\pi}{\pi/2}=2 &amp;&amp;\text{(peak time)}.
+\end{aligned}\end{split}\]</div>
+<p>These are the four regions shown in the right panel of <a class="reference internal" href="#fig-ch5-transient-pole-regions"><span class="std std-numref">Fig. 10</span></a>.</p>
+<p><strong>Select a candidate pair.</strong> Try the marked poles <span class="math notranslate nohighlight">\(p=-3\pm2.5i\)</span>. Their geometry gives</p>
+<div class="math notranslate nohighlight">
+\[\sigma=3,\qquad \omega_d=2.5,\qquad
+\omega_n=\sqrt{3^2+2.5^2}\approx3.905,\qquad
+\zeta=\frac{3}{\sqrt{3^2+2.5^2}}\approx0.768.\]</div>
+<p>The pair lies in the shaded intersection. Taking <span class="math notranslate nohighlight">\(K=1\)</span> gives the model</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{15.25}{s^2+6s+15.25}.\]</div>
+<p><strong>Check the actual response.</strong> Its step response is</p>
+<div class="math notranslate nohighlight">
+\[x(t)=1-e^{-3t}\bigl(\cos(2.5t)+1.2\sin(2.5t)\bigr).\]</div>
+<p>The formulas give <span class="math notranslate nohighlight">\(M_p=e^{-3\pi/2.5}\approx0.0231\)</span> and <span class="math notranslate nohighlight">\(t_p=\pi/2.5\approx1.257\)</span> s. Evaluating the threshold crossings numerically gives <span class="math notranslate nohighlight">\(t_{10}\approx0.131\)</span> s, <span class="math notranslate nohighlight">\(t_{90}\approx0.733\)</span> s, and the following results:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Measure</p></th>
+<th class="head text-left"><p>Target</p></th>
+<th class="head text-left"><p>Candidate response</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(2\%\)</span> settling time</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\leq2\)</span> s</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(t_s\approx1.411\)</span> s: meets target</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>10–90% rise time</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\leq0.6\)</span> s</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(t_r\approx0.602\)</span> s: slightly exceeds target</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Maximum overshoot</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\leq10\%\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(M_p\approx2.31\%\)</span>: meets target</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Peak time</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\leq\pi/2\approx1.571\)</span> s</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(t_p\approx1.257\)</span> s: meets target</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The rough rise-time estimate predicted <span class="math notranslate nohighlight">\(t_r\approx1.8/3.905\approx0.461\)</span> s. The actual rise time is longer, illustrating why a candidate in the plotted region still needs to be checked.</p>
+<p><strong>Refine the poles.</strong> Move both poles <span class="math notranslate nohighlight">\(10\%\)</span> farther from the origin along the same rays, to <span class="math notranslate nohighlight">\(p=-3.3\pm2.75i\)</span>. This increases <span class="math notranslate nohighlight">\(\sigma\)</span>, <span class="math notranslate nohighlight">\(\omega_d\)</span>, and <span class="math notranslate nohighlight">\(\omega_n\)</span> by a factor of <span class="math notranslate nohighlight">\(1.1\)</span> while keeping <span class="math notranslate nohighlight">\(\zeta\)</span> unchanged. For this standard model, the response is compressed in time by the same factor, so its timing measures are divided by <span class="math notranslate nohighlight">\(1.1\)</span> and its overshoot is unchanged:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+t_s&amp;\approx1.283\text{ s}, &amp; t_r&amp;\approx0.547\text{ s},\\
+t_p&amp;\approx1.142\text{ s}, &amp; M_p&amp;\approx2.31\%.
+\end{aligned}\end{split}\]</div>
+<p>The revised model meets all four targets. This example shows how pole geometry supplies a useful starting point, while checking the response confirms whether the design meets the requirements.</p>
+</div>
 <div class="exercise admonition" id="impulse response derivation">
 
-<p class="admonition-title"><span class="caption-number">Exercise 13 </span> (Impulse response)</p>
+<p class="admonition-title"><span class="caption-number">Exercise 12 </span> (Impulse response)</p>
 <section id="exercise-content">
-<p>What is the impulse response? That is, find <span class="math notranslate nohighlight">\(x(t)\)</span> when <span class="math notranslate nohighlight">\(U(s) = 1\)</span>.</p>
+<p>For the standard second-order system with <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>, find the impulse response from zero initial state. Use <span class="math notranslate nohighlight">\(u(t)=\delta(t)\)</span>, so <span class="math notranslate nohighlight">\(U(s)=1\)</span>, and express your answer in terms of <span class="math notranslate nohighlight">\(K\)</span>, <span class="math notranslate nohighlight">\(\omega_n\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>, and <span class="math notranslate nohighlight">\(\omega_d\)</span>.</p>
 </section>
 </div>
+</section>
 </section>
 <section id="steady-state-response">
-<h2>Steady-state response<a class="headerlink" href="#steady-state-response" title="Permalink to this heading">#</a></h2>
-<p>After the transient response and the system is settling to its final value, we want to determine what the final value that the system settles to. For a stable system, we can compute the final value of the system response by using the final value theorom.</p>
+<h2>Steady-state response<a class="headerlink" href="#steady-state-response" title="Link to this heading">#</a></h2>
+<p>The <strong>steady-state response</strong> describes the output’s long-term behavior after the transient terms have died away. For a stable system driven by a constant input, this is a constant <strong>final value</strong>. Other inputs can produce different long-term behavior: a sinusoidal input, for example, can produce a sinusoidal steady-state response. Here, we focus on responses that settle to a finite constant.</p>
+<p>We can often find that constant directly from <span class="math notranslate nohighlight">\(X(s)\)</span>, without computing the full inverse Laplace transform.</p>
+<div class="definition admonition">
+<p class="admonition-title">Theorem (Final-value theorem)</p>
+<p>For a rational output transform <span class="math notranslate nohighlight">\(X(s)\)</span>, if every pole of <span class="math notranslate nohighlight">\(sX(s)\)</span> lies strictly in the open left half-plane after cancellations, then</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch5-final-value">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq-ch5-final-value" title="Link to this equation">#</a></span>\[x_{\mathrm{ss}}=\lim_{t\to\infty}x(t)
+=\lim_{s\to 0}sX(s).\]</div>
+<p>The pole condition ensures that the nonconstant terms decay, so a finite final value exists.</p>
+</div>
+<p>The condition concerns the <strong>output transform</strong> <span class="math notranslate nohighlight">\(X(s)\)</span>, which depends on both the system and its input. A stable system alone does not guarantee a constant final value for every input. Likewise, a finite result from evaluating <span class="math notranslate nohighlight">\(sX(s)\)</span> at <span class="math notranslate nohighlight">\(s=0\)</span> does not by itself establish that the response settles.</p>
+<div class="example admonition" id="ch5-second-order-final-value">
+<p class="admonition-title">Example: Final value of a second-order step response</p>
+<p>Consider the standard second-order model</p>
 <div class="math notranslate nohighlight">
-\[ x_\mathrm{ss} = \lim_{t\rightarrow \infty} x(t) = \lim_{s\rightarrow 0} s X(s)\]</div>
-<p>For example, if <span class="math notranslate nohighlight">\(G(s) = K \dfrac{\omega_n^2}{s^2 + 2\zeta \omega_n s + \omega_n^2}\)</span>, and <span class="math notranslate nohighlight">\(U(s) = \frac{1}{s}\)</span> (i.e., a step input), then, assuming response is stable, the final value is,</p>
+\[G(s)=K\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> and <span class="math notranslate nohighlight">\(\zeta&gt;0\)</span>, driven by a unit step from zero initial state. Since <span class="math notranslate nohighlight">\(U(s)=1/s\)</span>,</p>
 <div class="math notranslate nohighlight">
-\[ x_\mathrm{ss} = \lim_{s\rightarrow 0} s U(s)G(s) = \lim_{s\rightarrow 0} s \frac{1}{s} K \dfrac{\omega_n^2}{s^2 + 2\zeta \omega_n s + \omega_n^2} = K\]</div>
+\[X(s)=G(s)U(s)=\frac{G(s)}{s},
+\qquad sX(s)=G(s).\]</div>
+<p>The poles of <span class="math notranslate nohighlight">\(G(s)\)</span> lie in the open left half-plane, so the final-value theorem applies:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_{\mathrm{ss}}
+&amp;=\lim_{s\to 0}G(s)\\
+&amp;=\lim_{s\to 0}K\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}\\
+&amp;=K.
+\end{aligned}\end{split}\]</div>
+<p>Thus, the unit-step response approaches the <strong>static gain</strong> <span class="math notranslate nohighlight">\(G(0)=K\)</span>. More generally, a step of amplitude <span class="math notranslate nohighlight">\(A\)</span> gives <span class="math notranslate nohighlight">\(x_{\mathrm{ss}}=AK\)</span>. The parameters <span class="math notranslate nohighlight">\(\zeta\)</span> and <span class="math notranslate nohighlight">\(\omega_n\)</span> determine how the output approaches this value, while <span class="math notranslate nohighlight">\(K\)</span> sets the final scale.</p>
+</div>
+<p>The assumption <span class="math notranslate nohighlight">\(\zeta&gt;0\)</span> matters. For an undamped system, <span class="math notranslate nohighlight">\(\zeta=0\)</span>, the poles lie on the imaginary axis and the step response retains oscillations. Although <span class="math notranslate nohighlight">\(G(0)=K\)</span> is still finite, it is not a final value that the response approaches.</p>
 </section>
 <section id="stability">
-<h2>Stability<a class="headerlink" href="#stability" title="Permalink to this heading">#</a></h2>
-<p>A key property engineers use to design mechanical systems is system stability. Stability characterizes whether as <span class="math notranslate nohighlight">\(t \rightarrow \infty\)</span> the system response will converge to some <em>equilibrium point</em>, or will cause the system to diverge, i.e., “shoot to infinity”.
-Understanding the stability of a system is crucial for understanding the response of mechanical systems to inputs and disturbances.</p>
-<p>While there are various notions of stability (e.g., asymptotic, Lyapunov, exponential), we will focus on bounded-input bounded-output (BIBO) stability in this course.</p>
+<h2>Stability<a class="headerlink" href="#stability" title="Link to this heading">#</a></h2>
+<p>Stability describes how a system behaves under excitation and is essential when assessing whether a model is suitable for an engineering application. There are several notions of stability, depending on whether we are studying internal state motion, sensitivity to initial conditions, or the relationship between inputs and outputs. Here, we focus on <strong>bounded-input, bounded-output (BIBO) stability</strong>.</p>
+<p>The central question is whether a bounded input can produce an unbounded output. A BIBO-stable system need not settle to a constant: a bounded sinusoidal input can produce a bounded sinusoidal response. What matters is that the output remains bounded whenever the input is bounded.</p>
 <div class="definition admonition">
 <p class="admonition-title">Definition (BIBO stability)</p>
-<p>A system is <strong>bounded-input bounded output (BIBO) stable</strong> if the system response <span class="math notranslate nohighlight">\(x(t)\)</span> to any bounded input <span class="math notranslate nohighlight">\(u(t) \leq C\)</span> is bounded, i.e. there exists some constant <span class="math notranslate nohighlight">\(B\)</span> satisfying
-<span class="math notranslate nohighlight">\( \lvert x(t) \rvert \leq B\)</span></p>
+<p>A system is <strong>bounded-input, bounded-output stable</strong> if, starting from zero initial state, every bounded input produces a bounded output. Specifically, whenever a finite constant <span class="math notranslate nohighlight">\(C\)</span> exists such that</p>
+<div class="math notranslate nohighlight">
+\[\lvert u(t)\rvert\leq C\qquad\text{for all }t\geq 0,\]</div>
+<p>there is a finite constant <span class="math notranslate nohighlight">\(B\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[\lvert x(t)\rvert\leq B\qquad\text{for all }t\geq 0.\]</div>
+<p>The output bound may depend on the system and the input, but it must not grow with time.</p>
 </div>
-<p>For LTI systems, there is a simple check to determine whether it is BIBO stable.</p>
+<p>The word <strong>every</strong> is important. Showing that one input gives a bounded response does not establish BIBO stability. To show that a system is not BIBO stable, however, it is enough to find one bounded input that produces an unbounded output.</p>
+<section id="checking-stability-from-the-poles">
+<h3>Checking stability from the poles<a class="headerlink" href="#checking-stability-from-the-poles" title="Link to this heading">#</a></h3>
+<p>For the causal, finite-dimensional models studied here, we can test BIBO stability directly from a proper rational transfer function.</p>
 <div class="definition admonition">
-<p class="admonition-title">Definition (BIBO stability for LTI systems)</p>
-<p>An LTI system is BIBO stable if <em>all</em> of its poles satisfy <span class="math notranslate nohighlight">\(\mathrm{Re}\{p_{i}\} &lt; 0\)</span>.</p>
-<p>Recall that the poles of an LTI system are given by the roots of <span class="math notranslate nohighlight">\(D(s)\)</span>, or the solutions to <span class="math notranslate nohighlight">\(D(s) = 0\)</span>, where <span class="math notranslate nohighlight">\(D(s)\)</span> is the denominator of the transfer function <span class="math notranslate nohighlight">\( G(s) = \dfrac{N(s)}{D(s)}.\)</span></p>
+<p class="admonition-title">Theorem (Pole test for BIBO stability)</p>
+<p>A causal LTI system with a <strong>proper rational transfer function</strong> <span class="math notranslate nohighlight">\(G(s)=N(s)/D(s)\)</span> is BIBO stable <strong>if and only if</strong> every pole lies strictly in the open left half-plane:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{Re}(p_i)&lt;0\qquad\text{for every pole }p_i.\]</div>
+<p>Identify the poles from <span class="math notranslate nohighlight">\(D(s)=0\)</span> <strong>after canceling common numerator and denominator factors</strong>. A pole on the imaginary axis, including the origin, does not satisfy the condition.</p>
 </div>
-<div class="exercise example admonition" id="05-system-properties-exercise-1">
-
-<p class="admonition-title"><span class="caption-number">Exercise 14 </span> (Example)</p>
-<section id="exercise-content">
-<p>Is the system characterized by <span class="math notranslate nohighlight">\(G(s) = \dfrac{1}{s+a}\)</span> stable for <span class="math notranslate nohighlight">\(a &gt; 0\)</span>?</p>
-<p>We observe that the poles of the system are given by <span class="math notranslate nohighlight">\(s + a = 0 \implies p = - a\)</span>. Since <span class="math notranslate nohighlight">\(\mathrm{Re}\{p\} &lt; 0\)</span>, the system is BIBO stable.</p>
-<p>Is the system characterized by <span class="math notranslate nohighlight">\(G(s) = \dfrac{1}{s} \dfrac{1}{s+a}\)</span> stable for <span class="math notranslate nohighlight">\(a &gt; 0\)</span>?</p>
-<p>We observe that the poles of the system are given by <span class="math notranslate nohighlight">\(s(s+a) = 0 \implies p = 0, -a\)</span>. Since <span class="math notranslate nohighlight">\(\mathrm{Re}\{p\} \nless 0\)</span>, the system is not BIBO stable.</p>
-<p>Is the system characterized by <span class="math notranslate nohighlight">\(G(s) = \dfrac{s}{s^{2} + \omega^{2}}\)</span> stable?</p>
-<p>We observe that the poles of the system are given by <span class="math notranslate nohighlight">\(s^{2} + \omega^{2} = 0 \implies p = -\pm i\omega\)</span> Since <span class="math notranslate nohighlight">\(\mathrm{Re}\{p\} \nless 0\)</span>, the system is not BIBO stable.</p>
-<p>Is the system characterized by <span class="math notranslate nohighlight">\(G(s) = \frac{(s-2)(s+5)}{(s^2 + 6s + 13)(s+4)(s-1)}\)</span> stable?</p>
-<p>We observe that the poles of the system are given by <span class="math notranslate nohighlight">\((s^2 + 6s + 13)(s+4)(s-1)=0.\)</span> We know that due to the <span class="math notranslate nohighlight">\((s-1)\)</span> term, one of the poles is <span class="math notranslate nohighlight">\(p=1\)</span>. Since <span class="math notranslate nohighlight">\(\mathrm{Re}\{p\} &gt; 0\)</span>, the system is not BIBO stable.</p>
+<p>Poles in the open left half-plane produce decaying terms in the impulse response. A pole in the right half-plane produces a growing term, while imaginary-axis poles can allow the response to accumulate or resonate under a bounded input. The examples below illustrate these cases.</p>
+<div class="example admonition" id="ch5-stability-first-order">
+<p class="admonition-title">Example: A stable first-order system</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{1}{s+a},\qquad a&gt;0.\]</div>
+<p>Its only pole is <span class="math notranslate nohighlight">\(p=-a&lt;0\)</span>, so the system is <strong>BIBO stable</strong>. For example, a unit step produces</p>
+<div class="math notranslate nohighlight">
+\[x(t)=\frac{1-e^{-at}}{a},\]</div>
+<p>which remains bounded and approaches <span class="math notranslate nohighlight">\(1/a\)</span>. This particular response illustrates the behavior; the pole test establishes stability for every bounded input.</p>
+</div>
+<div class="example admonition" id="ch5-stability-origin">
+<p class="admonition-title">Example: A pole at the origin</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{1}{s(s+a)},\qquad a&gt;0.\]</div>
+<p>The poles are <span class="math notranslate nohighlight">\(p=0\)</span> and <span class="math notranslate nohighlight">\(p=-a\)</span>. The pole at the origin means the system is <strong>not BIBO stable</strong>, even though the other pole lies in the left half-plane.</p>
+<p>To see the failure directly, apply a unit step, which is bounded. Since <span class="math notranslate nohighlight">\(U(s)=1/s\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\frac{1}{s^2(s+a)}
+\quad\Longrightarrow\quad
+x(t)=\frac{t}{a}-\frac{1-e^{-at}}{a^2}.\]</div>
+<p>The term <span class="math notranslate nohighlight">\(t/a\)</span> grows without bound. Thus, one bounded input is enough to demonstrate the failure of BIBO stability.</p>
+</div>
+<div class="example admonition" id="ch5-stability-resonance">
+<p class="admonition-title">Example: Imaginary-axis poles and resonance</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{s}{s^2+\omega^2},\qquad \omega&gt;0.\]</div>
+<p>The poles are <span class="math notranslate nohighlight">\(p=\pm i\omega\)</span>, on the imaginary axis, so the system is <strong>not BIBO stable</strong>. Its impulse response is <span class="math notranslate nohighlight">\(\cos(\omega t)\)</span>, which is bounded but does not decay. A bounded impulse response alone is not sufficient for BIBO stability.</p>
+<p>Apply the bounded input <span class="math notranslate nohighlight">\(u(t)=\sin(\omega t)\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\frac{s\omega}{(s^2+\omega^2)^2}
+\quad\Longrightarrow\quad
+x(t)=\frac{t}{2}\sin(\omega t).\]</div>
+<p>The oscillation amplitude grows with time. This is <strong>resonance</strong>: an input at the undamped natural frequency builds up a response instead of producing a bounded oscillation.</p>
+</div>
+<div class="example admonition" id="ch5-stability-right-half-plane">
+<p class="admonition-title">Example: A right-half-plane pole</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{(s-2)(s+5)}{(s^2+6s+13)(s+4)(s-1)}.\]</div>
+<p>The denominator factors give poles at <span class="math notranslate nohighlight">\(p=-3\pm2i\)</span>, <span class="math notranslate nohighlight">\(p=-4\)</span>, and <span class="math notranslate nohighlight">\(p=1\)</span>. None cancels with a numerator factor. The single pole at <span class="math notranslate nohighlight">\(p=1\)</span> is enough to conclude that the system is <strong>not BIBO stable</strong>: not every pole has a negative real part. A bounded unit step excites a growing term proportional to <span class="math notranslate nohighlight">\(e^t\)</span> in the output.</p>
+</div>
+<p>This pole test concerns input-output stability. As noted in Chapter 4, canceled modes can remain in the full system’s internal dynamics, so BIBO stability of a reduced transfer function does not by itself establish that every internal state response decays.</p>
 </section>
-</div>
 </section>
 </section>
 
@@ -522,11 +749,11 @@ Understanding the stability of a system is crucial for understanding the respons
       </div>
     </a>
     <a class="right-next"
-       href="07-state-space.html"
+       href="06-modeling.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">State-space representation</p>
+        <p class="prev-next-title">Modeling</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -546,9 +773,17 @@ Understanding the stability of a system is crucial for understanding the respons
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-response">Transient response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transient-response">Transient response</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#step-response-of-a-second-order-system">Step response of a second-order system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measures-of-transient-behavior">Measures of transient behavior</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pole-locations-and-transient-specifications">Pole locations and transient specifications</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steady-state-response">Steady-state response</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability">Stability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability">Stability</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-stability-from-the-poles">Checking stability from the poles</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

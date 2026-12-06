@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>The Transfer Function &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,35 +28,37 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '04-transfer-function';</script>
@@ -187,9 +189,11 @@
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -385,8 +389,10 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-and-using-a-transfer-function">Obtaining and using a transfer function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accounting-for-nonzero-initial-conditions">Accounting for nonzero initial conditions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-characteristic-equation">The characteristic equation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-second-order-system">Standard second order system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-second-order-system">Standard second-order system</a></li>
 </ul>
 </li>
 </ul>
@@ -401,83 +407,240 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-transfer-function">
-<h1>The Transfer Function<a class="headerlink" href="#the-transfer-function" title="Permalink to this heading">#</a></h1>
-<p>Recall that the response <span class="math notranslate nohighlight">\(x(t)\)</span> of any input <span class="math notranslate nohighlight">\(u(t)\)</span> to an LTI system is characterized by the convolution with its impulse response <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span>. For notational convenience, let’s rename the impulse response to <span class="math notranslate nohighlight">\(g(t)\)</span>.</p>
-<p><span class="math notranslate nohighlight">\( x(t) = \int_{0}^{t} u(\tau) g(t - \tau) d\tau \)</span></p>
-<p>Applying the convolution theorem from lecture 1,</p>
-<p><span class="math notranslate nohighlight">\( \mathcal{L}\{x(t)\} = \mathcal{L}\{u(t)\} \mathcal{L}\{g(t)\}\)</span>
-<span class="math notranslate nohighlight">\( \implies X(s) = U(s) G(s)\)</span>
-<span class="math notranslate nohighlight">\( \implies G(s) = \dfrac{X(s)}{U(s)} \)</span></p>
-<p><span class="math notranslate nohighlight">\(G(s)\)</span> is known as the <strong>transfer function</strong> of an LTI system. Intuitively, it <em>transfers</em> any arbitrary input into the system response. Just as the impulse response to an LTI system fully characterizes an LTI system, the transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> also fully characterizes an LTI system, but now we are in the <span class="math notranslate nohighlight">\(s\)</span>-domain.</p>
+<h1>The Transfer Function<a class="headerlink" href="#the-transfer-function" title="Link to this heading">#</a></h1>
+<p>In the previous two chapters, we described an LTI system through its impulse response and used the Laplace transform to simplify the calculation of its output. We now bring these ideas together in the <strong>transfer function</strong>, which represents the system’s input-output behavior in the <span class="math notranslate nohighlight">\(s\)</span>-domain.</p>
+<p>Recall that, for a causal LTI system with zero initial state, the output is the convolution of the input with the impulse response. From this point onward, we will denote the impulse response by <span class="math notranslate nohighlight">\(g(t)\)</span>, replacing the notation <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span> used earlier. Thus,</p>
+<div class="math notranslate nohighlight">
+\[x(t)=(u*g)(t)=\int_0^t u(\tau)g(t-\tau)\,d\tau.\]</div>
+<p>Applying the convolution theorem from Chapter 3 gives</p>
+<div class="math notranslate nohighlight">
+\[X(s)=U(s)G(s),\qquad G(s)=\mathcal{L}\{g(t)\}(s).\]</div>
+<p>Solving this relation for <span class="math notranslate nohighlight">\(G(s)\)</span> gives the system’s <strong>transfer function</strong>: the ratio of the transformed <strong>output to input</strong>, with zero initial state. It depends on the system, rather than on the particular input we apply. Once <span class="math notranslate nohighlight">\(G(s)\)</span> is known, we can calculate a response by multiplying it by the input transform <span class="math notranslate nohighlight">\(U(s)\)</span> and taking the inverse Laplace transform. The impulse response <span class="math notranslate nohighlight">\(g(t)\)</span> and transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> describe the same input-output behavior in two different domains.</p>
+<p>The relationship is shown in <a class="reference internal" href="#fig-ch4-transfer-function-block"><span class="std std-numref">Fig. 7</span></a>, the <span class="math notranslate nohighlight">\(s\)</span>-domain counterpart of the input-output diagram in <a class="reference internal" href="02-LTI-systems.html#fig-ch2-input-output-map"><span class="std std-numref">Fig. 4</span></a>. Passing through the block now means multiplying the input transform by <span class="math notranslate nohighlight">\(G(s)\)</span>.</p>
+<figure class="align-center" id="fig-ch4-transfer-function-block">
+<a class="reference internal image-reference" href="_images/transfer-function-block.svg"><img alt="The input transform U(s) enters the transfer-function block G(s), and the output transform X(s) = G(s)U(s) leaves it, assuming zero initial state." src="_images/transfer-function-block.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 7 </span><span class="caption-text">The transfer function relates input and output in the <span class="math notranslate nohighlight">\(s\)</span>-domain. With zero initial state, <span class="math notranslate nohighlight">\(X(s)=G(s)U(s)\)</span>, so the output-to-input ratio is <span class="math notranslate nohighlight">\(G(s)=X(s)/U(s)\)</span> wherever the ratio is defined.</span><a class="headerlink" href="#fig-ch4-transfer-function-block" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <div class="definition admonition">
 <p class="admonition-title">Definition (Transfer function)</p>
-<p>The transfer function <span class="math notranslate nohighlight">\(G(s)\)</span> of an LTI system <span class="math notranslate nohighlight">\(T\{\cdot\}\)</span> is given by</p>
+<p>For a causal, single-input, single-output LTI system with <strong>zero initial state</strong>, the <strong>transfer function</strong> is the ratio of the output’s Laplace transform <span class="math notranslate nohighlight">\(X(s)\)</span> to the input’s Laplace transform <span class="math notranslate nohighlight">\(U(s)\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch4-transfer-function-ratio">
+<span class="eqno">(11)<a class="headerlink" href="#equation-eq-ch4-transfer-function-ratio" title="Link to this equation">#</a></span>\[\boxed{G(s)=\frac{X(s)}{U(s)}}
+\qquad\Longleftrightarrow\qquad
+X(s)=G(s)U(s).\]</div>
+<p>The ratio is interpreted wherever <span class="math notranslate nohighlight">\(U(s)\neq 0\)</span>. Here, <span class="math notranslate nohighlight">\(X(s)\)</span> and <span class="math notranslate nohighlight">\(U(s)\)</span> represent entire output and input signals in the <span class="math notranslate nohighlight">\(s\)</span>-domain. The transfer function describes the relationship between them independently of the chosen input. Equivalently, it is the Laplace transform of the impulse response:</p>
 <div class="math notranslate nohighlight">
-\[ G(s) = \mathcal{L}\{g(t)\} = \dfrac{N(s)}{D(s)}\]</div>
-<p>where <span class="math notranslate nohighlight">\(g(t) = T\{\delta(t)\}\)</span> is the impulse response to the system with zero initial conditions. For LTI systems, the transfer function is always a <em>rational polynomial</em>. This means that the numerator and denominator are polynomials, and the degree of the numerator is at most one less than the denominator.
-<span class="math notranslate nohighlight">\(D(s)\)</span> is known as the system’s <strong>characteristic equation</strong>.
-The system’s <strong>zeros</strong> and <strong>poles</strong> are the roots of <span class="math notranslate nohighlight">\(N(s)\)</span> and <span class="math notranslate nohighlight">\(D(s)\)</span> respectively.</p>
+\[G(s)=\mathcal{L}\{g(t)\}(s).\]</div>
+<p>For the finite-dimensional models considered in this course, <span class="math notranslate nohighlight">\(G(s)\)</span> is a <strong>rational function</strong>:</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{N(s)}{D(s)},\]</div>
+<p>where <span class="math notranslate nohighlight">\(N(s)\)</span> and <span class="math notranslate nohighlight">\(D(s)\)</span> are polynomials. After canceling any common factors:</p>
+<ul class="simple">
+<li><p>The roots of <span class="math notranslate nohighlight">\(N(s)\)</span> are the <strong>zeros</strong> of the transfer function.</p></li>
+<li><p>The roots of <span class="math notranslate nohighlight">\(D(s)\)</span> are its <strong>poles</strong>.</p></li>
+<li><p>The equation <span class="math notranslate nohighlight">\(D(s)=0\)</span> is the <strong>characteristic equation</strong> associated with the reduced transfer function.</p></li>
+</ul>
+<p>A transfer function is <strong>proper</strong> if <span class="math notranslate nohighlight">\(\deg N\leq\deg D\)</span>, and <strong>strictly proper</strong> if <span class="math notranslate nohighlight">\(\deg N&lt;\deg D\)</span>. Strictly proper models have no direct, instantaneous feedthrough from input to output; proper models with equal numerator and denominator degrees can include such a contribution.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When computing the transfer function, we are interested in how the output is related to the input only. This means that we can set the initial conditions to be zero when finding the transfer function.</p>
+<p>The transfer function describes the response to the input from <strong>zero initial state</strong>. If the initial state is nonzero, we account for its contribution separately; the transfer function itself does not change.</p>
 </div>
-<div class="exercise example admonition" id="ch4-transfer-function">
-
-<p class="admonition-title"><span class="caption-number">Exercise 11 </span> (Example)</p>
-<section id="exercise-content">
-<p>Compute the transfer function of <span class="math notranslate nohighlight">\(\ddot{x} + 4\dot{x} + 5x = u(t)\)</span>.</p>
-<p>Taking the Laplace transform of both sides of the ODE:
-<span class="math notranslate nohighlight">\(  s^{2}X(s) + 4sX(s) + 5X(s) = U(s),  \)</span>
-<span class="math notranslate nohighlight">\( \implies X(s)(s^2 + 4s + 5) = U(s) \)</span>
-<span class="math notranslate nohighlight">\( \implies G(s) = \dfrac{X(s)}{U(s)} = \dfrac{1}{s^{2} + 4s + 5} \)</span></p>
-<p>What is the system’s response to a unit step input <span class="math notranslate nohighlight">\(u(t)\)</span> (this is known as the \textbf{step response})?</p>
-<p><span class="math notranslate nohighlight">\( \mathcal{L}\{u(t)\} = U(s) = \dfrac{1}{s} \)</span> <span class="math notranslate nohighlight">\( \Rightarrow  X(s) = U(s) G(s) = \dfrac{1}{s} \dfrac{1}{s^2 + 4s + 5} \)</span></p>
-<p>Then to find <span class="math notranslate nohighlight">\(x(t)\)</span>, we take the inverse Laplace transform <span class="math notranslate nohighlight">\(x(t) = \mathcal{L}^{-1}\Biggl\{ \dfrac{1}{s} \dfrac{1}{s^2 + 4s + 5}\Biggl\}\)</span>.
-To do this, you must perform partial fraction decomposition. See previous chapter for examples.</p>
-</section>
-</div>
-<p>Previously, we were solving initial value problems, and now we have just introduced the concept of a <strong>transfer function</strong> which describes the relationship between the input and output.
-When considering the behavior of a system due to some non-zero initial conditions and some input, due to the superposition property of LTI systems, we can sum up the system’s response due to the system input <span class="math notranslate nohighlight">\(x_{p}(t)\)</span> (this may have been referred to as the <em>particular solution</em> from your differential equations course) and its response due to the system initial conditions <span class="math notranslate nohighlight">\(x_{h}(t)\)</span> (similarly, this may be been referred to as the <em>homogeneous solution</em>).</p>
-<p>So the total response due to non-zero conditions and input is:</p>
+<section id="obtaining-and-using-a-transfer-function">
+<h2>Obtaining and using a transfer function<a class="headerlink" href="#obtaining-and-using-a-transfer-function" title="Link to this heading">#</a></h2>
+<p>To obtain a transfer function from a linear differential equation with constant coefficients:</p>
+<ol class="arabic simple">
+<li><p><strong>Identify the input and output.</strong> In our notation, these are <span class="math notranslate nohighlight">\(u(t)\)</span> and <span class="math notranslate nohighlight">\(x(t)\)</span>, respectively.</p></li>
+<li><p><strong>Set the initial state to zero.</strong> For a second-order displacement model, this means <span class="math notranslate nohighlight">\(x(0)=0\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)=0\)</span>.</p></li>
+<li><p><strong>Take the Laplace transform of the governing equation.</strong> For example, with zero initial conditions, <span class="math notranslate nohighlight">\(\dot{x}(t)\)</span> transforms to <span class="math notranslate nohighlight">\(sX(s)\)</span> and <span class="math notranslate nohighlight">\(\ddot{x}(t)\)</span> transforms to <span class="math notranslate nohighlight">\(s^2X(s)\)</span>. Keep <span class="math notranslate nohighlight">\(U(s)\)</span> symbolic; there is no need to choose a particular input signal.</p></li>
+<li><p><strong>Collect terms and isolate the output-to-input ratio.</strong> Arrange the equation as <span class="math notranslate nohighlight">\(D(s)X(s)=N(s)U(s)\)</span>, then divide to obtain</p></li>
+</ol>
 <div class="math notranslate nohighlight">
-\[ x(t) = x_p(t) + x_h(t).\]</div>
+\[G(s)=\frac{X(s)}{U(s)}=\frac{N(s)}{D(s)}.\]</div>
+<p>This procedure gives <span class="math notranslate nohighlight">\(G(s)\)</span> directly, without first solving for <span class="math notranslate nohighlight">\(x(t)\)</span>. Once we choose an input, we use its transform to find <span class="math notranslate nohighlight">\(X(s)=G(s)U(s)\)</span> and then invert <span class="math notranslate nohighlight">\(X(s)\)</span> to obtain the response.</p>
+<div class="example admonition" id="ch4-transfer-function">
+<p class="admonition-title">Example: Transfer function and step response</p>
+<p>Consider the system</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}(t)+4\dot{x}(t)+5x(t)=u(t).\]</div>
+<p><strong>Find the transfer function.</strong> Set <span class="math notranslate nohighlight">\(x(0)=0\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)=0\)</span>, then take the Laplace transform of the equation:</p>
+<div class="math notranslate nohighlight">
+\[s^2X(s)+4sX(s)+5X(s)=U(s).\]</div>
+<p>Collecting terms gives <span class="math notranslate nohighlight">\((s^2+4s+5)X(s)=U(s)\)</span>. Dividing by <span class="math notranslate nohighlight">\(s^2+4s+5\)</span> gives <span class="math notranslate nohighlight">\(X(s)=U(s)/(s^2+4s+5)\)</span>, so the output-to-input ratio is</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{X(s)}{U(s)}=\frac{1}{s^2+4s+5}.\]</div>
+<p><strong>Find the step response.</strong> The response to a unit step input, starting from zero initial state, is called the <strong>step response</strong>. For <span class="math notranslate nohighlight">\(u(t)=H(t)\)</span>, the input transform is <span class="math notranslate nohighlight">\(U(s)=1/s\)</span>, and therefore</p>
+<div class="math notranslate nohighlight">
+\[X(s)=G(s)U(s)=\frac{1}{s(s^2+4s+5)}.\]</div>
+<p>Use partial fractions and complete the square to match standard transform pairs:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+X(s)
+&amp;=\frac{1}{5s}-\frac{s+4}{5(s^2+4s+5)}\\
+&amp;=\frac{1}{5s}
+-\frac{1}{5}\frac{s+2}{(s+2)^2+1}
+-\frac{2}{5}\frac{1}{(s+2)^2+1}.
+\end{aligned}\end{split}\]</div>
+<p>Taking the inverse transform gives, for <span class="math notranslate nohighlight">\(t\geq 0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[x(t)=\frac{1}{5}\left[1-e^{-2t}\bigl(\cos t+2\sin t\bigr)\right].\]</div>
+<p>The response starts at zero and approaches <span class="math notranslate nohighlight">\(1/5\)</span> as the exponentially decaying terms vanish. The transfer function contains the system information; multiplying it by <span class="math notranslate nohighlight">\(1/s\)</span> selects the response to a unit step.</p>
+</div>
+</section>
+<section id="accounting-for-nonzero-initial-conditions">
+<h2>Accounting for nonzero initial conditions<a class="headerlink" href="#accounting-for-nonzero-initial-conditions" title="Link to this heading">#</a></h2>
+<p>A system can move even when no input is applied. For example, a displaced mass attached to a spring begins moving when released. To describe a response with both an applied input and a nonzero initial state, we use linearity to separate the output into two contributions:</p>
+<ul class="simple">
+<li><p>The <strong>forced response</strong> <span class="math notranslate nohighlight">\(x_{\mathrm{forced}}(t)\)</span> is produced by the input with all initial state variables set to zero. This is the contribution calculated using the transfer function.</p></li>
+<li><p>The <strong>initial-state response</strong> <span class="math notranslate nohighlight">\(x_{\mathrm{initial}}(t)\)</span> is produced by the initial state with the input set to zero.</p></li>
+</ul>
+<p>Their sum is the total response:</p>
+<div class="math notranslate nohighlight">
+\[x(t)=x_{\mathrm{forced}}(t)+x_{\mathrm{initial}}(t).\]</div>
+<aside class="margin sidebar">
+<p class="sidebar-title">What does homogeneous mean?</p>
+<p>A linear differential equation is <strong>homogeneous</strong> when its external forcing term is zero. For example, <span class="math notranslate nohighlight">\(\ddot{x}+4\dot{x}+5x=0\)</span> is homogeneous. Its solution can still be nonzero because of the initial displacement or velocity.</p>
+</aside>
+<p>The initial-state response satisfies the homogeneous differential equation. The forced response satisfies the forced equation with zero initial conditions. Keeping these initial conditions explicit makes the decomposition unambiguous.</p>
+<div class="example admonition" id="ch4-transfer-function-initial-conditions">
+<p class="admonition-title">Example: Separating forced and initial-state responses</p>
+<p>Consider the same system as in the previous example, now with a nonzero initial state:</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}(t)+4\dot{x}(t)+5x(t)=u(t),
+\qquad x(0)=x_0,\quad \dot{x}(0)=v_0.\]</div>
+<p>Our goal is to separate the response caused by the applied input from the response caused by the initial displacement and velocity.</p>
+<p><strong>Transform the governing equation.</strong> Retain the initial-condition terms when transforming the derivatives:</p>
+<div class="math notranslate nohighlight">
+\[\bigl[s^2X(s)-sx_0-v_0\bigr]
++4\bigl[sX(s)-x_0\bigr]+5X(s)=U(s).\]</div>
+<p>Collecting the terms involving <span class="math notranslate nohighlight">\(X(s)\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[(s^2+4s+5)X(s)=U(s)+(s+4)x_0+v_0.\]</div>
+<p><strong>Separate the two contributions.</strong> Dividing by <span class="math notranslate nohighlight">\(s^2+4s+5\)</span> yields</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\underbrace{\frac{U(s)}{s^2+4s+5}}_{X_{\mathrm{forced}}(s)}
++\underbrace{\frac{(s+4)x_0+v_0}{s^2+4s+5}}_{X_{\mathrm{initial}}(s)}.\]</div>
+<p>The <strong>forced response</strong>, <span class="math notranslate nohighlight">\(X_{\mathrm{forced}}(s)=G(s)U(s)\)</span>, is the response to the input with zero initial state. The <strong>initial-state response</strong>, <span class="math notranslate nohighlight">\(X_{\mathrm{initial}}(s)\)</span>, is the response to <span class="math notranslate nohighlight">\(x_0\)</span> and <span class="math notranslate nohighlight">\(v_0\)</span> with no applied input. Setting <span class="math notranslate nohighlight">\(x_0=v_0=0\)</span> removes the second term; setting <span class="math notranslate nohighlight">\(U(s)=0\)</span> removes the first.</p>
+<p><strong>Recover the initial-state response in time.</strong> Complete the square in the denominator and rewrite the numerator to match the exponentially weighted cosine and sine pairs:</p>
+<div class="math notranslate nohighlight">
+\[X_{\mathrm{initial}}(s)
+=x_0\frac{s+2}{(s+2)^2+1}
++(v_0+2x_0)\frac{1}{(s+2)^2+1}.\]</div>
+<p>Taking the inverse transform gives</p>
+<div class="math notranslate nohighlight">
+\[x_{\mathrm{initial}}(t)=e^{-2t}\left[x_0\cos t+(v_0+2x_0)\sin t\right].\]</div>
+<p>This expression has initial displacement <span class="math notranslate nohighlight">\(x_0\)</span> and initial velocity <span class="math notranslate nohighlight">\(v_0\)</span>, and it decays to zero as <span class="math notranslate nohighlight">\(t\to\infty\)</span>.</p>
+<p><strong>Combine the responses for a chosen input.</strong> For a unit step, <span class="math notranslate nohighlight">\(u(t)=H(t)\)</span>, the forced response is the step response calculated in the previous example. Adding the initial-state contribution gives, for <span class="math notranslate nohighlight">\(t\geq 0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x(t)&amp;=x_{\mathrm{forced}}(t)+x_{\mathrm{initial}}(t)\\
+&amp;=\frac{1}{5}\left[1-e^{-2t}\bigl(\cos t+2\sin t\bigr)\right]\\
+&amp;\quad+e^{-2t}\left[x_0\cos t+(v_0+2x_0)\sin t\right].
+\end{aligned}\end{split}\]</div>
+<p>The forced contribution starts with zero displacement and velocity, so the total response satisfies <span class="math notranslate nohighlight">\(x(0)=x_0\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)=v_0\)</span>. The initial state changes the response, but the transfer function remains <span class="math notranslate nohighlight">\(G(s)=1/(s^2+4s+5)\)</span>: it is a property of the system, independent of how the motion begins.</p>
+</div>
+</section>
 <section id="the-characteristic-equation">
-<h2>The characteristic equation<a class="headerlink" href="#the-characteristic-equation" title="Permalink to this heading">#</a></h2>
-<p>It turns out we can characterize salient properties of LTI systems just by looking at the transfer function of the system. Specifically, by looking at the <strong>denominator</strong> of the transfer function.
-Notice that in essentially all of the examples involving inverse Laplace transfers, the answer is consists of exponential or sin/cosine terms, and the exponent or angular frequency depends on the coefficients in the denominator. While values in the numerator affected the coefficients in front of the exponential and sin/cosine terms.</p>
+<h2>The characteristic equation<a class="headerlink" href="#the-characteristic-equation" title="Link to this heading">#</a></h2>
+<p>A transfer function tells us more than how to calculate the response to a particular input. Its denominator also reveals the exponential and oscillatory terms that can appear in the system’s impulse response. Recall that inverse transforms of terms such as <span class="math notranslate nohighlight">\(1/(s+a)\)</span> and <span class="math notranslate nohighlight">\(\omega/((s+a)^2+\omega^2)\)</span> produce decaying exponentials and exponentially weighted sinusoids. The roots of the denominator determine their rates of growth or decay and their oscillation frequencies.</p>
 <div class="definition admonition">
 <p class="admonition-title">Definition (Characteristic equation)</p>
-<p>Given a transfer function <span class="math notranslate nohighlight">\(G(s) = \frac{N(s)}{D(s)}\)</span>, the denominator <span class="math notranslate nohighlight">\(D(s)\)</span> of the transfer function is referred to as the <strong>characteristic equation</strong>.</p>
+<p>For a rational transfer function <span class="math notranslate nohighlight">\(G(s)=N(s)/D(s)\)</span> with common factors canceled, the associated <strong>characteristic equation</strong> is</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch4-characteristic-equation">
+<span class="eqno">(12)<a class="headerlink" href="#equation-eq-ch4-characteristic-equation" title="Link to this equation">#</a></span>\[D(s)=0.\]</div>
+<p>The polynomial <span class="math notranslate nohighlight">\(D(s)\)</span> is the <strong>characteristic polynomial</strong> of the reduced transfer function, and its roots are the <strong>poles</strong>.</p>
 </div>
-<section id="standard-second-order-system">
-<h3>Standard second order system<a class="headerlink" href="#standard-second-order-system" title="Permalink to this heading">#</a></h3>
-<p>While a transfer function can take of many different forms, for a special class of transfer function, we can very easily interpret the system properties.</p>
-<p>To begin, let us consider the following spring-mass-damper system. We have a mass attached to a fixed wall by a linear spring and damper. Let <span class="math notranslate nohighlight">\(x\)</span> describe the horizonal displacement of the mass from some equilibrium position, and suppose there is a force <span class="math notranslate nohighlight">\(u(t)\)</span> being applied to the mass in the positive <span class="math notranslate nohighlight">\(x\)</span> direction. While many things in real life are not quite literally a mass with a spring and damper attached, we can in fact model many mechanical systems as masses subject to some restorative and dissipative forces.</p>
-<p><img alt="" src="_images/msd.png" /></p>
-<p>The equation of motion describing the horizontal displacement of the mass, and corresponding transfer function are,</p>
-<div class="math notranslate nohighlight" id="equation-eq-ch4-msd">
-<span class="eqno">(5)<a class="headerlink" href="#equation-eq-ch4-msd" title="Permalink to this equation">#</a></span>\[m\ddot{x} + b\dot{x} + kx = u(t) \quad \Rightarrow  \quad G(s) = \frac{\frac{1}{m}}{s^2 + \frac{b}{m}s + \frac{k}{m}}\]</div>
-<p>We see that the transfer function conforms to this more general form,</p>
-<div class="math notranslate nohighlight" id="equation-eq-ch4-2nd-order-system">
-<span class="eqno">(6)<a class="headerlink" href="#equation-eq-ch4-2nd-order-system" title="Permalink to this equation">#</a></span>\[G(s) = K \frac{\omega_n^2}{s^2 + 2 \zeta \omega_n s + \omega_n^2}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\omega_n\)</span> is the <strong>natural (angular) frequency</strong> of the system, <span class="math notranslate nohighlight">\(\zeta\)</span> is the <strong>damping ratio</strong>, and <span class="math notranslate nohighlight">\(K\)</span> is a constant factor, sometimes referred to as the <strong>DC gain</strong>. As we see more later, the <span class="math notranslate nohighlight">\(K\)</span> is there so that the numerator can “balance out” with the constant term in the denominator. The <strong>damped natural frequency</strong> is defined as <span class="math notranslate nohighlight">\(\omega_d = \omega_n\sqrt{1 - \zeta^2}\)</span>.</p>
-<p>Equating terms between the transfer function in  <a class="reference internal" href="#equation-eq-ch4-msd">(5)</a> and <a class="reference internal" href="#equation-eq-ch4-2nd-order-system">(6)</a>, we find that:</p>
+<p>A simple real pole <span class="math notranslate nohighlight">\(p\)</span> contributes a term proportional to <span class="math notranslate nohighlight">\(e^{pt}\)</span> to the impulse response. A complex-conjugate pair <span class="math notranslate nohighlight">\(p=\sigma\pm i\omega\)</span> contributes terms of the form</p>
 <div class="math notranslate nohighlight">
-\[ \omega_n = \sqrt{\frac{k}{m}}, \quad \zeta = \frac{b}{2\sqrt{km}}, \quad K = \frac{1}{k}\]</div>
-<p>This analysis shows that the inertial, restorative, and dissipative properties of the system affects the natural frequency and amount of damping in the response of the system. Although we often associate a spring term as something that will cause your system to oscillate back and forth, if the damping term is too “overpowering”, then we may find that the system will be very sluggish and exhibit no oscillation at all. The <strong>damping ratio</strong> captures this balance between the restorative and dissipative force.</p>
+\[e^{\sigma t}\bigl(C_1\cos(\omega t)+C_2\sin(\omega t)\bigr).\]</div>
+<p>The real part <span class="math notranslate nohighlight">\(\sigma\)</span> sets the exponential growth or decay rate, while <span class="math notranslate nohighlight">\(\omega\)</span> sets the oscillation frequency. Repeated poles can introduce additional factors such as <span class="math notranslate nohighlight">\(t\)</span> or <span class="math notranslate nohighlight">\(t^2\)</span>. The numerator affects the coefficients of these terms and can cancel denominator factors, so we identify the poles only after simplifying the transfer function.</p>
+<p>For example, the system studied above has characteristic equation <span class="math notranslate nohighlight">\(s^2+4s+5=0\)</span>, with poles <span class="math notranslate nohighlight">\(s=-2\pm i\)</span>. These poles explain the <span class="math notranslate nohighlight">\(e^{-2t}\cos t\)</span> and <span class="math notranslate nohighlight">\(e^{-2t}\sin t\)</span> terms in its responses.</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">What if a factor cancels?</p>
+<p>A pole–zero cancellation removes a mode from the transfer function’s input-output description. The full system can still have internal motion associated with that mode. We will revisit this distinction when studying state-space models.</p>
+</aside>
+<section id="standard-second-order-system">
+<h3>Standard second-order system<a class="headerlink" href="#standard-second-order-system" title="Link to this heading">#</a></h3>
+<p>Second-order models are particularly useful in vibration analysis because they connect physical parameters directly to the poles and the shape of the response. Consider the mass–spring–damper system introduced in Chapter 1. A mass <span class="math notranslate nohighlight">\(m&gt;0\)</span> moves horizontally, with displacement <span class="math notranslate nohighlight">\(x(t)\)</span> measured from its unforced equilibrium position. A spring of stiffness <span class="math notranslate nohighlight">\(k&gt;0\)</span> and a viscous damper with coefficient <span class="math notranslate nohighlight">\(b\geq 0\)</span> oppose its motion, while an external force <span class="math notranslate nohighlight">\(u(t)\)</span> acts on the mass.</p>
+<figure class="align-center" id="fig-ch4-mass-spring-damper">
+<a class="reference internal image-reference" href="_images/mass-spring-damper-introduction.svg"><img alt="A mass m on a frictionless surface is connected to a fixed wall by a spring k and damper b in parallel. Displacement x(t) and applied force u(t) are positive to the right." src="_images/mass-spring-damper-introduction.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 8 </span><span class="caption-text">The mass–spring–damper model connects inertia, damping, and stiffness to the coefficients of a second-order transfer function.</span><a class="headerlink" href="#fig-ch4-mass-spring-damper" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The equation of motion is <span class="math notranslate nohighlight">\(m\ddot{x}+b\dot{x}+kx=u(t)\)</span>. Taking its Laplace transform with zero initial conditions gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch4-msd">
+<span class="eqno">(13)<a class="headerlink" href="#equation-eq-ch4-msd" title="Link to this equation">#</a></span>\[G(s)=\frac{X(s)}{U(s)}
+=\frac{1}{ms^2+bs+k}
+=\frac{1/m}{s^2+(b/m)s+k/m}.\]</div>
+<p>We can express this transfer function in the <strong>standard second-order form</strong></p>
+<div class="math notranslate nohighlight" id="equation-eq-ch4-2nd-order-system">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq-ch4-2nd-order-system" title="Link to this equation">#</a></span>\[G(s)=K\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> is the <strong>undamped natural angular frequency</strong>, <span class="math notranslate nohighlight">\(\zeta\)</span> is the dimensionless <strong>damping ratio</strong>, and <span class="math notranslate nohighlight">\(K=G(0)\)</span> is the <strong>static gain</strong>, also called the <strong>DC gain</strong>. For a stable system of this form, a unit step produces a response that approaches <span class="math notranslate nohighlight">\(K\)</span> as <span class="math notranslate nohighlight">\(t\to\infty\)</span>.</p>
+<p>Matching coefficients between <a class="reference internal" href="#equation-eq-ch4-msd">(13)</a> and <a class="reference internal" href="#equation-eq-ch4-2nd-order-system">(14)</a> gives</p>
+<div class="math notranslate nohighlight">
+\[\omega_n=\sqrt{\frac{k}{m}},
+\qquad
+\zeta=\frac{b}{2\sqrt{km}},
+\qquad
+K=\frac{1}{k}.\]</div>
+<p>These expressions connect the model to its physical behavior: the ratio of stiffness to mass sets the undamped natural frequency, while the damping ratio measures the amount of damping relative to the critical value <span class="math notranslate nohighlight">\(b=2\sqrt{km}\)</span>.</p>
+<p>The characteristic equation and its roots are</p>
+<div class="math notranslate nohighlight">
+\[s^2+2\zeta\omega_n s+\omega_n^2=0,
+\qquad
+s_{1,2}=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}.\]</div>
+<p>The damping ratio therefore determines the form of the natural response:</p>
 <ul class="simple">
-<li><p>If <span class="math notranslate nohighlight">\(\zeta &gt; 1\)</span>, the system is <strong>overdamped</strong>, i.e. there are no residual oscillations in the system response.</p></li>
-<li><p>If <span class="math notranslate nohighlight">\(\zeta = 1\)</span>, the system is <strong>critically damped</strong>. There is the the perfect balance between the restorative and dissipative forces.</p></li>
-<li><p>If <span class="math notranslate nohighlight">\(0 &lt; \zeta &lt; 1\)</span>, the system is <strong>underdamped</strong>. There is not enough damping to prevent oscillations from occuring.</p></li>
-<li><p>If <span class="math notranslate nohighlight">\(\zeta &lt; 0 \)</span>, energy is being added to the system, its response will grow exponentially.</p></li>
+<li><p><strong>Overdamped, <span class="math notranslate nohighlight">\(\zeta&gt;1\)</span>.</strong> Two distinct negative real poles produce a combination of decaying exponentials, without sinusoidal oscillation.</p></li>
+<li><p><strong>Critically damped, <span class="math notranslate nohighlight">\(\zeta=1\)</span>.</strong> A repeated pole at <span class="math notranslate nohighlight">\(s=-\omega_n\)</span> produces terms of the form <span class="math notranslate nohighlight">\((C_1+C_2t)e^{-\omega_n t}\)</span>. This is the boundary between oscillatory and nonoscillatory natural responses.</p></li>
+<li><p><strong>Underdamped, <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>.</strong> Complex-conjugate poles produce oscillations with an exponentially decaying amplitude. Their angular frequency is the <strong>damped natural frequency</strong>, <span class="math notranslate nohighlight">\(\omega_d=\omega_n\sqrt{1-\zeta^2}\)</span>, and the poles are <span class="math notranslate nohighlight">\(s=-\zeta\omega_n\pm i\omega_d\)</span>.</p></li>
+<li><p><strong>Undamped, <span class="math notranslate nohighlight">\(\zeta=0\)</span>.</strong> The poles are <span class="math notranslate nohighlight">\(s=\pm i\omega_n\)</span>, giving sustained natural oscillations.</p></li>
+<li><p><strong>Negative damping, <span class="math notranslate nohighlight">\(\zeta&lt;0\)</span>.</strong> The poles have positive real parts, so nonzero natural responses grow. This case represents energy being supplied to the motion, rather than dissipated by a passive damper.</p></li>
 </ul>
+<p>These descriptions concern the natural dynamics. An applied input can introduce additional behavior—for example, a sinusoidal force can drive oscillations even in an overdamped system.</p>
 <div class="exercise admonition" id="ch4-2nd-order-response">
 
-<p class="admonition-title"><span class="caption-number">Exercise 12 </span> (2nd order response)</p>
+<p class="admonition-title"><span class="caption-number">Exercise 10 </span> (Second-order impulse and step responses)</p>
 <section id="exercise-content">
-<p>Given a transfer function <span class="math notranslate nohighlight">\(G(s) = \frac{\omega_n^2}{s^2 + 2 \zeta \omega_n s + \omega_n^2}\)</span>. For the different cases of <span class="math notranslate nohighlight">\(\zeta\)</span> described above, what is the impulse and step response of the system?</p>
+<p>Consider the unit-static-gain transfer function</p>
+<div class="math notranslate nohighlight">
+\[ G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}. \]</div>
+<p>Starting from zero initial state, find its impulse and unit-step responses for the damping regimes described above. Explain how the poles determine the qualitative behavior of each response.</p>
 </section>
+</div>
+<div class="exercise admonition" id="ch4-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 11 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>What is the transfer function in terms of <span class="math notranslate nohighlight">\(X(s)\)</span> and <span class="math notranslate nohighlight">\(U(s)\)</span>? What assumption about the initial state is required for this ratio to describe the system?</p></li>
+<li><p>How would you obtain the transfer function of <span class="math notranslate nohighlight">\(2\ddot{x}+6\dot{x}+8x=3u(t)\)</span> without first solving for <span class="math notranslate nohighlight">\(x(t)\)</span>? What is <span class="math notranslate nohighlight">\(G(s)\)</span>?</p></li>
+<li><p>Does a nonzero initial state change the transfer function? How would you use the forced and initial-state responses to find the total output?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(G(s)=(s+2)/\bigl((s+2)(s+3)\bigr)\)</span>, what are the poles and zeros after cancellation? Is <span class="math notranslate nohighlight">\(s=-2\)</span> a pole of the reduced transfer function?</p></li>
+<li><p>If a transfer function has simple poles at <span class="math notranslate nohighlight">\(s=-2\pm 3i\)</span>, what exponential and oscillatory factors appear in its impulse response?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(G(s)=9/(s^2+3s+9)\)</span>, identify <span class="math notranslate nohighlight">\(\omega_n\)</span>, <span class="math notranslate nohighlight">\(\zeta\)</span>, and <span class="math notranslate nohighlight">\(K\)</span>. Is the system overdamped, critically damped, or underdamped?</p></li>
+<li><p>In the mass–spring–damper model, how does increasing <span class="math notranslate nohighlight">\(b\)</span> while keeping <span class="math notranslate nohighlight">\(m\)</span> and <span class="math notranslate nohighlight">\(k\)</span> fixed affect <span class="math notranslate nohighlight">\(\omega_n\)</span> and <span class="math notranslate nohighlight">\(\zeta\)</span>? Can an overdamped system still oscillate when driven by a sinusoidal input?</p></li>
+<li><p>For the standard second-order model, when does the static gain <span class="math notranslate nohighlight">\(K=G(0)\)</span> also equal the long-term response to a unit step from zero initial state? Does an undamped system necessarily settle to <span class="math notranslate nohighlight">\(K\)</span>?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong><span class="math notranslate nohighlight">\(G(s)=X(s)/U(s)\)</span>, with zero initial state.</strong> It is the ratio of the transformed output to the transformed input, wherever the ratio is defined. Equivalently, <span class="math notranslate nohighlight">\(X(s)=G(s)U(s)\)</span>.</p></li>
+<li><p><strong>Set the initial conditions to zero and take the Laplace transform.</strong> This gives <span class="math notranslate nohighlight">\((2s^2+6s+8)X(s)=3U(s)\)</span>, so <span class="math notranslate nohighlight">\(G(s)=3/(2s^2+6s+8)\)</span>.</p></li>
+<li><p><strong>The transfer function does not change.</strong> Calculate the forced response using <span class="math notranslate nohighlight">\(X_{\mathrm{forced}}(s)=G(s)U(s)\)</span>, calculate the initial-state response with the input set to zero, and add them: <span class="math notranslate nohighlight">\(x(t)=x_{\mathrm{forced}}(t)+x_{\mathrm{initial}}(t)\)</span>.</p></li>
+<li><p><strong>The reduced transfer function is <span class="math notranslate nohighlight">\(G(s)=1/(s+3)\)</span>.</strong> It has one pole at <span class="math notranslate nohighlight">\(s=-3\)</span> and no finite zeros. The canceled factor at <span class="math notranslate nohighlight">\(s=-2\)</span> is not a pole of the reduced transfer function, although the full system may have internal dynamics not visible in this input-output description.</p></li>
+<li><p><strong>An exponential envelope <span class="math notranslate nohighlight">\(e^{-2t}\)</span> and sinusoidal factors <span class="math notranslate nohighlight">\(\cos(3t)\)</span> and <span class="math notranslate nohighlight">\(\sin(3t)\)</span>.</strong> The real part sets the decay rate, and the imaginary part gives an angular frequency of <span class="math notranslate nohighlight">\(3\)</span> radians per unit time.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\omega_n=3\)</span>, <span class="math notranslate nohighlight">\(\zeta=1/2\)</span>, and <span class="math notranslate nohighlight">\(K=1\)</span>.</strong> Since <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>, the system is underdamped. Its damped natural frequency is <span class="math notranslate nohighlight">\(\omega_d=3\sqrt{3}/2\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\omega_n=\sqrt{k/m}\)</span> stays the same, while <span class="math notranslate nohighlight">\(\zeta=b/(2\sqrt{km})\)</span> increases.</strong> An overdamped system has a nonoscillatory natural response, but a sinusoidal input can still drive an oscillatory forced response.</p></li>
+<li><p><strong>For <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> and <span class="math notranslate nohighlight">\(\zeta&gt;0\)</span>, the poles lie in the open left half-plane and the unit-step response approaches <span class="math notranslate nohighlight">\(K\)</span>.</strong> An undamped system generally retains oscillations and does not settle, even though <span class="math notranslate nohighlight">\(G(0)=K\)</span> is finite.</p></li>
+</ol>
 </div>
 </section>
 </section>
@@ -547,8 +710,10 @@ Notice that in essentially all of the examples involving inverse Laplace transfe
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#obtaining-and-using-a-transfer-function">Obtaining and using a transfer function</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accounting-for-nonzero-initial-conditions">Accounting for nonzero initial conditions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-characteristic-equation">The characteristic equation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-second-order-system">Standard second order system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-second-order-system">Standard second-order system</a></li>
 </ul>
 </li>
 </ul>

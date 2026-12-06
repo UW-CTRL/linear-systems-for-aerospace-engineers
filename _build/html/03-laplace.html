@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>The Laplace Transform &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,35 +28,37 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '03-laplace';</script>
@@ -187,9 +189,11 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
 <li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
 </ul>
 
     </div>
@@ -362,7 +366,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -378,6 +384,15 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -388,172 +403,204 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="the-laplace-transform">
-<h1>The Laplace Transform<a class="headerlink" href="#the-laplace-transform" title="Permalink to this heading">#</a></h1>
-<p>Although the convolution operator allows us to evaluate the response of an LTI system to any input, it requires computing an integral, which can be difficult for complicated inputs and impulse responses. Is there an alternative way to evaluate the response to an LTI system?</p>
-<p>This section introduces the <strong>Laplace transform</strong>, which applies a change of variables to the original system that reduces the complexity of evaluating the convolution of two functions. By taking the Laplace transform, we will go from the time domain to the <span class="math notranslate nohighlight">\(s\)</span>-domain. Later, we will see that it also serves as a useful tool for solving linear ordinary differential equations. We begin by introducing its formal definition.</p>
+<h1>The Laplace Transform<a class="headerlink" href="#the-laplace-transform" title="Link to this heading">#</a></h1>
+<p>In the previous chapter, we used the impulse response to construct the output of an LTI system through convolution. This gives us a general expression for the response to an input, assuming zero initial state, but evaluating the convolution integral can be difficult. We now introduce a tool that simplifies this calculation and helps us analyze the differential equations governing the system.</p>
+<p>The <strong>Laplace transform</strong> represents a time-domain signal <span class="math notranslate nohighlight">\(f(t)\)</span> as a function <span class="math notranslate nohighlight">\(F(s)\)</span> of a complex variable <span class="math notranslate nohighlight">\(s\)</span>. This representation is called the <strong><span class="math notranslate nohighlight">\(s\)</span>-domain</strong>. As illustrated in <a class="reference internal" href="#fig-ch3-laplace-solution-map"><span class="std std-numref">Fig. 6</span></a>, we can find the output by following either of two routes: evaluate the convolution integral directly in the time domain along the upper route, or take the downward arrow into the <span class="math notranslate nohighlight">\(s\)</span>-domain and solve algebraically along the lower route. The latter works because convolution becomes multiplication, and derivatives become algebraic expressions involving <span class="math notranslate nohighlight">\(s\)</span> and the initial conditions. As a result, a linear differential equation with constant coefficients can be transformed into an algebraic equation. After solving for the transformed output <span class="math notranslate nohighlight">\(X(s)\)</span>, we follow the upward arrow and apply the <strong>inverse Laplace transform</strong> to recover the time-domain response <span class="math notranslate nohighlight">\(x(t)\)</span>.</p>
+<figure class="align-center" id="fig-ch3-laplace-solution-map">
+<a class="reference internal image-reference" href="_images/laplace-solution-map.svg"><img alt="Two routes to the output x(t): evaluate a convolution integral in the time domain, or take the Laplace transforms of the input and impulse response, multiply them in the s-domain to find X(s), and apply the inverse Laplace transform to recover x(t)." src="_images/laplace-solution-map.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 6 </span><span class="caption-text">Two routes to the same response. With zero initial state, we can evaluate the convolution integral in time or transform to the <span class="math notranslate nohighlight">\(s\)</span>-domain, solve algebraically, and transform back. Here, <span class="math notranslate nohighlight">\(\tilde{x}(t)\)</span> is the impulse response and <span class="math notranslate nohighlight">\(\widetilde{X}(s)\)</span> is its Laplace transform.</span><a class="headerlink" href="#fig-ch3-laplace-solution-map" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In this chapter, we will develop the transform properties and practical techniques needed to carry out these steps. We begin with the formal definition, then use transform tables and algebraic manipulation to calculate system responses.</p>
 <div class="definition admonition">
-<p class="admonition-title">Definition (Laplace Transform)</p>
-<p>The <em>one-sided</em> <strong>Laplace transform</strong> <span class="math notranslate nohighlight">\(F(s)\)</span> of a function <span class="math notranslate nohighlight">\(f(t)\)</span> is given by</p>
+<p class="admonition-title">Definition (Laplace transform)</p>
+<p>The <strong>one-sided Laplace transform</strong> of a time-domain signal <span class="math notranslate nohighlight">\(f(t)\)</span>, defined for <span class="math notranslate nohighlight">\(t\geq 0\)</span>, is the function <span class="math notranslate nohighlight">\(F(s)\)</span> given by</p>
 <div class="math notranslate nohighlight" id="equation-eq-ch3-laplace">
-<span class="eqno">(3)<a class="headerlink" href="#equation-eq-ch3-laplace" title="Permalink to this equation">#</a></span>\[F(s) = \mathcal{L}\{ f(t)\} := \int_0^{\infty} f(t)e^{-st}dt\]</div>
-<p>The <strong>inverse Laplace transform</strong> <span class="math notranslate nohighlight">\(f(t)\)</span> of a function <span class="math notranslate nohighlight">\(F(s)\)</span> is given by</p>
+<span class="eqno">(8)<a class="headerlink" href="#equation-eq-ch3-laplace" title="Link to this equation">#</a></span>\[F(s)=\mathcal{L}\{f(t)\}(s):=\int_0^{\infty}f(t)e^{-st}\,dt,\]</div>
+<p>for values of <span class="math notranslate nohighlight">\(s\)</span> where the integral converges. Here, <span class="math notranslate nohighlight">\(s=\sigma+i\omega\)</span> is a complex variable, with <span class="math notranslate nohighlight">\(\sigma,\omega\in\mathbb{R}\)</span> and <span class="math notranslate nohighlight">\(i^2=-1\)</span>. The set of values of <span class="math notranslate nohighlight">\(s\)</span> for which the transform exists is called its <strong>region of convergence</strong>. The term <em>one-sided</em> indicates that the transform uses the signal only from <span class="math notranslate nohighlight">\(t=0\)</span> onward.</p>
+<p>The <strong>inverse Laplace transform</strong> recovers the time-domain signal from <span class="math notranslate nohighlight">\(F(s)\)</span>, written <span class="math notranslate nohighlight">\(f(t)=\mathcal{L}^{-1}\{F(s)\}(t)\)</span>. Under the usual inversion conditions, at points <span class="math notranslate nohighlight">\(t&gt;0\)</span> where <span class="math notranslate nohighlight">\(f\)</span> is continuous, it can be expressed as</p>
 <div class="math notranslate nohighlight" id="equation-eq-ch3-inverse-laplace">
-<span class="eqno">(4)<a class="headerlink" href="#equation-eq-ch3-inverse-laplace" title="Permalink to this equation">#</a></span>\[f(t) = \mathcal{L}^{-1} \{F(s)\} = \dfrac{1}{2\pi i} \lim_{T \rightarrow \infty} \int_{\gamma - iT}^{\gamma + iT} e^{st} F(s)ds\]</div>
+<span class="eqno">(9)<a class="headerlink" href="#equation-eq-ch3-inverse-laplace" title="Link to this equation">#</a></span>\[f(t)=\mathcal{L}^{-1}\{F(s)\}(t)
+=\frac{1}{2\pi i}\lim_{T\to\infty}
+\int_{\gamma-iT}^{\gamma+iT}F(s)e^{st}\,ds.\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\gamma\)</span> is a real constant chosen so that the vertical integration line <span class="math notranslate nohighlight">\(\operatorname{Re}(s)=\gamma\)</span> lies in the region of convergence, to the right of all singularities of <span class="math notranslate nohighlight">\(F(s)\)</span>.</p>
 </div>
-<p>Practically, you will not need to explicitly compute the integral in <a class="reference internal" href="#equation-eq-ch3-laplace">(3)</a> or <a class="reference internal" href="#equation-eq-ch3-inverse-laplace">(4)</a>. Diving into the details of the inverse Laplace transform is beyond the scope of this course as it requires a more in-depth understanding in complex analysis. Instead, we have tables describing the Laplace transform of commonly used functions, and we can use those tables freely without the need to redrive the expressions each time.</p>
-<p>While the Laplace transform may seem even more complicated, it actually will simplify a lot of the algebra and analysis. In fact, rather than working with convolution integrals, applying the Laplace transform results in an <em>algebra</em> problem, things like solving quadratic equations, grouping terms, factorizing, completing the square, etc.
-This is becuase the <strong>the Laplace transform xof the convolution of two functions in time is the product of the respective Laplace transform</strong>.</p>
+<p>In practice, we will usually find Laplace transforms and their inverses using <strong>transform tables</strong> and a few standard properties, rather than evaluating the integrals in <a class="reference internal" href="#equation-eq-ch3-laplace">(8)</a> and <a class="reference internal" href="#equation-eq-ch3-inverse-laplace">(9)</a> directly. These tables list familiar time-domain signals alongside their transforms, allowing us to reuse known results without deriving them each time. The <a class="reference internal" href="a04-laplace-transforms.html#laplace-transform-reference"><span class="std std-ref">Laplace Transform Reference</span></a> collects the pairs and properties used throughout this book. The complex-analysis techniques needed to evaluate the inverse-transform integral are beyond the scope of this course; our focus will be on using the transform to solve engineering problems.</p>
+<p>Although its definition introduces another integral, the Laplace transform simplifies many calculations by turning operations in time into algebraic operations in the <span class="math notranslate nohighlight">\(s\)</span>-domain. In particular, <strong>the transform of a convolution is the product of the individual transforms</strong>. We can therefore replace a convolution integral with multiplication, then use techniques such as factoring, completing the square, and partial-fraction decomposition to put the result into a form we can invert using transform tables. The following theorem states this key property.</p>
 <div class="definition admonition">
 <p class="admonition-title">Theorem (Laplace transform of convolution)</p>
-<p>The Laplace Transform of the convolution of two functions is given by</p>
+<p>Let <span class="math notranslate nohighlight">\(f(t)\)</span> and <span class="math notranslate nohighlight">\(g(t)\)</span> be causal signals with Laplace transforms <span class="math notranslate nohighlight">\(F(s)=\mathcal{L}\{f(t)\}(s)\)</span> and <span class="math notranslate nohighlight">\(G(s)=\mathcal{L}\{g(t)\}(s)\)</span>. Their convolution is</p>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L} \{ (f \ast g ) (t) \}(s) = F(s) G(s) \]</div>
-<p>where <span class="math notranslate nohighlight">\(F(s) = \mathcal{L}\{f(t)\}\)</span>, <span class="math notranslate nohighlight">\(G(s) = \mathcal{L}\{g(t)\}\)</span>.</p>
+\[(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau.\]</div>
+<p>Then <strong>convolution in the time domain corresponds to multiplication in the <span class="math notranslate nohighlight">\(s\)</span>-domain</strong>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch3-convolution-theorem">
+<span class="eqno">(10)<a class="headerlink" href="#equation-eq-ch3-convolution-theorem" title="Link to this equation">#</a></span>\[\mathcal{L}\{(f*g)(t)\}(s)=F(s)G(s),\]</div>
+<p>for values of <span class="math notranslate nohighlight">\(s\)</span> at which both transform integrals converge absolutely.</p>
 </div>
-<p>This means that taking the Laplace transform of a convolution in time, is just equivalent to <em>multiplying</em> their Laplace transform! We go from solving nasty integrals to just plain old simple algebraic manipulation!
-Ok, but after taking the Laplace transform and performing some algebraic manipulation, we need to perform the inverse Laplace transform to return back to the time domain. But this last step, we can use the Laplace tables to help us with it.</p>
-<p>Conceptually, we take a ODE problem defined in the time domain. Computing the output response <span class="math notranslate nohighlight">\(x(t)\)</span> given an input <span class="math notranslate nohighlight">\(u(t)\)</span> is tricky because of the convolution integral. Instead we take the Laplace transform and jump to the <span class="math notranslate nohighlight">\(s\)</span>-domain and work with quantities <span class="math notranslate nohighlight">\(X(s)\)</span> and <span class="math notranslate nohighlight">\(U(s)\)</span>. The convolution becomes a multiplication and we perform some algebraic manipulation to “massage the problem” until we are ready to return back to the time domain by taking the inverse Laplace transform of <span class="math notranslate nohighlight">\(X(s)\)</span> to end up with <span class="math notranslate nohighlight">\(x(t)\)</span>, the quantity we want in the first place. A diagram illustrating these ideas is shown below.</p>
-<p>(TODO: add flow chart.)</p>
-<div class="exercise example admonition" id="ch3-laplace-exp">
-
-<p class="admonition-title"><span class="caption-number">Exercise 3 </span> (Example)</p>
-<section id="exercise-content">
-<p>Evaluate the Laplace Transform of <span class="math notranslate nohighlight">\(f(t) = e^{-at}\)</span></p>
+<p>The theorem gives us a practical alternative to evaluating a convolution integral directly. We first find the transforms of the two signals, multiply them, and simplify the product into a form we recognize from a transform table. Taking the inverse Laplace transform then gives the convolution in the time domain. The calculation still ends with a time-domain signal, but the intermediate work is algebraic.</p>
+<p>For an LTI system with zero initial state, this means that the response <span class="math notranslate nohighlight">\(x(t)=(u*\tilde{x})(t)\)</span> becomes <span class="math notranslate nohighlight">\(X(s)=U(s)\widetilde{X}(s)\)</span>, where <span class="math notranslate nohighlight">\(\widetilde{X}(s)\)</span> is the transform of the impulse response. As shown in <a class="reference internal" href="#fig-ch3-laplace-solution-map"><span class="std std-numref">Fig. 6</span></a>, we transform the input and impulse response, calculate <span class="math notranslate nohighlight">\(X(s)\)</span> by multiplication, and apply the inverse transform to recover <span class="math notranslate nohighlight">\(x(t)\)</span>. We can also obtain <span class="math notranslate nohighlight">\(X(s)\)</span> by transforming the governing differential equation and solving the resulting algebraic equation. Both approaches let us work in the <span class="math notranslate nohighlight">\(s\)</span>-domain before returning to the time response we want to predict.</p>
+<section id="worked-examples">
+<h2>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h2>
+<p>The following examples illustrate how transform pairs, linearity, and the exponential-shift property let us move between the time domain and the <span class="math notranslate nohighlight">\(s\)</span>-domain. All time-domain expressions below apply for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
+<div class="example admonition" id="ch3-laplace-exp">
+<p class="admonition-title">Example: Exponential decay</p>
+<p>Find the Laplace transform of <span class="math notranslate nohighlight">\(f(t)=e^{-at}\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> is real. When <span class="math notranslate nohighlight">\(a&gt;0\)</span>, this signal decays exponentially.</p>
+<p>Start with the transform pair <span class="math notranslate nohighlight">\(\mathcal{L}\{1\}(s)=1/s\)</span>. The <strong>exponential-shift property</strong> states that multiplying a signal by <span class="math notranslate nohighlight">\(e^{ct}\)</span> replaces <span class="math notranslate nohighlight">\(s\)</span> by <span class="math notranslate nohighlight">\(s-c\)</span> in its transform. Taking <span class="math notranslate nohighlight">\(c=-a\)</span> gives</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{eqnarray}
- \mathcal{L} \{ 1 \}(s) &amp;=&amp; \dfrac{1}{s}\\
- \Rightarrow \mathcal{L} \{e^{-at}1\}(s) &amp;=&amp; \mathcal{L}\{ 1\}|_{(s-(-a))}= \dfrac{1}{s+a}
- \end{eqnarray}
- \end{split}\]</div>
+\[\mathcal{L}\{e^{-at}\}(s)
+=\left.\frac{1}{s}\right|_{s\mapsto s+a}
+=\frac{1}{s+a},\qquad \operatorname{Re}(s)&gt;-a.\]</div>
+<p>The sign matters: the factor <span class="math notranslate nohighlight">\(e^{-at}\)</span> produces the shift <span class="math notranslate nohighlight">\(s+a\)</span> in the denominator.</p>
+<p>We can obtain the same result directly from the Laplace transform integral:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+F(s)
+&amp;=\int_0^{\infty}e^{-at}e^{-st}\,dt\\
+&amp;=\int_0^{\infty}e^{-(s+a)t}\,dt\\
+&amp;=\lim_{R\to\infty}\left[-\frac{e^{-(s+a)t}}{s+a}\right]_0^R\\
+&amp;=\frac{1}{s+a},\qquad \operatorname{Re}(s)&gt;-a.
+\end{aligned}\end{split}\]</div>
+<p>The condition <span class="math notranslate nohighlight">\(\operatorname{Re}(s)&gt;-a\)</span> ensures that <span class="math notranslate nohighlight">\(e^{-(s+a)R}\)</span> tends to zero as <span class="math notranslate nohighlight">\(R\to\infty\)</span>. Thus, evaluating the defining integral confirms both the transform and its region of convergence. The transform table and shift property let us reach this result without repeating the integration.</p>
+</div>
+<div class="example admonition" id="ch3-laplace-ramp">
+<p class="admonition-title">Example: Ramp signal</p>
+<p>Find the Laplace transform of the ramp signal <span class="math notranslate nohighlight">\(f(t)=t\)</span>. We can obtain the result in two ways.</p>
+<p><strong>Method 1: Use a transform pair.</strong> For a nonnegative integer <span class="math notranslate nohighlight">\(n\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{t^n\}(s)=\frac{n!}{s^{n+1}},\qquad \operatorname{Re}(s)&gt;0.\]</div>
+<p>Setting <span class="math notranslate nohighlight">\(n=1\)</span> gives <span class="math notranslate nohighlight">\(\mathcal{L}\{t\}(s)=1/s^2\)</span>.</p>
+<p><strong>Method 2: Use the integration property.</strong> Since <span class="math notranslate nohighlight">\(t=\int_0^t 1\,d\tau\)</span>, and integration in time corresponds to division by <span class="math notranslate nohighlight">\(s\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{t\}(s)
+=\mathcal{L}\left\{\int_0^t 1\,d\tau\right\}(s)
+=\frac{1}{s}\mathcal{L}\{1\}(s)
+=\frac{1}{s^2},\qquad \operatorname{Re}(s)&gt;0.\]</div>
+<p>Both methods give the same result without evaluating the transform integral directly.</p>
+</div>
+<div class="example admonition" id="ch3-laplace-2nd-ramp-exp">
+<p class="admonition-title">Example: Exponentially weighted ramp</p>
+<p>Find the Laplace transform of <span class="math notranslate nohighlight">\(f(t)=te^{at}\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> is real.</p>
+<p>From the previous example, the transform of <span class="math notranslate nohighlight">\(t\)</span> is <span class="math notranslate nohighlight">\(1/s^2\)</span>. Applying the exponential-shift property,</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{e^{at}f(t)\}(s)=F(s-a),\]</div>
+<p>with <span class="math notranslate nohighlight">\(f(t)=t\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{te^{at}\}(s)
+=\frac{1}{(s-a)^2},\qquad \operatorname{Re}(s)&gt;a.\]</div>
+<p>Here, the factor <span class="math notranslate nohighlight">\(e^{at}\)</span> shifts both the transform expression and its region of convergence to the right by <span class="math notranslate nohighlight">\(a\)</span> when <span class="math notranslate nohighlight">\(a&gt;0\)</span>.</p>
+</div>
+<div class="example admonition" id="ch3-laplace-partial-fractions">
+<p class="admonition-title">Example: Inverse transform using standard pairs</p>
+<p>Find the inverse Laplace transform of</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\frac{5}{s+3}+\frac{2}{s^2+16}.\]</div>
+<p>Rewrite each term to match a standard transform pair:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{e^{-at}\}(s)=\frac{1}{s+a},
+\qquad
+\mathcal{L}\{\sin(\omega t)\}(s)=\frac{\omega}{s^2+\omega^2}.\]</div>
+<p>In particular, the sine pair requires a numerator of <span class="math notranslate nohighlight">\(\omega=4\)</span>, so we write</p>
+<div class="math notranslate nohighlight">
+\[X(s)=5\frac{1}{s+3}+\frac{1}{2}\frac{4}{s^2+4^2}.\]</div>
+<p>By linearity, we can invert the terms separately:</p>
+<div class="math notranslate nohighlight">
+\[x(t)=5e^{-3t}+\frac{1}{2}\sin(4t).\]</div>
+</div>
+<div class="example admonition" id="ch3-laplace-partial-fractions-complete-square">
+<p class="admonition-title">Example: Partial fractions and completing the square</p>
+<p>Find the inverse Laplace transform of</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\frac{7}{(s+2)(s+1)}.\]</div>
+<p>We will use two algebraic approaches to express <span class="math notranslate nohighlight">\(X(s)\)</span> in terms of known transform pairs.</p>
+<p><strong>Method 1: Partial fractions.</strong> Write</p>
+<div class="math notranslate nohighlight">
+\[X(s)=\frac{A}{s+2}+\frac{B}{s+1}.\]</div>
+<p>Multiplying through by <span class="math notranslate nohighlight">\((s+2)(s+1)\)</span> gives <span class="math notranslate nohighlight">\(7=A(s+1)+B(s+2)\)</span>. Setting <span class="math notranslate nohighlight">\(s=-2\)</span> gives <span class="math notranslate nohighlight">\(A=-7\)</span>, and setting <span class="math notranslate nohighlight">\(s=-1\)</span> gives <span class="math notranslate nohighlight">\(B=7\)</span>. Therefore,</p>
+<div class="math notranslate nohighlight">
+\[X(s)=-\frac{7}{s+2}+\frac{7}{s+1}
+\quad\Longrightarrow\quad
+x(t)=-7e^{-2t}+7e^{-t}.\]</div>
+<p><strong>Method 2: Complete the square.</strong> Rewrite the denominator as</p>
+<div class="math notranslate nohighlight">
+\[(s+2)(s+1)=s^2+3s+2
+=\left(s+\frac{3}{2}\right)^2-\left(\frac{1}{2}\right)^2.\]</div>
+<p>This resembles the transform pair for the hyperbolic sine:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}\{\sinh(at)\}(s)=\frac{a}{s^2-a^2},
+\qquad a&gt;0,\quad \operatorname{Re}(s)&gt;a.\]</div>
+<p>To match the numerator with <span class="math notranslate nohighlight">\(a=1/2\)</span>, factor out <span class="math notranslate nohighlight">\(14\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[X(s)=14\frac{\frac{1}{2}}
+{\left(s+\frac{3}{2}\right)^2-\left(\frac{1}{2}\right)^2}.\]</div>
+<p>The shift <span class="math notranslate nohighlight">\(s+3/2\)</span> corresponds to multiplication by <span class="math notranslate nohighlight">\(e^{-3t/2}\)</span> in time. Taking the inverse transform gives</p>
+<div class="math notranslate nohighlight">
+\[x(t)=14e^{-3t/2}\sinh\left(\frac{t}{2}\right).\]</div>
+<p>Using <span class="math notranslate nohighlight">\(\sinh(z)=(e^z-e^{-z})/2\)</span>, we recover</p>
+<div class="math notranslate nohighlight">
+\[14e^{-3t/2}\sinh\left(\frac{t}{2}\right)
+=7e^{-t}-7e^{-2t}.\]</div>
+<p>Both methods give the same response. Partial fractions are a natural choice when the denominator is already factored, while completing the square can reveal a useful standard transform pair.</p>
+</div>
 </section>
-</div>
-<div class="exercise example admonition" id="ch3-laplace-ramp">
-
-<p class="admonition-title"><span class="caption-number">Exercise 4 </span> (Example)</p>
-<section id="exercise-content">
-<p>Evaluate the Laplace Transform of the ramp function <span class="math notranslate nohighlight">\(f(t) = t\)</span></p>
-<p>We show two ways of doing this. First, we note the integer transform pair:</p>
-<div class="math notranslate nohighlight">
-\[ \mathcal{L}\{t^{n}\} = \dfrac{n!}{s^{n+1}} \]</div>
-<p>Substituting for <span class="math notranslate nohighlight">\(n=1\)</span>, <span class="math notranslate nohighlight">\( \mathcal{L}\{t\}(s) = \dfrac{1}{s^2}\)</span></p>
-<p>Alternatively, we can transform the original function and use the table rules for the time integral.</p>
-<p><span class="math notranslate nohighlight">\( \mathcal{L}\{t\} = \mathcal{L}\left\{\int_{0}^{t} 1 dt\right\} = \dfrac{1}{s} \mathcal{L}\{1\} = \left(\dfrac{1}{s}\right) \left(\dfrac{1}{s}\right) = \dfrac{1}{s^2} \)</span></p>
-</section>
-</div>
-<div class="exercise example admonition" id="ch3-laplace-2nd-ramp-exp">
-
-<p class="admonition-title"><span class="caption-number">Exercise 5 </span> (Example)</p>
-<section id="exercise-content">
-<p>Evaluate <span class="math notranslate nohighlight">\( \mathcal{L}\{ te^{at} \}(s) \)</span></p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{eqnarray}
- \mathcal{L}\{ e^{at}f(t) \} &amp;=&amp; F(s-a) \\
- \mathcal{L}\{t\}  &amp;=&amp; \dfrac{1}{s^2} \\
-\Rightarrow \mathcal{L}\{ e^{at} t \} &amp;=&amp; \dfrac{1}{(s-a)^2} \\
- \end{eqnarray}
- \end{split}\]</div>
-</section>
-</div>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <div class="exercise admonition" id="ch3-laplace-2nd-derivative">
 
 <p class="admonition-title"><span class="caption-number">Exercise 6 </span> (Second derivative)</p>
 <section id="exercise-content">
-<p>Evaluate <span class="math notranslate nohighlight">\( \mathcal{L} \left\{ \dfrac{d^{2}f}{dt^2}\right\}\)</span></p>
+<p>Derive an expression for <span class="math notranslate nohighlight">\(\mathcal{L}\{f''(t)\}(s)\)</span> in terms of <span class="math notranslate nohighlight">\(F(s)=\mathcal{L}\{f(t)\}(s)\)</span> and the initial values <span class="math notranslate nohighlight">\(f(0)\)</span> and <span class="math notranslate nohighlight">\(f'(0)\)</span>.</p>
 </section>
 </div>
 <div class="exercise admonition" id="ch3-laplace-trig">
 
-<p class="admonition-title"><span class="caption-number">Exercise 7 </span> (Sine and Cosine)</p>
+<p class="admonition-title"><span class="caption-number">Exercise 7 </span> (Time-weighted sine and cosine)</p>
 <section id="exercise-content">
-<p>Evaluate <span class="math notranslate nohighlight">\( \mathcal{L} \{ f(t) \}\)</span> for <span class="math notranslate nohighlight">\(f(t) = t \cos(\omega t)\)</span> and <span class="math notranslate nohighlight">\(f(t) = t\sin(\omega t)\)</span></p>
-</section>
-</div>
-<div class="exercise example admonition" id="ch3-laplace-partial-fractions">
-
-<p class="admonition-title"><span class="caption-number">Exercise 8 </span> (Inverse Laplace Transform)</p>
-<section id="exercise-content">
-<p>Remember that <span class="math notranslate nohighlight">\(x(t)=e^{-at}\)</span> and its Laplace transform is <span class="math notranslate nohighlight">\(X(s)=\frac{1}{s+a}\)</span>.
-Now, take the inverse Laplace transform of the following: <span class="math notranslate nohighlight">\(X(s) = \frac{5}{s+3} + \frac{2}{s^2+16}\)</span></p>
-<p>Rewrite to match the format that we see in Laplace tables:</p>
-<p><span class="math notranslate nohighlight">\(X(s) = 5\frac{1}{s+3} + \frac{1}{2}\frac{4}{s^2+16}\)</span></p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align*}
-    X(s) &amp;= 5\frac{1}{s+3} + \frac{1}{2}\frac{4}{s^2+16}\\
-    \mathcal{L}^{-1}\{X(s)\} &amp;=  \mathcal{L}^{-1}\left\{5\frac{1}{s+3} + \frac{1}{2}\frac{4}{s^2+16}\right\} \\
-    &amp;=  5e^{-3t} + \frac{1}{2} \sin{4t}
-\end{align*}
-\end{split}\]</div>
-</section>
-</div>
-<div class="exercise example admonition" id="ch3-laplace-partial-fractions-complete-square">
-
-<p class="admonition-title"><span class="caption-number">Exercise 9 </span> (Partial fractions vs complete the square)</p>
-<section id="exercise-content">
-<p>Given <span class="math notranslate nohighlight">\(X(s)\)</span> in the Laplace domain, we can try the following:</p>
-<ol class="arabic simple">
-<li><p>rewrite it into partial fractions then take the inverse Laplace transform</p></li>
-<li><p>complete the square of the denominator and then take the inverse Laplace transform</p></li>
-</ol>
-<p>You will see that both (1) and (2) give easy-to-use forms of the function for taking the inverse Laplace transform.</p>
-<p>We have: <span class="math notranslate nohighlight">\( X(s) = \frac{7}{(s+2)(s+1)}\)</span></p>
-<p><strong>(1) Partial fraction method</strong></p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{eqnarray}
- X(s) &amp;=&amp; \frac{7}{(s+2)(s+1)}\\
-      &amp;=&amp; \frac{A}{s+2} + \frac{B}{s+1}\\
-      &amp;=&amp;\frac{A(s+1)+B(s+2)}{(s+2)(s+1)}\\
-\Rightarrow  7 &amp;=&amp; A(s+1)+B(s+2)\\
-\Rightarrow &amp;&amp; B=7, A = -7\\
-\therefore X(s) &amp;=&amp; -\frac{7}{s+2} + \frac{7}{s+1}\\
-\Rightarrow x(t) &amp;=&amp; -7e^{-2t} + 7e^{-t}
-\end{eqnarray}
-\end{split}\]</div>
-<p><strong>(2) Complete the square method</strong></p>
-<div class="math notranslate nohighlight">
-\[\begin{split}
-\begin{align*}
-(s+2)(s+1) &amp;= s^2 + 3s + 2 \\
-           &amp;= s^2 + 2 \cdot \frac{3}{2}s + 2 \\
-           &amp;= s^2 + 2 \cdot \frac{3}{2}s + \left( \frac{3}{2} \right)^2 - \left( \frac{3}{2} \right)^2 + 2 \\
-           &amp;= \left(s+\frac{3}{2}\right)^2 - \frac{1}{4}
-\end{align*}
-\end{split}\]</div>
-<p>then <span class="math notranslate nohighlight">\( X(s) = \frac{7}{\left(s+\frac{3}{2}\right)^2 - \frac{1}{4}}\)</span>. The Laplace transform of <span class="math notranslate nohighlight">\(\sinh(at)\)</span> is given by:</p>
-<div class="math notranslate nohighlight">
-\[
-\mathcal{L}(\sinh(at)) = \frac{a}{s^2 - a^2}, \quad \text{for } |s| &gt; |a|.
-\]</div>
-<p>The shift property for <span class="math notranslate nohighlight">\(e^{at}\)</span> is given by:</p>
-<div class="math notranslate nohighlight">
-\[
-\mathcal{L}(e^{at}f(t)) = F(s - a),
-\]</div>
-<p>where <span class="math notranslate nohighlight">\(F(s)\)</span> is the Laplace transform of <span class="math notranslate nohighlight">\(f(t)\)</span>.</p>
-<p>Let’s use these two properties to compute the Laplace transform:</p>
-<div class="math notranslate nohighlight">
-\[
-x(t) = \mathcal{L}^{-1} (X(s)) = \mathcal{L}^{-1} \left( \frac{7}{\left(s + \frac{3}{2}\right)^2 - \frac{1}{4}} \right) = \left( 14 \frac{\frac{1}{2}}{\left(s + \frac{3}{2}\right)^2 - \frac{1}{2}^2} \right) = 14 e^{-\frac{3}{2}t} \sinh\left(\frac{t}{2}\right)
-\]</div>
-<p>You can convince yourself with further trigonometric properties that:</p>
-<div class="math notranslate nohighlight">
-\[14 e^{-\frac{3}{2}t} \sinh\left(\frac{t}{2}\right) = -7e^{-2t} + 7e^{-t}\]</div>
-<p>So, as expected the partial fraction and complete the square methods give the same result.</p>
+<p>Find the Laplace transforms of <span class="math notranslate nohighlight">\(t\cos(\omega t)\)</span> and <span class="math notranslate nohighlight">\(t\sin(\omega t)\)</span>, where <span class="math notranslate nohighlight">\(\omega&gt;0\)</span> is constant.</p>
 </section>
 </div>
 <div class="exercise admonition" id="ch3-laplace-2nd-ODE">
 
-<p class="admonition-title"><span class="caption-number">Exercise 10 </span> (2nd order ODE)</p>
+<p class="admonition-title"><span class="caption-number">Exercise 8 </span> (Second-order initial-value problems)</p>
 <section id="exercise-content">
+<p>Use the Laplace transform to solve each initial-value problem:</p>
 <ol class="arabic simple">
-<li><p>Solve initial value problem: <span class="math notranslate nohighlight">\(\ddot{x} + 5\dot{x} + 6x = 0\)</span> where <span class="math notranslate nohighlight">\(x(0)=1, \dot{x}=1\)</span>.</p></li>
-<li><p>Solve initial value problem: <span class="math notranslate nohighlight">\(\ddot{x} + 4\dot{x} + 5x = 0\)</span>, <span class="math notranslate nohighlight">\(x(0)=1\)</span>, <span class="math notranslate nohighlight">\(\dot{x}(0)=1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\ddot{x}+5\dot{x}+6x=0\)</span>, with <span class="math notranslate nohighlight">\(x(0)=1\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)=1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\ddot{x}+4\dot{x}+5x=0\)</span>, with <span class="math notranslate nohighlight">\(x(0)=1\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)=1\)</span>.</p></li>
 </ol>
 </section>
 </div>
+<div class="exercise admonition" id="ch3-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 9 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>What does the Laplace transform do to a time-domain signal <span class="math notranslate nohighlight">\(f(t)\)</span>? What does the inverse transform recover?</p></li>
+<li><p>What does <em>one-sided</em> mean in the Laplace transform definition? Does using a one-sided transform require the initial state to be zero?</p></li>
+<li><p>What is the region of convergence, and why does it matter? For <span class="math notranslate nohighlight">\(f(t)=e^{-2t}\)</span>, what is <span class="math notranslate nohighlight">\(F(s)\)</span> and where does its defining integral converge?</p></li>
+<li><p>How does the Laplace transform simplify a convolution integral? Does the convolution theorem also say that the transform of the pointwise product <span class="math notranslate nohighlight">\(f(t)g(t)\)</span> is <span class="math notranslate nohighlight">\(F(s)G(s)\)</span>?</p></li>
+<li><p>How do initial conditions enter the Laplace transform of a differential equation? Write the transform of <span class="math notranslate nohighlight">\(\ddot{x}(t)\)</span> in terms of <span class="math notranslate nohighlight">\(X(s)\)</span>, <span class="math notranslate nohighlight">\(x(0)\)</span>, and <span class="math notranslate nohighlight">\(\dot{x}(0)\)</span>.</p></li>
+<li><p>Given <span class="math notranslate nohighlight">\(\mathcal{L}\{t\}(s)=1/s^2\)</span>, what is the transform of <span class="math notranslate nohighlight">\(te^{-3t}\)</span>? Explain the sign of the shift in <span class="math notranslate nohighlight">\(s\)</span>.</p></li>
+<li><p>Which transform pair would you use to invert <span class="math notranslate nohighlight">\(X(s)=6/\bigl((s+2)^2+9\bigr)\)</span>? What is the time-domain signal?</p></li>
+<li><p>Why can partial fractions and completing the square give different-looking expressions for the same inverse transform? How could you check that the results agree?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong>It maps <span class="math notranslate nohighlight">\(f(t)\)</span> to a function <span class="math notranslate nohighlight">\(F(s)\)</span> of the complex variable <span class="math notranslate nohighlight">\(s\)</span>.</strong> The inverse transform recovers the time-domain signal <span class="math notranslate nohighlight">\(f(t)\)</span>.</p></li>
+<li><p><strong>It uses the signal from <span class="math notranslate nohighlight">\(t=0\)</span> onward.</strong> It does not require zero initial state; nonzero initial conditions appear explicitly when transforming derivatives.</p></li>
+<li><p><strong>The region of convergence is the set of <span class="math notranslate nohighlight">\(s\)</span> values for which the transform integral exists.</strong> It specifies where the transform representation is valid. Here, <span class="math notranslate nohighlight">\(F(s)=1/(s+2)\)</span>, with <span class="math notranslate nohighlight">\(\operatorname{Re}(s)&gt;-2\)</span> so that the integrand <span class="math notranslate nohighlight">\(e^{-(s+2)t}\)</span> decays.</p></li>
+<li><p><strong>Convolution in time becomes multiplication in the <span class="math notranslate nohighlight">\(s\)</span>-domain:</strong> <span class="math notranslate nohighlight">\(\mathcal{L}\{f*g\}(s)=F(s)G(s)\)</span>. This identity applies to convolution, not to the pointwise product <span class="math notranslate nohighlight">\(f(t)g(t)\)</span>.</p></li>
+<li><p><strong>Transforming derivatives produces terms involving the initial values.</strong> In particular, <span class="math notranslate nohighlight">\(\mathcal{L}\{\ddot{x}(t)\}(s)=s^2X(s)-sx(0)-\dot{x}(0)\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(1/(s+3)^2\)</span>, with <span class="math notranslate nohighlight">\(\operatorname{Re}(s)&gt;-3\)</span>.</strong> Multiplication by <span class="math notranslate nohighlight">\(e^{-3t}\)</span> replaces <span class="math notranslate nohighlight">\(s\)</span> by <span class="math notranslate nohighlight">\(s+3\)</span> in the original transform.</p></li>
+<li><p><strong>Use the exponentially weighted sine pair.</strong> Rewrite <span class="math notranslate nohighlight">\(X(s)=2\cdot 3/\bigl((s+2)^2+3^2\bigr)\)</span> to obtain <span class="math notranslate nohighlight">\(x(t)=2e^{-2t}\sin(3t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p></li>
+<li><p><strong>Different algebraic forms can represent the same function.</strong> Expand the hyperbolic or trigonometric expressions using standard identities, or take the Laplace transform of each result and verify that both give the original <span class="math notranslate nohighlight">\(X(s)\)</span>.</p></li>
+</ol>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -610,6 +657,22 @@ x(t) = \mathcal{L}^{-1} (X(s)) = \mathcal{L}^{-1} \left( \frac{7}{\left(s + \fra
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
