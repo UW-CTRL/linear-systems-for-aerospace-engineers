@@ -125,6 +125,17 @@ For a damper between two moving bodies, the force on body 2 is
 F_{\mathrm{damper},2}=-b(\dot{x}_2-\dot{x}_1).
 ```
 
+The force on body 1 is equal and opposite, as illustrated in {numref}`fig-ch6-viscous-damping`.
+
+```{figure} figs/modeling-viscous-damping.svg
+:name: fig-ch6-viscous-damping
+:alt: "Top: a damper connects a fixed support to a mass moving right, and the damping force points left. Bottom: two masses move right with mass 2 moving faster; their connecting damper pulls mass 1 rightward and mass 2 leftward. Mathematical labels show equal-and-opposite forces proportional to the relative velocity, which vanish when the velocities are equal."
+:width: 100%
+:align: center
+
+Viscous damping depends on relative velocity. With one end fixed, $F_{\mathrm{damper}}=-b\dot{x}$. Between moving masses, the equal-and-opposite forces are $F_1=b(\dot{x}_2-\dot{x}_1)$ and $F_2=-b(\dot{x}_2-\dot{x}_1)$. The arrows show the case $\dot{x}_2>\dot{x}_1>0$: the damper opposes their increasing separation, even though both masses move right. Equal velocities give zero damper force, regardless of relative displacement.
+```
+
 Here, $b$ has units of N·s/m. A rotational viscous damper similarly gives $M_{\mathrm{damper}}=-b_\theta\dot{\theta}$, where $b_\theta$ has units of N·m·s/rad. Unlike a spring, a viscous damper produces no force when its ends have the same velocity, even if their relative displacement is nonzero.
 
 For a damper with one end fixed, its instantaneous power delivered to the moving body is $F_{\mathrm{damper}}\dot{x}=-b\dot{x}^2\leq0$: it removes mechanical energy. Linear viscous damping is an approximation, however. Dry friction and high-speed aerodynamic drag generally require different force laws and can lead to nonlinear models.
@@ -152,7 +163,7 @@ Not every restoring force comes from a coil spring. A beam, rod, cable, or other
 A flexible beam can supply the restoring force in a lumped mass–spring model. For the tip-loaded cantilever shown, $k_{\mathrm{eq}}=3EI_b/L^3$, assuming small deflections and negligible beam inertia relative to the attached mass.
 ```
 
-The table below gives several useful static stiffnesses for uniform, linearly elastic members. Here, $E$ is Young's modulus, $A$ is cross-sectional area, $L$ is length, and $I_b$ is the **second moment of area** of the beam's cross section. The subscript distinguishes $I_b$, with units of m$^4$, from a body's mass moment of inertia, with units of kg·m$^2$.
+The table below gives several useful static stiffnesses for uniform, linearly elastic members. The corresponding supports, loads, and measured displacements are shown in {numref}`fig-ch6-elastic-members`, in the same order. Here, $E$ is Young's modulus, $A$ is cross-sectional area, $L$ is length, and $I_b$ is the **second moment of area** of the beam's cross section. The subscript distinguishes $I_b$, with units of m$^4$, from a body's mass moment of inertia, with units of kg·m$^2$.
 
 | Member and loading | Displacement used in $F/x$ | Equivalent stiffness |
 | :--- | :--- | :--- |
@@ -162,9 +173,24 @@ The table below gives several useful static stiffnesses for uniform, linearly el
 | Beam fixed at both ends, transverse force at midspan | Midspan deflection | $192EI_b/L^3$ |
 | Beam fixed at one end and guided at the other, transverse end force | Guided-end displacement, with end rotation prevented | $12EI_b/L^3$ |
 
+```{figure} figs/modeling-elastic-member-stiffnesses.svg
+:name: fig-ch6-elastic-members
+:alt: "Five diagrams matching the stiffness table: an axially loaded bar fixed at one end; a cantilever with a transverse tip force; a simply supported beam with a midspan force; a beam fixed at both ends with a midspan force; and a fixed-guided beam with a transverse end force. Blue arrows mark applied forces, orange arrows mark displacements, and dashed gray lines show undeformed positions. The guided end moves vertically without rotating."
+:width: 100%
+:align: center
+
+Member and loading configurations for the equivalent stiffnesses in the table. In each case, $x$ is the displacement at the point where $F$ is applied, measured in the force direction, and $L$ is the undeformed member length. The beam deflections are exaggerated. Pins and rollers allow rotation, fixed supports prevent rotation and translation, and the guided end in (e) permits vertical translation while preventing rotation.
+```
+
 The bending formulas use small-deflection Euler–Bernoulli beam theory. Their different numerical factors reflect the different supports and loading locations: the same material and cross section do not imply the same stiffness.
 
-Replacing the member by a **massless** spring also neglects its distributed inertia. This can be appropriate when an attached mass dominates and the frequencies of interest are well below the member's own natural frequencies. If the member's inertia matters, its static stiffness alone is not a complete dynamic model.
+The beam's mass does not appear in $k_{\mathrm{eq}}=F/x$ because this stiffness comes from a **static** force–deflection calculation: there is no acceleration and therefore no inertial force. Replacing the beam by a **massless spring** in a dynamic model makes an additional assumption. For a beam carrying a tip mass $m$, we assume that **the beam's mass is much smaller than the attached mass**, $m_{\mathrm{beam}}\ll m$, so the beam's contribution to inertia can be neglected. The beam supplies the restoring force, while the attached mass supplies essentially all the inertia.
+
+```{margin} Learning more about effective mass
+The theory used to calculate a beam's effective mass is typically covered in a more advanced course on structural dynamics or mechanical vibrations. Its derivation is beyond the scope of these course notes.
+```
+
+This approximation also requires frequencies low enough that the beam's deformation remains close to its static bending shape. If the beam's mass is not negligible compared with the attached mass, we must account for its inertia, for example by including an effective beam mass in the equation of motion. If several bending modes contribute significantly, a model that represents the beam's distributed mass and deformation is needed. The static stiffness remains useful, but it alone does not describe the beam's dynamic response.
 
 ### Springs in parallel and series
 
@@ -204,7 +230,16 @@ Networks containing only ideal viscous dampers have analogous rules: parallel da
 
 A cantilever beam supplies an equivalent stiffness $k_1=3EI_b/L^3$. Its tip connects through a spring $k_2$ to a mass $m$. Neglect the beam's inertia and measure the mass displacement from static equilibrium.
 
-The mass's displacement is the sum of the beam-tip deflection and the extension of $k_2$. The same incremental force passes through both, so they act in series:
+```{figure} figs/modeling-beam-spring-mass.svg
+:name: fig-ch6-beam-spring-mass
+:alt: A cantilever supports a mass m through spring k2 at its tip. Beside it, an equivalent network replaces the beam with spring k1 in series with k2. Downward displacements xb and x describe the beam tip and mass, so spring k2 extends by x minus xb. An optional dashed green spring k3 connects the beam tip to a fixed support, in parallel with k1. An applied force u acts downward on the mass.
+:width: 100%
+:align: center
+
+A beam and spring supporting a mass, and the equivalent spring network. The beam-tip displacement $x_b$ and mass displacement $x$ are measured downward from static equilibrium; the incremental extension of $k_2$ is $x-x_b$. First consider the system without the dashed green spring $k_3$, which is added in the second part of the example. Beam deflections and displacements are exaggerated.
+```
+
+As shown in {numref}`fig-ch6-beam-spring-mass`, the mass's displacement is the sum of the beam-tip deflection and the extension of $k_2$. The same incremental force passes through both (and that their displacement is not necessarily equal), so they act in series:
 
 ```{math}
 k_{\mathrm{eq}}=\left(\frac{1}{k_1}+\frac{1}{k_2}\right)^{-1},
@@ -212,9 +247,9 @@ k_{\mathrm{eq}}=\left(\frac{1}{k_1}+\frac{1}{k_2}\right)^{-1},
 m\ddot{x}+k_{\mathrm{eq}}x=u(t).
 ```
 
-The undamped natural frequency is $\omega_n=\sqrt{k_{\mathrm{eq}}/m}$. Either compliant element can lower this frequency; using only the stiffer element would overestimate the effective stiffness.
+Comparing the standard second order system format, we can see that the undamped natural frequency is $\omega_n=\sqrt{k_{\mathrm{eq}}/m}$.
 
-If an additional spring $k_3$ connects the beam tip directly to a fixed support, it acts in parallel with $k_1$. This pair is then in series with $k_2$, giving
+If an additional spring $k_3$ connects the beam tip directly to a fixed support, it acts in parallel with $k_1$ since both the $k_3$ spring and beam experience the same displacement. This pair is then in series with $k_2$, giving
 
 ```{math}
 k_{\mathrm{eq}}=
@@ -222,6 +257,55 @@ k_{\mathrm{eq}}=
 ```
 
 For example, if all three stiffnesses equal $k_0$, then $k_{\mathrm{eq}}=2k_0/3$.
+:::
+
+:::{admonition} Example: Two beams and three springs supporting a mass
+:class: example
+:name: ch6-two-beams-three-springs
+
+Consider the arrangement in {numref}`fig-ch6-two-beams-springs-mass`. A spring $k_1$ connects the ceiling to the tip of a first cantilever beam. A spring $k_2$ connects that tip to the tip of a second cantilever beam below it, and a spring $k_3$ connects the second beam tip to a mass $m$. Both beams are clamped to a fixed wall at their other ends.
+
+Neglect the inertia of both beams and all springs, and measure the downward displacements $x_1$, $x_2$, and $x$ from static equilibrium. Replace each beam by its tip stiffness,
+
+```{math}
+k_{b,1}=\frac{3E_1I_{b,1}}{L_1^3},
+\qquad
+k_{b,2}=\frac{3E_2I_{b,2}}{L_2^3}.
+```
+
+```{figure} figs/modeling-two-beams-springs-mass.svg
+:name: fig-ch6-two-beams-springs-mass
+:alt: "Three vertical springs connect the ceiling to the first cantilever tip, the first tip to the second cantilever tip, and the second tip to a mass. Both beams are clamped to a wall at their left ends. The equivalent network replaces each beam by a spring connecting its tip junction to fixed ground: kb1 acts at the upper junction and kb2 at the lower junction. Downward displacements are x1, x2, and x for the two beam tips and mass, and the applied force u acts downward on the mass."
+:width: 100%
+:align: center
+
+Two cantilever beams supporting a mass through three springs. Each beam supplies a separate restoring force to its tip because its opposite end is fixed. In the equivalent network, $k_{b,1}$ and $k_{b,2}$ therefore connect their respective junctions to ground. The extensions of the three physical springs are $x_1$, $x_2-x_1$, and $x-x_2$. Displacements from static equilibrium are exaggerated.
+```
+
+Start at the upper junction. The ceiling spring $k_1$ and the first beam stiffness $k_{b,1}$ both experience the displacement $x_1$, so they act in parallel:
+
+```{math}
+K_1=k_1+k_{b,1}.
+```
+
+From the second junction, the path through $k_2$ and $K_1$ is a series combination. The second beam provides another path to ground, so $k_{b,2}$ acts in parallel with that combination:
+
+```{math}
+K_2=k_{b,2}+\left(\frac{1}{k_2}+\frac{1}{K_1}\right)^{-1}
+=k_{b,2}+\frac{k_2K_1}{k_2+K_1}.
+```
+
+Finally, $k_3$ acts in series with $K_2$. The stiffness seen by the mass is therefore
+
+```{math}
+k_{\mathrm{eq}}=\left(\frac{1}{k_3}+\frac{1}{K_2}\right)^{-1},
+\qquad
+m\ddot{x}+k_{\mathrm{eq}}x=u(t).
+```
+
+Although the three physical springs are drawn one below another, their forces are not generally equal: each beam carries part of the load into the wall. This is why we must include the beam stiffnesses before applying the series rule. The reductions above rely on the beam-tip junctions having negligible inertia.
+
+For example, if all five stiffnesses equal $k_0$, then $K_1=2k_0$, $K_2=5k_0/3$, and $k_{\mathrm{eq}}=5k_0/8$.
 :::
 
 ## Small-angle approximations and linearization
@@ -447,6 +531,62 @@ For positive masses and stiffnesses with $b>0$, the model's natural motions deca
 
 This model predicts vertical motion under the assumptions stated above. It does not describe tire lift-off, suspension travel stops, nonlinear damping, or pitch and roll of the full vehicle. Changing the output—for example, to suspension travel $y-z$—would give a different transfer function from the same equations of motion.
 
+### Explore the step response in MATLAB
+
+How do the suspension stiffness $k$ and damping coefficient $b$ change the chassis response to a sudden rise in road height? We can use MATLAB to evaluate the transfer function derived above and compare responses while changing one coefficient at a time. The following code is adapted from the course's car-suspension script and requires Control System Toolbox. The {download}`complete MATLAB script <code/car_suspension.m>` also includes the formatting and export commands used to generate the figures below.
+
+Use a sprung mass of $m=280$ kg, an unsprung mass of $m_w=32$ kg, and a tire stiffness of $k_w=175000$ N/m. The input is an idealized road step from zero to $0.1$ m at $t=0$, with the car initially at rest at its reference equilibrium. In MATLAB, `G(k,b)` constructs the road-to-chassis transfer function for the chosen coefficients:
+
+```{literalinclude} code/car_suspension.m
+:language: matlab
+:start-after: "% [model]"
+:end-before: "% [/model]"
+```
+
+MATLAB's [`step`](https://www.mathworks.com/help/control/ref/dynamicsystem.step.html) function computes the response to a unit step from zero initial state. By linearity, `step(roadHeight*G(k,b), t)` gives the chassis displacement for a road step of height `roadHeight`. The plotted output is $y(t)$ in meters, rather than a normalized response.
+
+#### Change the damping coefficient
+
+First, hold $k=15000$ N/m fixed and compare $b=500$, $1000$, and $5000$ N·s/m:
+
+```{literalinclude} code/car_suspension.m
+:language: matlab
+:start-after: "% [damping]"
+:end-before: "% [/damping]"
+```
+
+```{figure} figs/quarter-car-step-damping.svg
+:name: fig-ch6-quarter-car-step-damping
+:alt: Chassis displacement versus time for a 0.1 meter road step, with suspension stiffness fixed at 15000 newtons per meter. Damping coefficients of 500, 1000, and 5000 newton seconds per meter produce progressively smaller peak displacements and less persistent oscillation. A horizontal reference line marks the common final displacement of 0.1 meter.
+:width: 100%
+:align: center
+
+Effect of damping at fixed suspension stiffness. The masses, tire stiffness, road input, and time scale are identical for all three curves. The horizontal dotted line marks the final chassis displacement, $y(\infty)=0.1$ m.
+```
+
+In {numref}`fig-ch6-quarter-car-step-damping`, the smallest damping coefficient produces the largest overshoot and the most persistent oscillation. For these parameter choices, increasing $b$ reduces both: the peak chassis displacement decreases from approximately $0.174$ m at $b=500$ N·s/m to $0.121$ m at $b=5000$ N·s/m. The final displacement is unchanged because $G(0)=1$ for every case. The suspension damper acts on the relative velocity of the two masses, so its influence must be assessed using the full two-mass model.
+
+#### Change the suspension stiffness
+
+Next, hold $b=500$ N·s/m fixed and compare $k=10000$ and $15000$ N/m. The tire stiffness $k_w$ remains unchanged:
+
+```{literalinclude} code/car_suspension.m
+:language: matlab
+:start-after: "% [stiffness]"
+:end-before: "% [/stiffness]"
+```
+
+```{figure} figs/quarter-car-step-stiffness.svg
+:name: fig-ch6-quarter-car-step-stiffness
+:alt: Chassis displacement versus time for a 0.1 meter road step, with damping fixed at 500 newton seconds per meter. Suspension stiffnesses of 10000 and 15000 newtons per meter give different oscillation periods and peak displacements. The stiffer suspension reaches its first peak earlier and has a slightly larger overshoot. Both responses approach 0.1 meter.
+:width: 100%
+:align: center
+
+Effect of suspension stiffness at fixed damping. Changing $k$ changes the transient response while preserving the final chassis displacement. Both plots use the same axis limits to make the comparisons consistent.
+```
+
+The stiffer suspension in {numref}`fig-ch6-quarter-car-step-stiffness` responds on a shorter oscillation time scale: its first peak occurs at approximately $0.416$ s, compared with $0.495$ s for the softer suspension. Its peak displacement is also slightly larger, approximately $0.174$ m rather than $0.168$ m. Thus, changing stiffness affects both the timing and amplitude of the transient. A faster response alone does not establish a better suspension; the choice also depends on quantities such as chassis acceleration and suspension travel, which require examining additional outputs.
+
 ## Knowledge check
 
 ```{exercise} Knowledge check
@@ -525,7 +665,7 @@ In the flywheel–mass example, replace the left spring by $k_L$ and the right s
 1. Express each spring deformation in terms of $x$ and $\theta$.
 2. Derive the two equations of motion and find $X(s)/U(s)$.
 3. Verify that setting $k_L=k_R=k$ recovers {eq}`eq-ch6-flywheel-transfer`.
-4. Find the static compliance and interpret it using the series-spring rule. Explain why it does not imply that this undamped system has a settling step response.
+4. For a constant applied force $u_0$, determine the equilibrium displacement $x_{\mathrm{eq}}$ and hence the **static compliance**, $x_{\mathrm{eq}}/u_0=G(0)$. Explain how this agrees with treating the two springs as a series combination. If the force is applied suddenly from rest, will the mass settle at $x_{\mathrm{eq}}$? Explain your answer using the absence of damping.
 :::
 
 :::{problem} A limiting case of the quarter-car model

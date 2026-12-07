@@ -32,9 +32,9 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
-    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
   
@@ -506,7 +506,7 @@ However, if this relationship, or the input-output map <span class="math notrans
 <p>The zero initial state matters: if both original responses had the same fixed nonzero initial state, their linear combination would generally have a different initial state. The full input-output map would then fail the linearity test, even though the differential equation is linear.</p>
 <p><strong>Does every linear ODE define an LTI system?</strong> Now replace the coefficient <span class="math notranslate nohighlight">\(4\)</span> by <span class="math notranslate nohighlight">\(4+t\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\ddot{x}(t)+(4+t)\dot{x}(t)+5x(t)=u(t).\]</div>
+\[\ddot{x}(t)+(4+t)\dot{x}(t)+5x( 1t)=u(t).\]</div>
 <p>With zero initial state, the system is still <strong>linear</strong>: the superposition calculation works because <span class="math notranslate nohighlight">\(4+t\)</span> is a prescribed coefficient independent of the input and output. It is, however, <strong>time-varying</strong>. Shifting the original equation gives</p>
 <div class="math notranslate nohighlight">
 \[\ddot{y}(t)+(4+t-\tau)\dot{y}(t)+5y(t)=u(t-\tau),\]</div>

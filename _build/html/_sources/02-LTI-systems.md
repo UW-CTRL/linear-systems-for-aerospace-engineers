@@ -166,7 +166,7 @@ The zero initial state matters: if both original responses had the same fixed no
 **Does every linear ODE define an LTI system?** Now replace the coefficient $4$ by $4+t$:
 
 ```{math}
-\ddot{x}(t)+(4+t)\dot{x}(t)+5x(t)=u(t).
+\ddot{x}(t)+(4+t)\dot{x}(t)+5x( 1t)=u(t).
 ```
 
 With zero initial state, the system is still **linear**: the superposition calculation works because $4+t$ is a prescribed coefficient independent of the input and output. It is, however, **time-varying**. Shifting the original equation gives
