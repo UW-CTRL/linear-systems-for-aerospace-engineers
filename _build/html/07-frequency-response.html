@@ -1,0 +1,872 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Frequency response &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '07-frequency-response';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Bode plot sketching" href="08-bode-plot-sketching.html" />
+    <link rel="prev" title="Modeling" href="06-modeling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction to Linear Systems for Aerospace Engineers
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-state-space.html">State-space representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers/issues/new?title=Issue%20on%20page%20%2F07-frequency-response.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/07-frequency-response.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Frequency response</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-study-oscillatory-inputs">Why study oscillatory inputs?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representing-oscillatory-inputs">Representing oscillatory inputs</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-single-sinusoid">A single sinusoid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-complex-inputs-as-sums-of-sinusoids">More complex inputs as sums of sinusoids</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequency-response-of-an-lti-system">Frequency response of an LTI system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-a-complex-exponential-to-represent-the-input">Use a complex exponential to represent the input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#separate-the-input-frequency-term-from-the-transient">Separate the input-frequency term from the transient</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recover-the-amplitude-and-phase-of-the-real-output">Recover the amplitude and phase of the real output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-the-system-is-not-bibo-stable">What if the system is not BIBO stable?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-to-a-sum-of-sinusoidal-inputs">Return to a sum of sinusoidal inputs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="frequency-response">
+<h1>Frequency response<a class="headerlink" href="#frequency-response" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before starting this chapter, refresh your knowledge of complex numbers, particularly Euler’s formula, real and imaginary parts, complex conjugates, and magnitude and phase in polar form. These ideas are central to the frequency-response derivation. See the <a class="reference internal" href="a03-complex-numbers.html"><span class="std std-doc">Complex Numbers appendix</span></a> for a review.</p>
+</div>
+<p>In the preceding chapters, we used transfer functions to predict responses to impulses and steps, and derived models for mechanical systems such as a car suspension. These inputs reveal how a system reacts to a sudden event or a change in operating conditions. Many engineering systems also experience forces or support motions that repeat: an engine turns, a rotor spins, or a vehicle travels over a regularly spaced road surface. How does a system respond when the excitation continues to oscillate?</p>
+<p>This chapter develops the <strong>frequency response</strong> of an LTI system. We first examine why oscillatory inputs matter, then describe them using sinusoids and superposition. Finally, we derive how the transfer function determines the amplitude and phase of the sinusoidal steady-state output. Representing and sketching that frequency response with Bode plots is the subject of a separate chapter.</p>
+<section id="why-study-oscillatory-inputs">
+<h2>Why study oscillatory inputs?<a class="headerlink" href="#why-study-oscillatory-inputs" title="Link to this heading">#</a></h2>
+<p>An oscillatory input repeatedly changes in time, often reversing direction about a reference value. In a mechanical system, this can produce <strong>vibration</strong>: motion about an equilibrium configuration. The input might be an applied force, a torque, or the displacement of a support. Which quantity counts as the input depends on the model and the engineering question.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Engineering system</p></th>
+<th class="head text-left"><p>Possible input</p></th>
+<th class="head text-left"><p>Response of interest</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>A rotating engine or rotor with an imbalance</p></td>
+<td class="text-left"><p>A periodic force transmitted through its mounts</p></td>
+<td class="text-left"><p>Motion of the supported structure or force transmitted to the surrounding structure</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>A helicopter rotor</p></td>
+<td class="text-left"><p>Periodic loads associated with blade passage</p></td>
+<td class="text-left"><p>Motion of the airframe or equipment attached to it</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>A car traveling over a repeating road profile</p></td>
+<td class="text-left"><p>Vertical road displacement at the wheel</p></td>
+<td class="text-left"><p>Chassis motion, chassis acceleration, or suspension travel</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>A spacecraft instrument mounted on a flexible support</p></td>
+<td class="text-left"><p>Periodic forces from rotating onboard equipment</p></td>
+<td class="text-left"><p>Instrument motion and pointing error</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <strong>frequency</strong> of an input matters as much as its amplitude. A structure may move substantially under a slowly varying load but respond quite differently when the same load oscillates rapidly. At some frequencies, the excitation can reinforce the system’s natural motion and produce a large response. At others, a suspension or flexible mounting system can reduce the motion transmitted to the supported equipment.</p>
+<p>These observations lead to practical questions. How much will a structure move at a particular operating speed? Will the response become large near a natural frequency? How does changing stiffness or damping affect motion across the operating range? Frequency response provides a way to answer these questions using the transfer function, without deriving a new time-domain solution for every input frequency.</p>
+<div class="example admonition" id="ch7-example-road-frequency">
+<p class="admonition-title">Example: A repeating road profile</p>
+<p>Suppose a road has a sinusoidal height profile with amplitude <span class="math notranslate nohighlight">\(a\)</span> and spatial wavelength <span class="math notranslate nohighlight">\(\lambda\)</span>. If a car travels at a constant speed <span class="math notranslate nohighlight">\(v\)</span>, its horizontal position is <span class="math notranslate nohighlight">\(r(t)=vt\)</span>, and the road displacement encountered by the wheel is</p>
+<div class="math notranslate nohighlight">
+\[u(t)=a\cos\left(\frac{2\pi r(t)}{\lambda}\right)
+=a\cos\left(\frac{2\pi v}{\lambda}t\right).\]</div>
+<p>The temporal frequency is therefore <span class="math notranslate nohighlight">\(f=v/\lambda\)</span>, or <span class="math notranslate nohighlight">\(\omega=2\pi v/\lambda\)</span> in radians per second. Increasing the car’s speed changes the excitation frequency even though the road’s height and shape remain the same. The quarter-car transfer function from Chapter 6 can tell us how the chassis responds at each of these frequencies.</p>
+</div>
+</section>
+<section id="representing-oscillatory-inputs">
+<h2>Representing oscillatory inputs<a class="headerlink" href="#representing-oscillatory-inputs" title="Link to this heading">#</a></h2>
+<section id="a-single-sinusoid">
+<h3>A single sinusoid<a class="headerlink" href="#a-single-sinusoid" title="Link to this heading">#</a></h3>
+<p>A sinusoidal input can be written as</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-sinusoidal-input">
+<span class="eqno">(22)<a class="headerlink" href="#equation-eq-ch7-sinusoidal-input" title="Link to this equation">#</a></span>\[u(t)=A\cos(\omega t+\psi),\]</div>
+<p>where <span class="math notranslate nohighlight">\(A\geq0\)</span> is the <strong>amplitude</strong>, <span class="math notranslate nohighlight">\(\omega&gt;0\)</span> is the <strong>angular frequency</strong>, and <span class="math notranslate nohighlight">\(\psi\)</span> is the <strong>phase</strong>. The amplitude has the units of the input: meters for road displacement, for example, or newtons for an applied force. The argument of the cosine is measured in radians. Angular frequency, frequency in cycles per second, and period are related by</p>
+<div class="math notranslate nohighlight">
+\[\omega=2\pi f,
+\qquad T=\frac{1}{f}=\frac{2\pi}{\omega}.\]</div>
+<p>The phase specifies where the signal lies within its cycle at the chosen time origin. A sine is also covered by this representation because <span class="math notranslate nohighlight">\(\sin(\omega t)=\cos(\omega t-\pi/2)\)</span>. We can therefore develop the analysis using cosine inputs and recover the corresponding sine results by changing the phase.</p>
+</section>
+<section id="more-complex-inputs-as-sums-of-sinusoids">
+<h3>More complex inputs as sums of sinusoids<a class="headerlink" href="#more-complex-inputs-as-sums-of-sinusoids" title="Link to this heading">#</a></h3>
+<p>Real engineering inputs need not be pure sinusoids. A repeating force may have several peaks in each cycle, and a measured signal may combine components from several pieces of equipment. <strong>Fourier analysis</strong> allows us to describe many such signals in terms of their frequency components.</p>
+<p>For a sufficiently regular periodic input with period <span class="math notranslate nohighlight">\(T_0\)</span>, a Fourier series has the form</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-fourier-series">
+<span class="eqno">(23)<a class="headerlink" href="#equation-eq-ch7-fourier-series" title="Link to this equation">#</a></span>\[u(t)=\bar u+\sum_{n=1}^{\infty}A_n\cos(n\omega_0t+\psi_n),
+\qquad \omega_0=\frac{2\pi}{T_0}.\]</div>
+<p>Here, <span class="math notranslate nohighlight">\(\bar u\)</span> is the mean value, and the frequencies <span class="math notranslate nohighlight">\(n\omega_0\)</span> are <strong>harmonics</strong> of the fundamental frequency <span class="math notranslate nohighlight">\(\omega_0\)</span>. Their amplitudes and phases describe how much each sinusoid contributes to the waveform. In practice, we often approximate the input using a finite number of significant components. At a jump discontinuity, the Fourier series converges to the average of the two one-sided limits; the signal need not be smooth everywhere for this representation to be useful.</p>
+<p>For example, the input</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-three-frequency-input">
+<span class="eqno">(24)<a class="headerlink" href="#equation-eq-ch7-three-frequency-input" title="Link to this equation">#</a></span>\[u(t)=\sin(\omega_0t)
++0.4\sin(2\omega_0t+\pi/3)
++0.2\cos(3\omega_0t)\]</div>
+<p>is periodic but is not itself a single sinusoid. Its three components add to give the waveform in <a class="reference internal" href="#fig-ch7-sinusoidal-superposition"><span class="std std-numref">Fig. 25</span></a>.</p>
+<figure class="align-center" id="fig-ch7-sinusoidal-superposition">
+<a class="reference internal image-reference" href="_images/frequency-input-superposition.svg"><img alt="Three sinusoidal components at a fundamental angular frequency and its second and third harmonics are plotted above their sum. The combined waveform repeats but has a shape different from a single sine wave." src="_images/frequency-input-superposition.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 25 </span><span class="caption-text">A more complex periodic input built from three sinusoids. Here, <span class="math notranslate nohighlight">\(\omega_0=2\pi\)</span> rad/s, so the fundamental period is one second. Both panels show two fundamental periods.</span><a class="headerlink" href="#fig-ch7-sinusoidal-superposition" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>A nonperiodic signal generally requires a continuous range of frequencies rather than only integer multiples of one fundamental frequency. The Fourier transform provides that description for suitable signals. We will use this idea as motivation; calculating Fourier coefficients and transforms is beyond the scope of this chapter.</p>
+<p>Why does this decomposition help with system analysis? Recall the <strong>superposition principle</strong> from Chapter 2. If an input is a sum of components, the zero-initial-state output of an LTI system is the sum of the outputs due to those components. Once we know the response to one sinusoid at an arbitrary frequency, we can apply that result to each component and add the responses. For an infinite series or a Fourier integral, this step requires suitable convergence conditions; finite sums already illustrate the principle we need here.</p>
+<p>This is the reason for studying sinusoidal inputs: they are building blocks for more complex signals, and linearity lets us analyze those building blocks separately.</p>
+</section>
+</section>
+<section id="frequency-response-of-an-lti-system">
+<h2>Frequency response of an LTI system<a class="headerlink" href="#frequency-response-of-an-lti-system" title="Link to this heading">#</a></h2>
+<p>Consider a causal, finite-dimensional LTI input-output model with a <strong>proper, real-coefficient transfer function</strong>. Here, proper means that the numerator degree does not exceed the denominator degree. Write the transfer function as</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{X(s)}{U(s)}.\]</div>
+<p>Assume that every pole of <span class="math notranslate nohighlight">\(G(s)\)</span> lies strictly in the open left half-plane. This stability assumption ensures that the transient terms in the zero-initial-state output decay. We consider an input switched on at <span class="math notranslate nohighlight">\(t=0\)</span> and take the initial state to be zero, as in the transfer-function calculations of the preceding chapters.</p>
+<section id="use-a-complex-exponential-to-represent-the-input">
+<h3>Use a complex exponential to represent the input<a class="headerlink" href="#use-a-complex-exponential-to-represent-the-input" title="Link to this heading">#</a></h3>
+<p>Euler’s formula gives</p>
+<div class="math notranslate nohighlight">
+\[e^{i\omega t}=\cos(\omega t)+i\sin(\omega t),
+\qquad i^2=-1.\]</div>
+<p>For the derivation, introduce the auxiliary complex input <span class="math notranslate nohighlight">\(u_c(t)=e^{i\omega t}\)</span> for <span class="math notranslate nohighlight">\(t\geq0\)</span>. The subscript <span class="math notranslate nohighlight">\(c\)</span> distinguishes this calculation from the physical real-valued input and output. Because the system has real coefficients and is linear, the real part of its complex output is the response to <span class="math notranslate nohighlight">\(\cos(\omega t)\)</span>, and the imaginary part is the response to <span class="math notranslate nohighlight">\(\sin(\omega t)\)</span>. Complex notation lets us calculate both responses together; it does not require applying a complex force or displacement to a physical system.</p>
+<p>Using the Laplace transform,</p>
+<div class="math notranslate nohighlight">
+\[U_c(s)=\frac{1}{s-i\omega},
+\qquad
+X_c(s)=\frac{G(s)}{s-i\omega}.\]</div>
+</section>
+<section id="separate-the-input-frequency-term-from-the-transient">
+<h3>Separate the input-frequency term from the transient<a class="headerlink" href="#separate-the-input-frequency-term-from-the-transient" title="Link to this heading">#</a></h3>
+<p>First suppose that the poles <span class="math notranslate nohighlight">\(p_1,\ldots,p_N\)</span> of <span class="math notranslate nohighlight">\(G(s)\)</span> are simple. Partial fractions give</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-sinusoidal-partial-fractions">
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq-ch7-sinusoidal-partial-fractions" title="Link to this equation">#</a></span>\[X_c(s)=\sum_{k=1}^{N}\frac{C_k}{s-p_k}
++\frac{a}{s-i\omega}.\]</div>
+<p>The terms with denominators <span class="math notranslate nohighlight">\(s-p_k\)</span> arise from the system’s poles. The last term arises from the input’s pole at <span class="math notranslate nohighlight">\(s=i\omega\)</span>. We want to find its coefficient <span class="math notranslate nohighlight">\(a\)</span> without calculating every <span class="math notranslate nohighlight">\(C_k\)</span>.</p>
+<p>Multiply <a class="reference internal" href="#equation-eq-ch7-sinusoidal-partial-fractions">(25)</a> by <span class="math notranslate nohighlight">\(s-i\omega\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\sum_{k=1}^{N}C_k\frac{s-i\omega}{s-p_k}+a.\]</div>
+<p>Now evaluate at <span class="math notranslate nohighlight">\(s=i\omega\)</span>. Since all <span class="math notranslate nohighlight">\(p_k\)</span> lie in the open left half-plane, none equals <span class="math notranslate nohighlight">\(i\omega\)</span>. Each term in the sum vanishes, leaving</p>
+<div class="math notranslate nohighlight">
+\[a=G(i\omega).\]</div>
+<p>Taking the inverse Laplace transform therefore gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-complex-sinusoidal-response">
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq-ch7-complex-sinusoidal-response" title="Link to this equation">#</a></span>\[x_c(t)=\underbrace{\sum_{k=1}^{N}C_ke^{p_kt}}_{\text{transient}}
++\underbrace{G(i\omega)e^{i\omega t}}_{\text{sinusoidal steady-state response}}.\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\operatorname{Re}(p_k)&lt;0\)</span>, the transient terms decay. Repeated poles introduce terms proportional to <span class="math notranslate nohighlight">\(t^re^{p_kt}\)</span>, which also decay when <span class="math notranslate nohighlight">\(\operatorname{Re}(p_k)&lt;0\)</span>, so the same steady-state result applies.</p>
+<p>The remaining response is</p>
+<div class="math notranslate nohighlight">
+\[x_{c,\mathrm{ss}}(t)=G(i\omega)e^{i\omega t},
+\qquad
+x_c(t)-x_{c,\mathrm{ss}}(t)\longrightarrow0
+\quad\text{as }t\to\infty.\]</div>
+<p>Notice that the steady-state response continues to oscillate. It is the <strong>difference</strong> between the total response and the steady-state response that approaches zero; the output itself generally has no constant final value. The final-value theorem used for settling step responses is therefore not the tool for finding this sinusoidal steady state.</p>
+</section>
+<section id="recover-the-amplitude-and-phase-of-the-real-output">
+<h3>Recover the amplitude and phase of the real output<a class="headerlink" href="#recover-the-amplitude-and-phase-of-the-real-output" title="Link to this heading">#</a></h3>
+<p>Before interpreting the result, look again at <span class="math notranslate nohighlight">\(x_{c,\mathrm{ss}}(t)=G(i\omega)e^{i\omega t}\)</span>. This is generally a <strong>complex-valued signal</strong>: at each time, it can have both real and imaginary parts. Yet the displacement, force, or other physical output we want to predict is real. Why has the calculation produced a complex output?</p>
+<p>Recall the input we chose for the derivation:</p>
+<div class="math notranslate nohighlight">
+\[u_c(t)=e^{i\omega t}=\cos(\omega t)+i\sin(\omega t).\]</div>
+<p>A real LTI model driven by a real input from a real initial state produces a real output. Here, however, we deliberately introduced a complex input to carry out two real calculations together. By linearity, its complex output combines the response to the cosine input in its real part and the response to the sine input in its imaginary part. The same correspondence holds after the transient decays:</p>
+<div class="math notranslate nohighlight">
+\[x_{c,\mathrm{ss}}(t)
+=x_{\mathrm{cos},\mathrm{ss}}(t)+i\,x_{\mathrm{sin},\mathrm{ss}}(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_{\mathrm{cos},\mathrm{ss}}\)</span> is the steady-state response to <span class="math notranslate nohighlight">\(\cos(\omega t)\)</span> and <span class="math notranslate nohighlight">\(x_{\mathrm{sin},\mathrm{ss}}\)</span> is the steady-state response to <span class="math notranslate nohighlight">\(\sin(\omega t)\)</span>. Thus, the complex result is expected. To recover the physical responses, we must <strong>equate the corresponding real and imaginary parts</strong>.</p>
+<p>To make those parts explicit, first write the complex number <span class="math notranslate nohighlight">\(G(i\omega)\)</span> in polar form:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=M(\omega)e^{i\phi(\omega)},
+\qquad
+M(\omega)=|G(i\omega)|,
+\qquad
+\phi(\omega)=\angle G(i\omega).\]</div>
+<p>Using Euler’s formula again, the complex steady-state response becomes</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_{c,\mathrm{ss}}(t)
+&amp;=M(\omega)e^{i(\omega t+\phi(\omega))}\\
+&amp;=M(\omega)\cos\bigl(\omega t+\phi(\omega)\bigr)
++iM(\omega)\sin\bigl(\omega t+\phi(\omega)\bigr).
+\end{aligned}\end{split}\]</div>
+<p>Matching real and imaginary parts therefore gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_{\mathrm{cos},\mathrm{ss}}(t)
+&amp;=\operatorname{Re}\{x_{c,\mathrm{ss}}(t)\}
+=M(\omega)\cos\bigl(\omega t+\phi(\omega)\bigr),\\
+x_{\mathrm{sin},\mathrm{ss}}(t)
+&amp;=\operatorname{Im}\{x_{c,\mathrm{ss}}(t)\}
+=M(\omega)\sin\bigl(\omega t+\phi(\omega)\bigr).
+\end{aligned}\end{split}\]</div>
+<p>Both real inputs produce real steady-state outputs, with the same amplitude scaling <span class="math notranslate nohighlight">\(M(\omega)\)</span> and phase shift <span class="math notranslate nohighlight">\(\phi(\omega)\)</span>.
+In summary, for a BIBO stable LTI system, if the input is a sinusodal with angular frequency <span class="math notranslate nohighlight">\(\omega\)</span> (either sine or cosine, it does not matter), the output response is also a sinsusoidal with the same frequency, but the magnitude is scaled by <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span> and there is a phase shift of <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span>.</p>
+<figure class="align-center" id="fig-ch7-sinusoidal-block-diagram">
+<a class="reference internal image-reference" href="_images/frequency-sinusoidal-block-diagram.svg"><img alt="A sine input u(t) equals sin omega t enters a stable LTI system block labeled G(s). The steady-state output is x ss(t) equals the magnitude of G(i omega) times sin of omega t plus the argument of G(i omega). The input and steady-state output have the same frequency, with an amplitude scaling and phase shift." src="_images/frequency-sinusoidal-block-diagram.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 26 </span><span class="caption-text">Sinusoidal steady-state input-output relationship for a stable LTI system. A unit-amplitude sine input produces an output with amplitude <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span> and phase shift <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span>. The diagram shows the response after the transient has decayed.</span><a class="headerlink" href="#fig-ch7-sinusoidal-block-diagram" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="definition admonition" id="ch7-frequency-response-definition">
+<p class="admonition-title">Definition (Frequency response)</p>
+<p>For a stable LTI system with transfer function <span class="math notranslate nohighlight">\(G(s)\)</span>, its <strong>frequency response</strong> is <span class="math notranslate nohighlight">\(G(i\omega)\)</span>, obtained by evaluating the transfer function on the imaginary axis, <span class="math notranslate nohighlight">\(s=i\omega\)</span>.</p>
+<p>At each frequency, the <strong>magnitude</strong> <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span> gives the ratio of the steady-state output amplitude to the input amplitude, and the <strong>phase</strong> <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span> gives the output’s phase shift relative to the input. A sinusoidal input produces a sinusoidal steady-state output at the <strong>same frequency</strong>, with the amplitude scaling and phase shift illustrated in <a class="reference internal" href="#fig-ch7-sinusoidal-block-diagram"><span class="std std-numref">Fig. 26</span></a>.</p>
+</div>
+<p>If input and output have different units, the magnitude has units of output per input. For example, a force-to-displacement frequency response has units of m/N, whereas the road-to-chassis displacement frequency response is dimensionless. When the input and output have the same units, a magnitude greater than one indicates amplitude amplification, and a magnitude less than one indicates attenuation. Phase is an angle; a negative phase represents a lag relative to the input, with phase understood modulo <span class="math notranslate nohighlight">\(2\pi\)</span>.</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">Computing the phase</p>
+<p>For <span class="math notranslate nohighlight">\(G(i\omega)=a+ic\)</span>, use <span class="math notranslate nohighlight">\(\operatorname{atan2}(c,a)\)</span> to select the correct quadrant. The expression <span class="math notranslate nohighlight">\(\tan^{-1}(c/a)\)</span> alone can give the wrong angle. If <span class="math notranslate nohighlight">\(G(i\omega)=0\)</span>, the output amplitude at that frequency is zero and its phase is undefined. See the <a class="reference internal" href="a03-complex-numbers.html"><span class="std std-doc">complex-numbers appendix</span></a> for a review.</p>
+</aside>
+</section>
+<section id="what-if-the-system-is-not-bibo-stable">
+<h3>What if the system is not BIBO stable?<a class="headerlink" href="#what-if-the-system-is-not-bibo-stable" title="Link to this heading">#</a></h3>
+<p>The partial-fraction calculation above does not require BIBO stability until we discard the terms associated with the system’s poles. Provided <span class="math notranslate nohighlight">\(G(s)\)</span> has no pole at <span class="math notranslate nohighlight">\(s=i\omega\)</span>, the response to the auxiliary input <span class="math notranslate nohighlight">\(e^{i\omega t}\)</span> can still be written as</p>
+<div class="math notranslate nohighlight">
+\[x_c(t)=x_h(t)+G(i\omega)e^{i\omega t},\]</div>
+<p>where <span class="math notranslate nohighlight">\(x_h(t)\)</span> contains the homogeneous, or natural-response, terms associated with the system’s poles. These terms enforce the initial conditions and can be present even when the system starts from rest.</p>
+<p>For a real input <span class="math notranslate nohighlight">\(u(t)=A\sin(\omega t+\psi)\)</span>, taking the imaginary part of the corresponding complex calculation still gives the <strong>sinusoidal particular solution</strong></p>
+<div class="math notranslate nohighlight">
+\[x_p(t)=A|G(i\omega)|\sin\bigl(\omega t+\psi+\angle G(i\omega)\bigr).\]</div>
+<p>The interpretation changes because the remaining natural-response terms need not decay. Right-half-plane poles can produce growing terms, while imaginary-axis poles can produce persistent terms. Consequently, <span class="math notranslate nohighlight">\(x_p(t)\)</span> need not describe the output approached at long times. If <span class="math notranslate nohighlight">\(i\omega\)</span> itself is a pole, <span class="math notranslate nohighlight">\(G(i\omega)\)</span> is undefined and the calculation must account for resonance, which can produce terms such as <span class="math notranslate nohighlight">\(t\sin(\omega t)\)</span>.</p>
+<p>For example, <span class="math notranslate nohighlight">\(G(s)=1/(s-1)\)</span> driven by <span class="math notranslate nohighlight">\(u(t)=\cos t\)</span> from zero initial state gives</p>
+<div class="math notranslate nohighlight">
+\[x(t)=\underbrace{\frac12e^t}_{\text{growing natural response}}
++\underbrace{\frac{-\cos t+\sin t}{2}}_{\text{sinusoidal particular solution}}.\]</div>
+<p>Evaluating <span class="math notranslate nohighlight">\(G(i)\)</span> correctly predicts the sinusoidal term, but the growing term prevents the output from approaching it. We can therefore evaluate and plot <span class="math notranslate nohighlight">\(G(i\omega)\)</span> for a non-BIBO-stable system wherever it is finite; we must retain the natural-response terms when interpreting the system’s actual motion.</p>
+</section>
+<section id="worked-examples">
+<h3>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h3>
+<div class="example admonition" id="ch7-example-first-order-frequency-response">
+<p class="admonition-title">Example: A first-order system</p>
+<p>Consider the transfer function</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{2}{s+4}.\]</div>
+<p>Setting <span class="math notranslate nohighlight">\(s=i\omega\)</span> gives <span class="math notranslate nohighlight">\(G(i\omega)=2/(4+i\omega)\)</span>. Its magnitude and phase are</p>
+<div class="math notranslate nohighlight">
+\[M(\omega)=\frac{2}{\sqrt{16+\omega^2}},
+\qquad
+\phi(\omega)=-\tan^{-1}\left(\frac{\omega}{4}\right).\]</div>
+<p>At <span class="math notranslate nohighlight">\(\omega=4\)</span> rad/s,</p>
+<div class="math notranslate nohighlight">
+\[M(4)=\frac{1}{2\sqrt{2}},
+\qquad \phi(4)=-\frac{\pi}{4}.\]</div>
+<p>Thus, for <span class="math notranslate nohighlight">\(u(t)=\cos(4t)\)</span> applied from zero initial state, the steady-state output is</p>
+<div class="math notranslate nohighlight">
+\[x_{\mathrm{ss}}(t)=\frac{1}{2\sqrt{2}}\cos(4t-\pi/4).\]</div>
+<p>The output oscillates at the same frequency as the input, with amplitude approximately <span class="math notranslate nohighlight">\(0.354\)</span> and a phase lag of <span class="math notranslate nohighlight">\(45^\circ\)</span>. At this frequency, that lag corresponds to a time shift of <span class="math notranslate nohighlight">\((\pi/4)/4=\pi/16\approx0.196\)</span> s.</p>
+<p>For comparison, taking the inverse Laplace transform of <span class="math notranslate nohighlight">\(X(s)=2s/[(s+4)(s^2+16)]\)</span> gives the complete response,</p>
+<div class="math notranslate nohighlight">
+\[x(t)=\frac14\bigl[\cos(4t)+\sin(4t)-e^{-4t}\bigr]
+=x_{\mathrm{ss}}(t)-\frac14e^{-4t}.\]</div>
+<p>The transient makes <span class="math notranslate nohighlight">\(x(0)=0\)</span>, even though <span class="math notranslate nohighlight">\(x_{\mathrm{ss}}(0)=1/4\)</span>. As shown in <a class="reference internal" href="#fig-ch7-sinusoidal-response"><span class="std std-numref">Fig. 27</span></a>, the complete response approaches the oscillating steady-state response as the exponential term decays.</p>
+<figure class="align-center" id="fig-ch7-sinusoidal-response">
+<a class="reference internal image-reference" href="_images/frequency-sinusoidal-response.svg"><img alt="A unit-amplitude cosine input at 4 radians per second is plotted above the complete and steady-state outputs of the system 2 divided by s plus 4. The complete output starts at zero and approaches a smaller cosine with a phase lag of 45 degrees as its exponential transient decays." src="_images/frequency-sinusoidal-response.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 27 </span><span class="caption-text">Sinusoidal input and output for <span class="math notranslate nohighlight">\(G(s)=2/(s+4)\)</span>. The complete output and the steady-state output differ initially, then become indistinguishable as the transient decays. The input and steady-state output have the same period.</span><a class="headerlink" href="#fig-ch7-sinusoidal-response" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="example admonition" id="ch7-example-pole-zero-frequency-response">
+<p class="admonition-title">Example: A system with a zero and two poles</p>
+<p>Consider a transfer function with one zero and two poles,</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{6(s+10)}{(s+1)(s+100)}.\]</div>
+<p>At <span class="math notranslate nohighlight">\(s=i\omega\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=\frac{6(10+i\omega)}{(1+i\omega)(100+i\omega)}.\]</div>
+<p>Magnitudes multiply in a product and divide in a quotient, so</p>
+<div class="math notranslate nohighlight">
+\[M(\omega)=\frac{6\sqrt{100+\omega^2}}
+{\sqrt{1+\omega^2}\sqrt{10000+\omega^2}}.\]</div>
+<p>Angles add in a product and subtract in a quotient. Since each factor <span class="math notranslate nohighlight">\(a+i\omega\)</span> here has <span class="math notranslate nohighlight">\(a&gt;0\)</span> and <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, its angle is <span class="math notranslate nohighlight">\(\tan^{-1}(\omega/a)\)</span>. Therefore,</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=\tan^{-1}\left(\frac{\omega}{10}\right)
+-\tan^{-1}(\omega)
+-\tan^{-1}\left(\frac{\omega}{100}\right).\]</div>
+<p>For an input <span class="math notranslate nohighlight">\(A\cos(\omega t+\psi)\)</span>, the steady-state output is <span class="math notranslate nohighlight">\(AM(\omega)\cos(\omega t+\psi+\phi(\omega))\)</span>. These expressions give the magnitude and phase directly at any chosen frequency, without computing a full inverse Laplace transform for each case.</p>
+</div>
+</section>
+<section id="return-to-a-sum-of-sinusoidal-inputs">
+<h3>Return to a sum of sinusoidal inputs<a class="headerlink" href="#return-to-a-sum-of-sinusoidal-inputs" title="Link to this heading">#</a></h3>
+<p>Combining the frequency-response result with superposition completes the connection to Fourier decomposition. For a finite approximation</p>
+<div class="math notranslate nohighlight">
+\[u(t)=\bar u+\sum_{n=1}^{N}A_n\cos(n\omega_0t+\psi_n),\]</div>
+<p>the steady-state output is</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-multifrequency-steady-state">
+<span class="eqno">(27)<a class="headerlink" href="#equation-eq-ch7-multifrequency-steady-state" title="Link to this equation">#</a></span>\[x_{\mathrm{ss}}(t)=\bar u\,G(0)
++\sum_{n=1}^{N}A_n|G(in\omega_0)|
+\cos\bigl(n\omega_0t+\psi_n+\angle G(in\omega_0)\bigr).\]</div>
+<p>The constant component is scaled by the static gain <span class="math notranslate nohighlight">\(G(0)\)</span>, while each oscillatory component is scaled and shifted according to the frequency response at its own frequency. Different components can be amplified or attenuated by different amounts, so the output waveform can have a different shape from the input even though no new frequencies are generated in the steady-state response of the LTI model. At a frequency where the gain is zero, that component contributes no steady-state output.</p>
+<p>The central calculation is therefore to evaluate <span class="math notranslate nohighlight">\(G(i\omega)\)</span> across the frequencies present in the input. Bode plots provide a convenient way to display this magnitude and phase information; their construction and sketching rules will be developed separately.</p>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch7-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 14 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<p>Unless stated otherwise, consider a stable LTI system with real coefficients and zero initial state.</p>
+<ol class="arabic simple">
+<li><p>Why can two sinusoidal inputs with the same amplitude but different frequencies produce different output amplitudes? How can changing a car’s speed change the frequency of a road input without changing the road profile?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(u(t)=3\cos(4\pi t+\pi/6)\)</span>, identify the amplitude, angular frequency, frequency in hertz, period, and phase. Take <span class="math notranslate nohighlight">\(t\)</span> in seconds.</p></li>
+<li><p>Why is studying a single sinusoidal input useful when an engineering input is not a pure sinusoid? What role does superposition play?</p></li>
+<li><p>In the derivation, we use <span class="math notranslate nohighlight">\(u_c(t)=e^{i\omega t}\)</span>. Why is its output generally complex? Which real input produces the real part of that output, and which produces the imaginary part?</p></li>
+<li><p>Why do we require the system’s poles to lie strictly in the open left half-plane when deriving the sinusoidal steady-state response? Does the output approach a constant as <span class="math notranslate nohighlight">\(t\to\infty\)</span>?</p></li>
+<li><p>Suppose <span class="math notranslate nohighlight">\(G(2i)=0.5e^{-i\pi/3}\)</span>. For <span class="math notranslate nohighlight">\(u(t)=4\sin(2t+\pi/6)\)</span>, find the steady-state output, its amplitude, and its phase shift relative to the input. Does this expression necessarily give the complete output immediately after the input is applied?</p></li>
+<li><p>What units does <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span> have for a force input and displacement output? How does this compare with the road-displacement-to-chassis-displacement model?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(u(t)=1+2\cos t+0.5\sin(3t)\)</span>, which values of <span class="math notranslate nohighlight">\(G(s)\)</span> are needed to determine the steady-state output? Write that output in terms of those values. Can the steady-state output contain a nonzero component at angular frequency <span class="math notranslate nohighlight">\(2\)</span> rad/s?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic">
+<li><p><strong>The frequency response depends on frequency.</strong> The output amplitude is the input amplitude multiplied by <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span>, which can differ at the two frequencies. For a repeating road profile of wavelength <span class="math notranslate nohighlight">\(\lambda\)</span>, driving at speed <span class="math notranslate nohighlight">\(v\)</span> gives <span class="math notranslate nohighlight">\(f=v/\lambda\)</span>, so changing the speed changes the temporal frequency while preserving the road’s height profile.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(A=3\)</span>, <span class="math notranslate nohighlight">\(\omega=4\pi\)</span> rad/s, <span class="math notranslate nohighlight">\(f=2\)</span> Hz, <span class="math notranslate nohighlight">\(T=0.5\)</span> s, and <span class="math notranslate nohighlight">\(\psi=\pi/6\)</span>.</strong> Use <span class="math notranslate nohighlight">\(f=\omega/(2\pi)\)</span> and <span class="math notranslate nohighlight">\(T=1/f\)</span>.</p></li>
+<li><p><strong>Many inputs can be represented or approximated by sums of sinusoids.</strong> Fourier series describe suitable periodic inputs, while Fourier transforms describe suitable nonperiodic inputs. Superposition lets us calculate the response to each component separately and add the results.</p></li>
+<li><p><strong>The auxiliary input is itself complex: <span class="math notranslate nohighlight">\(e^{i\omega t}=\cos(\omega t)+i\sin(\omega t)\)</span>.</strong> For a real-coefficient system, the output’s real part is the response to the cosine input, and its imaginary part is the response to the sine input. This packages two real calculations into one complex calculation.</p></li>
+<li><p><strong>Strictly left-half-plane poles make the transient terms decay.</strong> The remaining output generally continues to oscillate, so it does not approach a constant. Instead, <span class="math notranslate nohighlight">\(x(t)-x_{\mathrm{ss}}(t)\to0\)</span>. Without this stability assumption, natural-response terms can persist or grow, and the stated asymptotic result need not hold.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(x_{\mathrm{ss}}(t)=2\sin(2t-\pi/6)\)</span>.</strong> The output amplitude is <span class="math notranslate nohighlight">\(4(0.5)=2\)</span>, and the phase shift relative to the input is <span class="math notranslate nohighlight">\(-\pi/3\)</span>, a lag of <span class="math notranslate nohighlight">\(60^\circ\)</span>. The output’s phase relative to the time origin is <span class="math notranslate nohighlight">\(\pi/6-\pi/3=-\pi/6\)</span>. The complete output can also contain an initial transient; the formula describes its steady-state part.</p></li>
+<li><p><strong>The force-to-displacement magnitude has units of m/N.</strong> A road-displacement-to-chassis-displacement magnitude is dimensionless because both input and output have units of length. In general, frequency-response magnitude has units of output per input.</p></li>
+<li><p><strong>Evaluate <span class="math notranslate nohighlight">\(G(0)\)</span>, <span class="math notranslate nohighlight">\(G(i)\)</span>, and <span class="math notranslate nohighlight">\(G(3i)\)</span>, then add the component responses:</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_{\mathrm{ss}}(t)={}&amp;G(0)
++2|G(i)|\cos\bigl(t+\angle G(i)\bigr)\\
+&amp;+0.5|G(3i)|\sin\bigl(3t+\angle G(3i)\bigr).
+\end{aligned}\end{split}\]</div>
+<p>There is <strong>no nonzero steady-state component at <span class="math notranslate nohighlight">\(2\)</span> rad/s</strong>, because that frequency is absent from the input and an LTI system does not generate new frequencies in its sinusoidal steady-state response. A component with zero gain contributes zero output and requires no phase assignment.</p>
+</li>
+</ol>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="06-modeling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modeling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="08-bode-plot-sketching.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Bode plot sketching</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-study-oscillatory-inputs">Why study oscillatory inputs?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#representing-oscillatory-inputs">Representing oscillatory inputs</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-single-sinusoid">A single sinusoid</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-complex-inputs-as-sums-of-sinusoids">More complex inputs as sums of sinusoids</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequency-response-of-an-lti-system">Frequency response of an LTI system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-a-complex-exponential-to-represent-the-input">Use a complex exponential to represent the input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#separate-the-input-frequency-term-from-the-transient">Separate the input-frequency term from the transient</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recover-the-amplitude-and-phase-of-the-real-output">Recover the amplitude and phase of the real output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-the-system-is-not-bibo-stable">What if the system is not BIBO stable?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-to-a-sum-of-sinusoidal-inputs">Return to a sum of sinusoidal inputs</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

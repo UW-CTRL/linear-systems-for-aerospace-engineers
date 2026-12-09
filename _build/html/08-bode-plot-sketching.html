@@ -1,0 +1,1812 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Bode plot sketching &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '08-bode-plot-sketching';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="System identification" href="09-system-identification.html" />
+    <link rel="prev" title="Frequency response" href="07-frequency-response.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction to Linear Systems for Aerospace Engineers
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-state-space.html">State-space representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers/issues/new?title=Issue%20on%20page%20%2F08-bode-plot-sketching.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/08-bode-plot-sketching.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Bode plot sketching</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-building-blocks">Combining building blocks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitudes-add-when-expressed-in-decibels">Magnitudes add when expressed in decibels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phases-add">Phases add</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-the-overall-sketch">Build the overall sketch</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sketching-from-asymptotic-behavior">Sketching from asymptotic behavior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#individual-building-blocks">Individual building blocks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-positive-gain">Constant positive gain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lhp-pole">LHP pole</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lhp-zero">LHP zero</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-integrator">Pure integrator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-differentiator">Pure differentiator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#negative-gain">Negative gain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rhp-pole">RHP pole</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rhp-zero">RHP zero</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-poles">Second-order poles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-zeros">Second-order zeros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-block-summary">Building-block summary</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-the-building-blocks-together">Putting the building blocks together</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-sketching-checklist">A sketching checklist</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-two-ends-of-the-sketch">Checking the two ends of the sketch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-plane-sketches-of-building-blocks">Complex-plane sketches of building blocks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bode-plot-practice">Bode plot practice</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="bode-plot-sketching">
+<h1>Bode plot sketching<a class="headerlink" href="#bode-plot-sketching" title="Link to this heading">#</a></h1>
+<p>Recall from Chapter 7 that a stable LTI system <span class="math notranslate nohighlight">\(G(s)\)</span> responds to a sinusoidal input with a sinusoidal steady-state output at the same frequency. The output’s amplitude is scaled by <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span>, and its phase is shifted by <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span>. Both quantities depend on <span class="math notranslate nohighlight">\(\omega\)</span>, the angular frequency of the input. Knowing their values at one frequency therefore tells us only part of the story: a system may amplify inputs at some frequencies and attenuate them at others, with a phase shift that also changes with frequency.</p>
+<p>To see how the system behaves across a range of input frequencies, we plot the magnitude and phase of <span class="math notranslate nohighlight">\(G(i\omega)\)</span> as functions of <span class="math notranslate nohighlight">\(\omega\)</span>. These two plots, shown together, are called <strong>Bode plots</strong>. The <strong>magnitude plot</strong> shows <span class="math notranslate nohighlight">\(20\log_{10}|G(i\omega)|\)</span>, conventionally expressed in decibels, while the <strong>phase plot</strong> shows <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span>, usually in degrees. Both use a logarithmic frequency axis, allowing us to examine a wide range of frequencies on the same figure.</p>
+<p>We could evaluate <span class="math notranslate nohighlight">\(G(i\omega)\)</span> numerically at many frequencies and plot the results. But this would be quite tedious since the relationship is extremely nonlinear. In this chapter, we will develop rules for <strong>sketching</strong> the magnitude and phase. The keyword here is <strong>sketching</strong> in that the plots will be an approximation. If you need the exact values for a specific frequency, you can evaluate <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span> and <span class="math notranslate nohighlight">\(\angle G(i\omega)\)</span> exactly.</p>
+<p>The key to sketching Bode plots is to factor a transfer function into simple terms associated with its gain, poles, and zeros. We call these factors <strong>building blocks</strong> because their individual magnitude and phase contributions can be combined to construct the overall Bode plot. Logarithms turn products and quotients of magnitudes into sums and differences, while the phases of the factors also add or subtract. We will first establish how to combine these building blocks, then learn to sketch each type separately.</p>
+<p>For a review of the logarithm identities used in this chapter, see <a class="reference internal" href="a05-logarithm-rules.html#logarithm-rules-reference"><span class="std std-ref">Logarithm rules</span></a>.</p>
+<section id="combining-building-blocks">
+<h2>Combining building blocks<a class="headerlink" href="#combining-building-blocks" title="Link to this heading">#</a></h2>
+<p>Before studying individual building blocks, let us establish how their Bode plots combine. Suppose a transfer function can be factored as</p>
+<div class="math notranslate nohighlight">
+\[G(s)=G_1(s)G_2(s).\]</div>
+<p>We can think of <span class="math notranslate nohighlight">\(G_1\)</span> and <span class="math notranslate nohighlight">\(G_2\)</span> as two simpler building blocks. Evaluating both at the <strong>same angular frequency</strong> gives</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=G_1(i\omega)G_2(i\omega).\]</div>
+<p>The rules below apply at frequencies where both factors are finite and nonzero.</p>
+<section id="magnitudes-add-when-expressed-in-decibels">
+<h3>Magnitudes add when expressed in decibels<a class="headerlink" href="#magnitudes-add-when-expressed-in-decibels" title="Link to this heading">#</a></h3>
+<p>The magnitude of a product is the product of the magnitudes:</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|=|G_1(i\omega)|\,|G_2(i\omega)|.\]</div>
+<p>Taking the base-ten logarithm and applying the product rule gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+20\log_{10}|G(i\omega)|
+&amp;=20\log_{10}\bigl(|G_1(i\omega)|\,|G_2(i\omega)|\bigr)\\
+&amp;=20\log_{10}|G_1(i\omega)|
++20\log_{10}|G_2(i\omega)|.
+\end{aligned}\end{split}\]</div>
+<p>Thus, if <span class="math notranslate nohighlight">\(M_{\mathrm{dB}}\)</span>, <span class="math notranslate nohighlight">\(M_{1,\mathrm{dB}}\)</span>, and <span class="math notranslate nohighlight">\(M_{2,\mathrm{dB}}\)</span> denote the corresponding magnitudes in decibels,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch8-building-block-magnitude">
+<span class="eqno">(28)<a class="headerlink" href="#equation-eq-ch8-building-block-magnitude" title="Link to this equation">#</a></span>\[M_{\mathrm{dB}}(\omega)
+=M_{1,\mathrm{dB}}(\omega)+M_{2,\mathrm{dB}}(\omega).\]</div>
+<p>The magnitudes <strong>multiply on a linear scale</strong> but <strong>add on the decibel scale</strong>. This is the main advantage of using logarithms for the magnitude plot.</p>
+</section>
+<section id="phases-add">
+<h3>Phases add<a class="headerlink" href="#phases-add" title="Link to this heading">#</a></h3>
+<p>Write each building block in polar form:</p>
+<div class="math notranslate nohighlight">
+\[G_1(i\omega)=|G_1(i\omega)|e^{i\phi_1(\omega)},
+\qquad
+G_2(i\omega)=|G_2(i\omega)|e^{i\phi_2(\omega)}.\]</div>
+<p>Multiplying the two expressions gives</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=|G_1(i\omega)|\,|G_2(i\omega)|
+e^{i[\phi_1(\omega)+\phi_2(\omega)]}.\]</div>
+<p>The phase of the product is therefore the sum of the phases:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch8-building-block-phase">
+<span class="eqno">(29)<a class="headerlink" href="#equation-eq-ch8-building-block-phase" title="Link to this equation">#</a></span>\[\angle G(i\omega)=\angle G_1(i\omega)+\angle G_2(i\omega).\]</div>
+<p>Angles are understood modulo <span class="math notranslate nohighlight">\(2\pi\)</span> radians, or <span class="math notranslate nohighlight">\(360^\circ\)</span> when expressed in degrees. When combining phase sketches, use a consistent phase convention; equivalent angles may differ by a full revolution.</p>
+</section>
+<section id="build-the-overall-sketch">
+<h3>Build the overall sketch<a class="headerlink" href="#build-the-overall-sketch" title="Link to this heading">#</a></h3>
+<p>At each frequency, add the <strong>vertical values</strong> of the two magnitude plots in decibels, and separately add the vertical values of the two phase plots. The horizontal frequency coordinate stays the same. For example, if the two blocks contribute <span class="math notranslate nohighlight">\(20\)</span> dB and <span class="math notranslate nohighlight">\(-6\)</span> dB at a particular frequency, the combined magnitude is <span class="math notranslate nohighlight">\(14\)</span> dB. If their phase contributions there are <span class="math notranslate nohighlight">\(30^\circ\)</span> and <span class="math notranslate nohighlight">\(-75^\circ\)</span>, the combined phase is <span class="math notranslate nohighlight">\(-45^\circ\)</span>.</p>
+<p>The same rules extend to any number of factors: add all their decibel magnitudes and all their phases at each frequency. A factor in the denominator contributes with a minus sign, since taking a reciprocal negates both its decibel magnitude and its phase.</p>
+<p>These combination rules are <strong>exact</strong>. The approximation in Bode sketching comes from simplifying the shape of each building block’s contribution. We will now study those building blocks separately, then use their sketches to construct the Bode plot of a complete transfer function.</p>
+</section>
+</section>
+<section id="sketching-from-asymptotic-behavior">
+<h2>Sketching from asymptotic behavior<a class="headerlink" href="#sketching-from-asymptotic-behavior" title="Link to this heading">#</a></h2>
+<p>How do we sketch the contribution of a building block without evaluating its magnitude and phase at many frequencies? We begin with its <strong>asymptotic behavior</strong>: the simpler expressions that describe it at very low and very high frequencies. For a pole or zero with a nonzero characteristic frequency, “low” and “high” mean small or large <strong>relative to that frequency</strong>. The resulting limiting curves are called <strong>asymptotes</strong>.</p>
+<p>Away from the transition region, one term in the building block often dominates the others. This lets us approximate the magnitude and phase with simple expressions. On a Bode magnitude plot, these expressions commonly become straight lines. We then connect the low- and high-frequency behavior with an approximate transition. The following example illustrates this process before we develop the rules for individual building blocks.</p>
+<div class="example admonition" id="ch8-example-first-order-asymptotes">
+<p class="admonition-title">Example: A first-order pole</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{1}{s+1}.\]</div>
+<p>The pole is at <span class="math notranslate nohighlight">\(s=-1\)</span>, and its magnitude gives the <strong>corner frequency</strong>, <span class="math notranslate nohighlight">\(\omega_c=1\)</span> rad/s. Define the dimensionless frequency ratio <span class="math notranslate nohighlight">\(r=\omega/\omega_c\)</span>. The frequency response and its magnitude and phase can then be written as</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=\frac{1}{1+ir},
+\qquad
+|G(i\omega)|=\frac{1}{\sqrt{1+r^2}},
+\qquad
+\phi(\omega)=\angle G(i\omega)=-\tan^{-1}r.\]</div>
+<p>The exact magnitude in decibels is</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}(\omega)
+=20\log_{10}\left(\frac{1}{\sqrt{1+r^2}}\right)
+=-10\log_{10}(1+r^2).\]</div>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(\omega\ll\omega_c\)</span>.</strong> Here <span class="math notranslate nohighlight">\(r\ll1\)</span>, so the constant term dominates: <span class="math notranslate nohighlight">\(1+ir\approx1\)</span>. Therefore,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx1,
+\qquad M_{\mathrm{dB}}(\omega)\approx0\ \mathrm{dB},
+\qquad \phi(\omega)\approx0^\circ.\]</div>
+<p>The low-frequency magnitude asymptote is a horizontal line at <span class="math notranslate nohighlight">\(0\)</span> dB, and the phase approaches <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(\omega\gg\omega_c\)</span>.</strong> Now <span class="math notranslate nohighlight">\(r\gg1\)</span>, so the frequency-dependent term dominates: <span class="math notranslate nohighlight">\(1+ir\approx ir\)</span>. Thus,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx\frac{1}{ir}=-\frac{i}{r},
+\qquad |G(i\omega)|\approx\frac{1}{r}.\]</div>
+<p>The high-frequency asymptotes are consequently</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}(\omega)\approx-20\log_{10}\left(\frac{\omega}{\omega_c}\right),
+\qquad \phi(\omega)\approx-90^\circ.\]</div>
+<p>Every factor-of-ten increase in frequency reduces this magnitude approximation by <span class="math notranslate nohighlight">\(20\)</span> dB. It is therefore a straight line with slope <strong><span class="math notranslate nohighlight">\(-20\)</span> dB per decade</strong>. The phase approaches <span class="math notranslate nohighlight">\(-90^\circ\)</span> because <span class="math notranslate nohighlight">\(1/(ir)\)</span> lies on the negative imaginary axis.</p>
+<p><strong>Connect the asymptotes near the corner frequency.</strong> The two magnitude asymptotes intersect at <span class="math notranslate nohighlight">\(\omega=\omega_c\)</span>, giving the sketch</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M_{\mathrm{dB}}(\omega)\approx
+\begin{cases}
+0, &amp; \omega\leq\omega_c,\\
+-20\log_{10}(\omega/\omega_c), &amp; \omega&gt;\omega_c.
+\end{cases}\end{split}\]</div>
+<p>This intersection is not an exact point on the magnitude curve. At the corner frequency,</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega_c)|=\frac{1}{\sqrt{2}},
+\qquad M_{\mathrm{dB}}(\omega_c)=-10\log_{10}2\approx-3.01\ \mathrm{dB},
+\qquad \phi(\omega_c)=-45^\circ.\]</div>
+<p>The corner marks a transition, not a singularity of <span class="math notranslate nohighlight">\(G(i\omega)\)</span>. For the phase sketch, the convention is to start the transition one decade below the corner frequency and end it one decade above, joining the two phase asymptotes with a straight line.</p>
+<figure class="align-center" id="fig-ch8-first-order-asymptotes">
+<a class="reference internal image-reference" href="_images/bode-first-order-asymptotes.svg"><img alt="Exact and approximate Bode plots for G(s) equals 1 divided by s plus 1. The magnitude sketch is flat at zero decibels below one radian per second and decreases at twenty decibels per decade above it. The exact magnitude is minus 3.01 decibels at the corner. A horizontal double-headed arrow spans 0.1 to 1 radian per second and labels this tenfold frequency increase as one decade. The phase approaches zero degrees at low frequency and minus ninety degrees at high frequency, with a straight-line phase sketch between 0.1 and 10 radians per second." src="_images/bode-first-order-asymptotes.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 28 </span><span class="caption-text">Exact frequency response and straight-line sketches for <span class="math notranslate nohighlight">\(G(s)=1/(s+1)\)</span>. The vertical line marks <span class="math notranslate nohighlight">\(\omega_c=1\)</span> rad/s. The labeled span from <span class="math notranslate nohighlight">\(0.1\)</span> to <span class="math notranslate nohighlight">\(1\)</span> rad/s illustrates <strong>one decade</strong>, a tenfold increase in frequency. The magnitude sketch follows the low- and high-frequency asymptotes; the phase sketch connects its limiting values over two decades. The differences near the corner show where these approximations matter most.</span><a class="headerlink" href="#fig-ch8-first-order-asymptotes" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<p>We will use this same approach for the building blocks that follow: identify the dominant terms at low and high frequencies, find the corresponding magnitude and phase behavior, and sketch the transition between them. The combination rules then let us assemble those individual sketches into the overall Bode plot.</p>
+</section>
+<section id="individual-building-blocks">
+<h2>Individual building blocks<a class="headerlink" href="#individual-building-blocks" title="Link to this heading">#</a></h2>
+<p>We now apply this procedure to ten basic factors. Throughout this section, <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>, <span class="math notranslate nohighlight">\(a&gt;0\)</span> sets a nonzero corner frequency for a first-order factor, and <span class="math notranslate nohighlight">\(K&gt;0\)</span> denotes a positive gain magnitude.</p>
+<p>Recall that <span class="math notranslate nohighlight">\(r\)</span> is the <strong>normalized frequency</strong>: the ratio of the input frequency to the corner frequency. For each first-order pole or zero, <span class="math notranslate nohighlight">\(\omega_c=a\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[r=\frac{\omega}{\omega_c}=\frac{\omega}{a}.\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(r\ll1\)</span> means well below the corner, <span class="math notranslate nohighlight">\(r=1\)</span> means at the corner, and <span class="math notranslate nohighlight">\(r\gg1\)</span> means well above it. The pole and zero plots use <span class="math notranslate nohighlight">\(r=\omega/\omega_c\)</span> on the horizontal axis, with the corner at one in the center. The factors <span class="math notranslate nohighlight">\(a/(s\pm a)\)</span> and <span class="math notranslate nohighlight">\((s\pm a)/a\)</span> are <strong>normalized</strong> so that their low-frequency magnitude approaches one. Any additional constant multiplier is handled as a separate gain block.</p>
+<p>For each block, we calculate the exact magnitude <span class="math notranslate nohighlight">\(|G(i\omega)|\)</span>, decibel magnitude <span class="math notranslate nohighlight">\(M_{\mathrm{dB}}(\omega)\)</span>, and phase <span class="math notranslate nohighlight">\(\phi(\omega)=\angle G(i\omega)\)</span>, then examine the limits. In the plots, the solid curves show the exact expressions and the dashed orange curves show the sketches. For constant gains, integrators, and differentiators, the magnitude and phase plots are already straight lines, so the sketches are exact.</p>
+<p>To check the phase geometrically, plot <span class="math notranslate nohighlight">\(G(i\omega)\)</span> as a point in the complex plane and draw a vector from the origin to that point. The vector’s angle, measured from the positive real axis, is the phase. Follow the point as frequency increases: counterclockwise rotation of this vector increases the phase, while clockwise rotation decreases it, using a continuous phase branch. For the nonzero poles and zeros, try <span class="math notranslate nohighlight">\(r=0.1\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, and <span class="math notranslate nohighlight">\(10\)</span> to see the progression below, at, and above the corner. For gains, integrators, and differentiators, vary <span class="math notranslate nohighlight">\(\omega\)</span> directly; these blocks have no nonzero corner frequency. If a curve approaches the origin, infer its limiting phase from the direction of approach, since the angle at the origin itself is undefined.</p>
+<p>Some individual factors are not BIBO stable or are not proper transfer functions on their own. We can still calculate their Bode contributions algebraically wherever <span class="math notranslate nohighlight">\(G(i\omega)\)</span> is finite. As discussed in Chapter 7, interpreting the result as an attracting sinusoidal steady state requires checking the stability of the complete system.</p>
+<section id="constant-positive-gain">
+<h3>Constant positive gain<a class="headerlink" href="#constant-positive-gain" title="Link to this heading">#</a></h3>
+<p>For <span class="math notranslate nohighlight">\(G(s)=K\)</span> with <span class="math notranslate nohighlight">\(K&gt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+G(i\omega)&amp;=K, &amp; |G(i\omega)|&amp;=K,\\
+M_{\mathrm{dB}}(\omega)&amp;=20\log_{10}K, &amp; \phi(\omega)&amp;=0^\circ.
+\end{aligned}\end{split}\]</div>
+<p><strong>Complex-plane view.</strong> For every frequency, <span class="math notranslate nohighlight">\(G(i\omega)\)</span> is the same point <span class="math notranslate nohighlight">\((K,0)\)</span> on the positive real axis. The vector from the origin neither moves nor rotates, confirming that the phase stays at <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+<p>Neither expression depends on frequency. The low- and high-frequency limits are therefore identical:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\omega\to0^+:&amp;\quad |G(i\omega)|\to K,\quad \phi(\omega)\to0^\circ,\\
+\omega\to\infty:&amp;\quad |G(i\omega)|\to K,\quad \phi(\omega)\to0^\circ.
+\end{aligned}\end{split}\]</div>
+<p><strong>Sketch.</strong> Draw a horizontal magnitude line at <span class="math notranslate nohighlight">\(20\log_{10}K\)</span> dB and a horizontal phase line at <span class="math notranslate nohighlight">\(0^\circ\)</span>. There is no corner frequency. For example, <span class="math notranslate nohighlight">\(K=10\)</span> contributes <span class="math notranslate nohighlight">\(20\)</span> dB at every frequency.</p>
+<figure class="align-center" id="fig-ch8-block-positive-gain">
+<a class="reference internal image-reference" href="_images/bode-block-positive-gain.svg"><img alt="Bode plots of a positive constant gain of ten. Magnitude is twenty decibels and phase is zero degrees at every positive frequency." src="_images/bode-block-positive-gain.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 29 </span><span class="caption-text">Positive gain, illustrated with <span class="math notranslate nohighlight">\(K=10\)</span>. Both horizontal lines are exact.</span><a class="headerlink" href="#fig-ch8-block-positive-gain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="lhp-pole">
+<h3>LHP pole<a class="headerlink" href="#lhp-pole" title="Link to this heading">#</a></h3>
+<p>A real pole at <span class="math notranslate nohighlight">\(s=-a\)</span> lies in the <strong>left half-plane (LHP)</strong>. Its normalized building block is</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{a}{s+a}=\frac{1}{1+s/a},
+\qquad G(i\omega)=\frac{1}{1+ir}=\frac{1-ir}{1+r^2}.\]</div>
+<p>The exact magnitude and phase are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+|G(i\omega)|&amp;=\frac{1}{\sqrt{1+r^2}},\\
+M_{\mathrm{dB}}(\omega)&amp;=-10\log_{10}(1+r^2),\\
+\phi(\omega)&amp;=-\tan^{-1}r.
+\end{aligned}\end{split}\]</div>
+<p><strong>Complex-plane view.</strong> The real and imaginary parts are <span class="math notranslate nohighlight">\(1/(1+r^2)\)</span> and <span class="math notranslate nohighlight">\(-r/(1+r^2)\)</span>. As <span class="math notranslate nohighlight">\(r\)</span> increases from zero, the point leaves <span class="math notranslate nohighlight">\((1,0)\)</span>, passes through <span class="math notranslate nohighlight">\((1/2,-1/2)\)</span> at <span class="math notranslate nohighlight">\(r=1\)</span>, and approaches the origin through the fourth quadrant along a lower semicircle. The vector from the origin rotates clockwise, so its phase decreases from <span class="math notranslate nohighlight">\(0^\circ\)</span> toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>. At <span class="math notranslate nohighlight">\(r=1\)</span>, the equal positive real and negative imaginary parts give <span class="math notranslate nohighlight">\(-45^\circ\)</span>.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(\omega\ll a\)</span>.</strong> Since <span class="math notranslate nohighlight">\(r\ll1\)</span>, <span class="math notranslate nohighlight">\(G(i\omega)\approx1\)</span>. The magnitude approaches one, or <span class="math notranslate nohighlight">\(0\)</span> dB, and the phase approaches <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(\omega\gg a\)</span>.</strong> Since <span class="math notranslate nohighlight">\(r\gg1\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx\frac{1}{ir}=-\frac{i}{r},
+\qquad M_{\mathrm{dB}}(\omega)\approx-20\log_{10}(\omega/a),
+\qquad \phi(\omega)\to-90^\circ.\]</div>
+<p><strong>Sketch.</strong> The magnitude is flat at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(a\)</span> and falls at <span class="math notranslate nohighlight">\(-20\)</span> dB per decade above <span class="math notranslate nohighlight">\(a\)</span>. The phase transitions from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>, starting one decade below <span class="math notranslate nohighlight">\(a\)</span> and ending one decade above. At <span class="math notranslate nohighlight">\(\omega=a\)</span>, the exact magnitude is <span class="math notranslate nohighlight">\(-3.01\)</span> dB and the phase is <span class="math notranslate nohighlight">\(-45^\circ\)</span>.</p>
+<figure class="align-center" id="fig-ch8-block-negative-pole">
+<a class="reference internal image-reference" href="_images/bode-block-negative-pole.svg"><img alt="Exact and sketched Bode plots for a normalized left-half-plane pole. Magnitude is approximately zero decibels below the corner and decreases at twenty decibels per decade above it. Phase transitions from zero to minus ninety degrees." src="_images/bode-block-negative-pole.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 30 </span><span class="caption-text">A LHP pole plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, where <span class="math notranslate nohighlight">\(\omega_c=a\)</span>. The corner is at one for any value of <span class="math notranslate nohighlight">\(a\)</span>.</span><a class="headerlink" href="#fig-ch8-block-negative-pole" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="lhp-zero">
+<h3>LHP zero<a class="headerlink" href="#lhp-zero" title="Link to this heading">#</a></h3>
+<p>A real zero at <span class="math notranslate nohighlight">\(s=-a\)</span> also lies in the left half-plane. Its normalized building block is</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{s+a}{a}=1+\frac{s}{a},
+\qquad G(i\omega)=1+ir.\]</div>
+<p>The exact magnitude and phase are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+|G(i\omega)|&amp;=\sqrt{1+r^2},\\
+M_{\mathrm{dB}}(\omega)&amp;=10\log_{10}(1+r^2),\\
+\phi(\omega)&amp;=\tan^{-1}r.
+\end{aligned}\end{split}\]</div>
+<p><strong>Complex-plane view.</strong> The point <span class="math notranslate nohighlight">\(G(i\omega)=1+ir\)</span> moves straight upward along the line <span class="math notranslate nohighlight">\(\operatorname{Re}G=1\)</span> as <span class="math notranslate nohighlight">\(r\)</span> increases. It starts near <span class="math notranslate nohighlight">\((1,0)\)</span> and passes through <span class="math notranslate nohighlight">\((1,1)\)</span> at <span class="math notranslate nohighlight">\(r=1\)</span>. Although the point follows a straight line, the vector from the origin rotates counterclockwise: the phase increases from <span class="math notranslate nohighlight">\(0^\circ\)</span>, through <span class="math notranslate nohighlight">\(45^\circ\)</span>, toward <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(\omega\ll a\)</span>.</strong> The constant term dominates, so <span class="math notranslate nohighlight">\(G(i\omega)\approx1\)</span>. The magnitude approaches one, or <span class="math notranslate nohighlight">\(0\)</span> dB, and the phase approaches <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(\omega\gg a\)</span>.</strong> The frequency-dependent term dominates:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx ir,
+\qquad M_{\mathrm{dB}}(\omega)\approx20\log_{10}(\omega/a),
+\qquad \phi(\omega)\to90^\circ.\]</div>
+<p><strong>Sketch.</strong> The magnitude is flat at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(a\)</span> and rises at <span class="math notranslate nohighlight">\(20\)</span> dB per decade above <span class="math notranslate nohighlight">\(a\)</span>. The phase transitions from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(90^\circ\)</span>, starting one decade below <span class="math notranslate nohighlight">\(a\)</span> and ending one decade above. At <span class="math notranslate nohighlight">\(\omega=a\)</span>, the exact magnitude is <span class="math notranslate nohighlight">\(3.01\)</span> dB and the phase is <span class="math notranslate nohighlight">\(45^\circ\)</span>. These contributions have the opposite signs to those of the normalized LHP pole because the two blocks are reciprocals.</p>
+<figure class="align-center" id="fig-ch8-block-negative-zero">
+<a class="reference internal image-reference" href="_images/bode-block-negative-zero.svg"><img alt="Exact and sketched Bode plots for a normalized left-half-plane zero. Magnitude is approximately zero decibels below the corner and increases at twenty decibels per decade above it. Phase transitions from zero to ninety degrees." src="_images/bode-block-negative-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 31 </span><span class="caption-text">A LHP zero plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, where <span class="math notranslate nohighlight">\(\omega_c=a\)</span>. Its decibel magnitude and phase are the negatives of the corresponding LHP-pole contributions.</span><a class="headerlink" href="#fig-ch8-block-negative-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="pure-integrator">
+<h3>Pure integrator<a class="headerlink" href="#pure-integrator" title="Link to this heading">#</a></h3>
+<p>A pure integrator has a pole at the origin:</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{1}{s},
+\qquad G(i\omega)=\frac{1}{i\omega}=-\frac{i}{\omega}.\]</div>
+<p>For every <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|=\frac{1}{\omega},
+\qquad \phi(\omega)=-90^\circ.\]</div>
+<p><strong>Complex-plane view.</strong> The point <span class="math notranslate nohighlight">\(G(i\omega)=-i/\omega\)</span> lies on the negative imaginary axis. As <span class="math notranslate nohighlight">\(\omega\)</span> increases, it moves toward the origin along that axis. Its distance from the origin decreases, but the vector’s direction stays fixed, confirming the constant phase of <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
+<p>To express the magnitude in decibels, choose a reference frequency <span class="math notranslate nohighlight">\(\omega_{\mathrm{ref}}=1\)</span> rad/s and the corresponding magnitude reference <span class="math notranslate nohighlight">\(1/\omega_{\mathrm{ref}}\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}(\omega)
+=20\log_{10}\left(\frac{1/\omega}{1/\omega_{\mathrm{ref}}}\right)
+=-20\log_{10}\left(\frac{\omega}{\omega_{\mathrm{ref}}}\right).\]</div>
+<p>This is the usual <span class="math notranslate nohighlight">\(-20\log_{10}\omega\)</span> expression when <span class="math notranslate nohighlight">\(\omega\)</span> is entered numerically in rad/s. Writing the reference explicitly keeps the logarithm’s argument dimensionless, as explained in the logarithm appendix.</p>
+<p><strong>Low-frequency limit.</strong> As <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>, the magnitude tends to infinity and the decibel magnitude tends to <span class="math notranslate nohighlight">\(+\infty\)</span>.</p>
+<p><strong>High-frequency limit.</strong> As <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>, the magnitude tends to zero and the decibel magnitude tends to <span class="math notranslate nohighlight">\(-\infty\)</span>. The phase remains <span class="math notranslate nohighlight">\(-90^\circ\)</span> in both limits.</p>
+<p><strong>A pole at zero.</strong> Another interpretation is that an integrator is the same type of real-pole factor discussed above, but with its pole at <span class="math notranslate nohighlight">\(s=0\)</span>: the factor <span class="math notranslate nohighlight">\(1/(s+a)\)</span> becomes <span class="math notranslate nohighlight">\(1/s\)</span> as <span class="math notranslate nohighlight">\(a\to0^+\)</span>. Its corner frequency has moved to zero. We cannot plot zero on a logarithmic frequency axis because <span class="math notranslate nohighlight">\(\log_{10}\omega\to-\infty\)</span> as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>; we can think of it as being “infinitely far to the left of the plot.” Consequently, every positive frequency lies on the <span class="math notranslate nohighlight">\(-20\)</span> dB-per-decade line, with phase <span class="math notranslate nohighlight">\(-90^\circ\)</span>. Choose any positive starting frequency <span class="math notranslate nohighlight">\(\omega_{\mathrm{start}}\)</span>, calculate the magnitude there using the expression above, and draw the falling line from that point. For example, starting at <span class="math notranslate nohighlight">\(0.01\)</span> rad/s gives <span class="math notranslate nohighlight">\(40\)</span> dB with our chosen reference. Choosing a different starting frequency simply shows a different portion of the same line.</p>
+<p><strong>Sketch.</strong> Draw a single magnitude line of slope <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, passing through <span class="math notranslate nohighlight">\(0\)</span> dB at the reference frequency, and a horizontal phase line at <span class="math notranslate nohighlight">\(-90^\circ\)</span>. There is no finite corner or phase transition. The value <span class="math notranslate nohighlight">\(G(0)\)</span> is undefined; these plots describe positive frequencies.</p>
+<figure class="align-center" id="fig-ch8-block-integrator">
+<a class="reference internal image-reference" href="_images/bode-block-integrator.svg"><img alt="A pure integrator has a straight magnitude line decreasing at twenty decibels per decade and a constant phase of minus ninety degrees. The magnitude crosses zero decibels at the reference frequency of one radian per second." src="_images/bode-block-integrator.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 32 </span><span class="caption-text">Pure integrator. The magnitude uses the reference frequency <span class="math notranslate nohighlight">\(\omega_{\mathrm{ref}}=1\)</span> rad/s. Both plotted lines are exact.</span><a class="headerlink" href="#fig-ch8-block-integrator" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="pure-differentiator">
+<h3>Pure differentiator<a class="headerlink" href="#pure-differentiator" title="Link to this heading">#</a></h3>
+<p>A pure differentiator has a zero at the origin:</p>
+<div class="math notranslate nohighlight">
+\[G(s)=s,
+\qquad G(i\omega)=i\omega.\]</div>
+<p>For every <span class="math notranslate nohighlight">\(\omega&gt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|=\omega,
+\qquad \phi(\omega)=90^\circ.\]</div>
+<p><strong>Complex-plane view.</strong> The point <span class="math notranslate nohighlight">\(G(i\omega)=i\omega\)</span> moves away from the origin along the positive imaginary axis as <span class="math notranslate nohighlight">\(\omega\)</span> increases. The vector grows longer without rotating, so the phase remains <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
+<p>Using the reference frequency <span class="math notranslate nohighlight">\(\omega_{\mathrm{ref}}=1\)</span> rad/s and magnitude reference <span class="math notranslate nohighlight">\(\omega_{\mathrm{ref}}\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}(\omega)
+=20\log_{10}\left(\frac{\omega}{\omega_{\mathrm{ref}}}\right).\]</div>
+<p><strong>Low-frequency limit.</strong> As <span class="math notranslate nohighlight">\(\omega\to0^+\)</span>, the magnitude tends to zero and the decibel magnitude tends to <span class="math notranslate nohighlight">\(-\infty\)</span>.</p>
+<p><strong>High-frequency limit.</strong> As <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>, the magnitude and decibel magnitude tend to <span class="math notranslate nohighlight">\(+\infty\)</span>. The phase remains <span class="math notranslate nohighlight">\(90^\circ\)</span> for every positive frequency.</p>
+<p><strong>A zero at zero.</strong> Similarly, a differentiator is the real-zero factor discussed above with its zero at <span class="math notranslate nohighlight">\(s=0\)</span>: the factor <span class="math notranslate nohighlight">\(s+a\)</span> becomes <span class="math notranslate nohighlight">\(s\)</span> as <span class="math notranslate nohighlight">\(a\to0^+\)</span>. Its corner frequency is zero, again “infinitely far to the left” on the logarithmic frequency axis. Every positive frequency therefore lies on the <span class="math notranslate nohighlight">\(20\)</span> dB-per-decade line, with phase <span class="math notranslate nohighlight">\(90^\circ\)</span>. Choose a positive starting frequency <span class="math notranslate nohighlight">\(\omega_{\mathrm{start}}\)</span>, calculate the magnitude there, and draw the rising line from that point. For example, starting at <span class="math notranslate nohighlight">\(0.01\)</span> rad/s gives <span class="math notranslate nohighlight">\(-40\)</span> dB with our chosen reference. The starting frequency sets the visible range of the plot; the magnitude expression fixes the line’s height.</p>
+<p><strong>Sketch.</strong> Draw a single magnitude line of slope <span class="math notranslate nohighlight">\(20\)</span> dB per decade, passing through <span class="math notranslate nohighlight">\(0\)</span> dB at the reference frequency, and a horizontal phase line at <span class="math notranslate nohighlight">\(90^\circ\)</span>. There is no finite corner or phase transition. This is an ideal differentiating factor; its gain grows without bound at high frequency.</p>
+<figure class="align-center" id="fig-ch8-block-differentiator">
+<a class="reference internal image-reference" href="_images/bode-block-differentiator.svg"><img alt="A pure differentiator has a straight magnitude line increasing at twenty decibels per decade and a constant phase of ninety degrees. The magnitude crosses zero decibels at the reference frequency of one radian per second." src="_images/bode-block-differentiator.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 33 </span><span class="caption-text">Pure differentiator, using <span class="math notranslate nohighlight">\(\omega_{\mathrm{ref}}=1\)</span> rad/s. Its decibel magnitude and phase are the negatives of the pure-integrator contributions.</span><a class="headerlink" href="#fig-ch8-block-differentiator" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="negative-gain">
+<h3>Negative gain<a class="headerlink" href="#negative-gain" title="Link to this heading">#</a></h3>
+<p>Write a negative constant gain as <span class="math notranslate nohighlight">\(G(s)=-K\)</span>, where <span class="math notranslate nohighlight">\(K&gt;0\)</span>. Then</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=-K,
+\qquad |G(i\omega)|=K,
+\qquad M_{\mathrm{dB}}(\omega)=20\log_{10}K.\]</div>
+<p>The frequency response lies on the negative real axis. We use the phase convention</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=-180^\circ.\]</div>
+<p>The angle <span class="math notranslate nohighlight">\(180^\circ\)</span> describes the same complex number; the choice between them is a phase-branch convention, rather than a different input-output behavior. In particular, a negative gain reverses the signal’s sign without introducing a time delay.</p>
+<p><strong>Complex-plane view.</strong> For every frequency, the point remains at <span class="math notranslate nohighlight">\((-K,0)\)</span> on the negative real axis. The vector from the origin always points left and never rotates. This confirms a constant phase of <span class="math notranslate nohighlight">\(-180^\circ\)</span> with our chosen convention, or equivalently <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p>
+<p><strong>Low- and high-frequency limits.</strong> Both give magnitude <span class="math notranslate nohighlight">\(K\)</span> and phase <span class="math notranslate nohighlight">\(-180^\circ\)</span>, since neither quantity depends on frequency.</p>
+<p><strong>Sketch.</strong> Draw a horizontal magnitude line at <span class="math notranslate nohighlight">\(20\log_{10}K\)</span> dB and a horizontal phase line at <span class="math notranslate nohighlight">\(-180^\circ\)</span>. The magnitude is the same as for a positive gain of size <span class="math notranslate nohighlight">\(K\)</span>, but the phase differs by <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p>
+<figure class="align-center" id="fig-ch8-block-negative-gain">
+<a class="reference internal image-reference" href="_images/bode-block-negative-gain.svg"><img alt="A negative gain of minus ten has a constant magnitude of twenty decibels and a constant phase of minus one hundred eighty degrees." src="_images/bode-block-negative-gain.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 34 </span><span class="caption-text">Negative gain, illustrated with <span class="math notranslate nohighlight">\(G(s)=-10\)</span>. The phase could equivalently be shown at <span class="math notranslate nohighlight">\(180^\circ\)</span>.</span><a class="headerlink" href="#fig-ch8-block-negative-gain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="rhp-pole">
+<h3>RHP pole<a class="headerlink" href="#rhp-pole" title="Link to this heading">#</a></h3>
+<p>A real pole at <span class="math notranslate nohighlight">\(s=a\)</span> lies in the <strong>right half-plane (RHP)</strong>. Use the normalized factor</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{a}{s-a},
+\qquad G(i\omega)=\frac{1}{-1+ir}
+=\frac{-1-ir}{1+r^2}.\]</div>
+<p>The magnitude is the same as for the normalized LHP pole:</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|=\frac{1}{\sqrt{1+r^2}},
+\qquad M_{\mathrm{dB}}(\omega)=-10\log_{10}(1+r^2).\]</div>
+<p>The phase differs. For <span class="math notranslate nohighlight">\(r&gt;0\)</span>, both the real and imaginary parts of <span class="math notranslate nohighlight">\(G(i\omega)\)</span> are negative, placing it in the third quadrant. A continuous phase expression is</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=-\pi+\tan^{-1}r
+\quad\text{(radians)}.\]</div>
+<p><strong>Complex-plane view.</strong> The real and imaginary parts are <span class="math notranslate nohighlight">\(-1/(1+r^2)\)</span> and <span class="math notranslate nohighlight">\(-r/(1+r^2)\)</span>. As <span class="math notranslate nohighlight">\(r\)</span> increases from zero, the point leaves <span class="math notranslate nohighlight">\((-1,0)\)</span>, passes through <span class="math notranslate nohighlight">\((-1/2,-1/2)\)</span> at <span class="math notranslate nohighlight">\(r=1\)</span>, and approaches the origin through the third quadrant along a lower semicircle. The vector from the origin rotates counterclockwise from the negative real axis toward the negative imaginary axis. Thus, on our continuous branch, the phase increases from <span class="math notranslate nohighlight">\(-180^\circ\)</span>, through <span class="math notranslate nohighlight">\(-135^\circ\)</span>, toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(\omega\ll a\)</span>.</strong> The frequency response approaches <span class="math notranslate nohighlight">\(-1\)</span>, so the magnitude approaches one, or <span class="math notranslate nohighlight">\(0\)</span> dB, and the phase approaches <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(\omega\gg a\)</span>.</strong> The frequency response approaches <span class="math notranslate nohighlight">\(1/(ir)=-i/r\)</span>. Its magnitude approaches <span class="math notranslate nohighlight">\(a/\omega\)</span>, the decibel asymptote is <span class="math notranslate nohighlight">\(-20\log_{10}(\omega/a)\)</span>, and the phase approaches <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p>
+<p><strong>Sketch.</strong> The magnitude sketch is identical to that of the LHP pole: flat at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(a\)</span>, then <span class="math notranslate nohighlight">\(-20\)</span> dB per decade above <span class="math notranslate nohighlight">\(a\)</span>. The phase rises from <span class="math notranslate nohighlight">\(-180^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>, with the transition starting one decade below <span class="math notranslate nohighlight">\(a\)</span> and ending one decade above. At <span class="math notranslate nohighlight">\(\omega=a\)</span>, the exact magnitude is <span class="math notranslate nohighlight">\(-3.01\)</span> dB and the phase is <span class="math notranslate nohighlight">\(-135^\circ\)</span>.</p>
+<p>The starting phase depends on the sign in the chosen factor. Since <span class="math notranslate nohighlight">\(a/(s-a)=-1/(1-s/a)\)</span>, replacing it by <span class="math notranslate nohighlight">\(1/(1-s/a)\)</span> would require a separate negative-gain block. The RHP pole also makes this block unstable, so its Bode curve describes an algebraic sinusoidal particular response rather than a generally attracting steady-state response.</p>
+<figure class="align-center" id="fig-ch8-block-positive-pole">
+<a class="reference internal image-reference" href="_images/bode-block-positive-pole.svg"><img alt="A normalized right-half-plane pole has the same magnitude plot as a left-half-plane pole. Its phase rises from minus one hundred eighty degrees to minus ninety degrees and equals minus one hundred thirty-five degrees at the corner." src="_images/bode-block-positive-pole.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 35 </span><span class="caption-text">A RHP pole plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, where <span class="math notranslate nohighlight">\(\omega_c=a\)</span>. The phase convention follows the factor <span class="math notranslate nohighlight">\(a/(s-a)\)</span>.</span><a class="headerlink" href="#fig-ch8-block-positive-pole" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="rhp-zero">
+<h3>RHP zero<a class="headerlink" href="#rhp-zero" title="Link to this heading">#</a></h3>
+<p>A real zero at <span class="math notranslate nohighlight">\(s=a\)</span> lies in the right half-plane. Its normalized factor is</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{s-a}{a},
+\qquad G(i\omega)=-1+ir.\]</div>
+<p>Its magnitude is the same as for the normalized LHP zero:</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|=\sqrt{1+r^2},
+\qquad M_{\mathrm{dB}}(\omega)=10\log_{10}(1+r^2).\]</div>
+<p>For <span class="math notranslate nohighlight">\(r&gt;0\)</span>, the frequency response lies in the second quadrant, giving</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=\pi-\tan^{-1}r
+\quad\text{(radians)}.\]</div>
+<p><strong>Complex-plane view.</strong> The point <span class="math notranslate nohighlight">\(G(i\omega)=-1+ir\)</span> moves straight upward along the line <span class="math notranslate nohighlight">\(\operatorname{Re}G=-1\)</span>. It starts near <span class="math notranslate nohighlight">\((-1,0)\)</span> and passes through <span class="math notranslate nohighlight">\((-1,1)\)</span> at <span class="math notranslate nohighlight">\(r=1\)</span>. The vector from the origin rotates clockwise toward the positive imaginary axis, so its phase decreases from <span class="math notranslate nohighlight">\(180^\circ\)</span>, through <span class="math notranslate nohighlight">\(135^\circ\)</span>, toward <span class="math notranslate nohighlight">\(90^\circ\)</span>. Comparing this motion with the LHP-zero block explains why their phase transitions have opposite directions even though their magnitudes match.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(\omega\ll a\)</span>.</strong> The frequency response approaches <span class="math notranslate nohighlight">\(-1\)</span>, so the magnitude approaches one, or <span class="math notranslate nohighlight">\(0\)</span> dB, and the phase approaches <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(\omega\gg a\)</span>.</strong> The frequency response approaches <span class="math notranslate nohighlight">\(ir\)</span>. The magnitude approaches <span class="math notranslate nohighlight">\(\omega/a\)</span>, the decibel asymptote is <span class="math notranslate nohighlight">\(20\log_{10}(\omega/a)\)</span>, and the phase approaches <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p>
+<p><strong>Sketch.</strong> The magnitude is flat at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(a\)</span> and rises at <span class="math notranslate nohighlight">\(20\)</span> dB per decade above <span class="math notranslate nohighlight">\(a\)</span>, just as for the LHP zero. The phase falls from <span class="math notranslate nohighlight">\(180^\circ\)</span> to <span class="math notranslate nohighlight">\(90^\circ\)</span>, with the transition starting one decade below <span class="math notranslate nohighlight">\(a\)</span> and ending one decade above. At <span class="math notranslate nohighlight">\(\omega=a\)</span>, the exact magnitude is <span class="math notranslate nohighlight">\(3.01\)</span> dB and the phase is <span class="math notranslate nohighlight">\(135^\circ\)</span>.</p>
+<p>An equivalent continuous phase branch runs from <span class="math notranslate nohighlight">\(-180^\circ\)</span> to <span class="math notranslate nohighlight">\(-270^\circ\)</span>; either branch describes the same frequency response. Also, <span class="math notranslate nohighlight">\((s-a)/a=-(1-s/a)\)</span>: using the positive-DC-gain factor <span class="math notranslate nohighlight">\(1-s/a\)</span> instead would require a separate negative gain. A RHP zero does not by itself make a complete transfer function unstable; that question is determined by its poles.</p>
+<figure class="align-center" id="fig-ch8-block-positive-zero">
+<a class="reference internal image-reference" href="_images/bode-block-positive-zero.svg"><img alt="A normalized right-half-plane zero has the same magnitude plot as a left-half-plane zero. Its phase falls from one hundred eighty degrees to ninety degrees and equals one hundred thirty-five degrees at the corner." src="_images/bode-block-positive-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 36 </span><span class="caption-text">A RHP zero plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, where <span class="math notranslate nohighlight">\(\omega_c=a\)</span>. The magnitude matches that of the LHP zero, while the direction of the phase transition is reversed.</span><a class="headerlink" href="#fig-ch8-block-positive-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="second-order-poles">
+<h3>Second-order poles<a class="headerlink" href="#second-order-poles" title="Link to this heading">#</a></h3>
+<p>A pair of poles can be represented by the normalized second-order factor</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}
+=\frac{1}{(s/\omega_n)^2+2\zeta(s/\omega_n)+1}.\]</div>
+<p>Recall that <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> is the natural frequency and <span class="math notranslate nohighlight">\(\zeta\)</span> is the damping ratio. We focus on <span class="math notranslate nohighlight">\(0&lt;\zeta\leq1\)</span>: for <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1\)</span>, the poles are the complex conjugate pair <span class="math notranslate nohighlight">\(s=-\zeta\omega_n\pm i\omega_n\sqrt{1-\zeta^2}\)</span>; for <span class="math notranslate nohighlight">\(\zeta=1\)</span>, they coincide at <span class="math notranslate nohighlight">\(s=-\omega_n\)</span>. For <span class="math notranslate nohighlight">\(\zeta&gt;1\)</span>, the two poles are real and can be sketched separately using the first-order blocks.</p>
+<p>For this block, use <span class="math notranslate nohighlight">\(\omega_c=\omega_n\)</span> as the corner frequency and define <span class="math notranslate nohighlight">\(r=\omega/\omega_n=\omega/\omega_c\)</span>. Substituting <span class="math notranslate nohighlight">\(s=i\omega\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=\frac{1}{1-r^2+2i\zeta r}.\]</div>
+<p>The exact magnitude and phase are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+|G(i\omega)|&amp;=\frac{1}{\sqrt{(1-r^2)^2+4\zeta^2r^2}},\\
+M_{\mathrm{dB}}(\omega)&amp;=-10\log_{10}\!\left[(1-r^2)^2+4\zeta^2r^2\right],\\
+\phi(\omega)&amp;=-\operatorname{atan2}(2\zeta r,\,1-r^2).
+\end{aligned}\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\operatorname{atan2}(y,x)\)</span> gives the angle of <span class="math notranslate nohighlight">\(x+iy\)</span> in radians, accounting for its quadrant. This matters because <span class="math notranslate nohighlight">\(1-r^2\)</span> changes sign at <span class="math notranslate nohighlight">\(r=1\)</span>; using an ordinary inverse tangent of the ratio without checking the quadrant would give the wrong phase above the corner.</p>
+<p><strong>Complex-plane view.</strong> Rationalizing the denominator gives</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)=\frac{1-r^2-2i\zeta r}{(1-r^2)^2+4\zeta^2r^2}.\]</div>
+<p>As <span class="math notranslate nohighlight">\(r\)</span> increases, the point starts near <span class="math notranslate nohighlight">\((1,0)\)</span> and moves through the fourth quadrant. At <span class="math notranslate nohighlight">\(r=1\)</span>, it crosses the negative imaginary axis at <span class="math notranslate nohighlight">\(-i/(2\zeta)\)</span>. For <span class="math notranslate nohighlight">\(r&gt;1\)</span>, it lies in the third quadrant and approaches the origin with its vector pointing increasingly close to the negative real axis. The vector rotates clockwise throughout: the phase decreases from <span class="math notranslate nohighlight">\(0^\circ\)</span>, through <span class="math notranslate nohighlight">\(-90^\circ\)</span>, toward <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(r\ll1\)</span>.</strong> The constant term dominates:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx1,
+\qquad M_{\mathrm{dB}}(\omega)\to0\text{ dB},
+\qquad \phi(\omega)\to0^\circ.\]</div>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(r\gg1\)</span>.</strong> The quadratic term dominates:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx-\frac{1}{r^2},
+\qquad M_{\mathrm{dB}}(\omega)\approx-40\log_{10}r,
+\qquad \phi(\omega)\to-180^\circ.\]</div>
+<p>Thus, two poles contribute twice the high-frequency slope and total phase change of one pole.</p>
+<p><strong>At the corner, <span class="math notranslate nohighlight">\(r=1\)</span>.</strong> The exact values are</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega_n)|=\frac{1}{2\zeta},
+\qquad M_{\mathrm{dB}}(\omega_n)=-20\log_{10}(2\zeta),
+\qquad \phi(\omega_n)=-90^\circ.\]</div>
+<p>Unlike the first-order pole, the magnitude at the corner depends on damping. Small <span class="math notranslate nohighlight">\(\zeta\)</span> produces a pronounced <strong>resonant peak</strong> near <span class="math notranslate nohighlight">\(\omega_n\)</span>, which the straight-line asymptotes miss. A peak occurs when <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1/\sqrt{2}\)</span>, at <span class="math notranslate nohighlight">\(\omega_r=\omega_n\sqrt{1-2\zeta^2}\)</span>. The peak frequency is below the corner frequency and approaches it for small damping. Smaller damping also makes the phase transition sharper.</p>
+<p><strong>Sketch.</strong> Draw a horizontal magnitude line at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(\omega_n\)</span> and a line of slope <span class="math notranslate nohighlight">\(-40\)</span> dB per decade above it. Use the exact corner magnitude to guide a correction near <span class="math notranslate nohighlight">\(\omega_n\)</span>, including a peak when appropriate. For a rough phase sketch, transition from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(-180^\circ\)</span>, starting one decade below the corner and ending one decade above, and pass through <span class="math notranslate nohighlight">\(-90^\circ\)</span> at the corner. This phase line is a guide; the exact transition width depends on <span class="math notranslate nohighlight">\(\zeta\)</span>.</p>
+<figure class="align-center" id="fig-ch8-block-second-order-poles">
+<a class="reference internal image-reference" href="_images/bode-block-second-order-poles.svg"><img alt="Normalized Bode plots for a second-order pole pair at damping ratios 0.1, 0.3, 0.7, and 1. Smaller damping produces a resonant peak and a sharper phase transition. The magnitude asymptote falls at forty decibels per decade above the corner, and phase tends to minus one hundred eighty degrees." src="_images/bode-block-second-order-poles.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Second-order poles plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, with <span class="math notranslate nohighlight">\(\omega_c=\omega_n\)</span>. Solid curves show the effect of damping; dashed curves show the basic sketches.</span><a class="headerlink" href="#fig-ch8-block-second-order-poles" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="second-order-zeros">
+<h3>Second-order zeros<a class="headerlink" href="#second-order-zeros" title="Link to this heading">#</a></h3>
+<p>The corresponding normalized second-order zero factor is the reciprocal of the pole block:</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{s^2+2\zeta\omega_n s+\omega_n^2}{\omega_n^2},
+\qquad G(i\omega)=1-r^2+2i\zeta r,
+\qquad r=\frac{\omega}{\omega_n}.\]</div>
+<p>Again take <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> and <span class="math notranslate nohighlight">\(0&lt;\zeta\leq1\)</span>, with <span class="math notranslate nohighlight">\(\omega_c=\omega_n\)</span>. The zeros have the same locations as the poles in the previous block, so the underdamped case is a pair of complex conjugate zeros in the left half-plane.</p>
+<p>The exact expressions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+|G(i\omega)|&amp;=\sqrt{(1-r^2)^2+4\zeta^2r^2},\\
+M_{\mathrm{dB}}(\omega)&amp;=10\log_{10}\!\left[(1-r^2)^2+4\zeta^2r^2\right],\\
+\phi(\omega)&amp;=\operatorname{atan2}(2\zeta r,\,1-r^2).
+\end{aligned}\end{split}\]</div>
+<p>Taking the reciprocal changes the signs of both the decibel magnitude and the phase. We can therefore obtain these plots by reflecting the second-order-pole plots about their respective <span class="math notranslate nohighlight">\(0\)</span> dB and <span class="math notranslate nohighlight">\(0^\circ\)</span> lines.</p>
+<p><strong>Complex-plane view.</strong> The real part is <span class="math notranslate nohighlight">\(1-r^2\)</span> and the imaginary part is <span class="math notranslate nohighlight">\(2\zeta r\)</span>. As <span class="math notranslate nohighlight">\(r\)</span> increases, the point starts near <span class="math notranslate nohighlight">\((1,0)\)</span> and moves upward and leftward through the first quadrant. At <span class="math notranslate nohighlight">\(r=1\)</span>, it crosses the positive imaginary axis at <span class="math notranslate nohighlight">\(2i\zeta\)</span>. It then enters the second quadrant, with the negative real part eventually dominating. The vector from the origin rotates counterclockwise: the phase increases from <span class="math notranslate nohighlight">\(0^\circ\)</span>, through <span class="math notranslate nohighlight">\(90^\circ\)</span>, toward <span class="math notranslate nohighlight">\(180^\circ\)</span>.</p>
+<p><strong>Low frequencies, <span class="math notranslate nohighlight">\(r\ll1\)</span>.</strong> The constant term dominates:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx1,
+\qquad M_{\mathrm{dB}}(\omega)\to0\text{ dB},
+\qquad \phi(\omega)\to0^\circ.\]</div>
+<p><strong>High frequencies, <span class="math notranslate nohighlight">\(r\gg1\)</span>.</strong> The quadratic term dominates:</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx-r^2,
+\qquad M_{\mathrm{dB}}(\omega)\approx40\log_{10}r,
+\qquad \phi(\omega)\to180^\circ.\]</div>
+<p><strong>At the corner, <span class="math notranslate nohighlight">\(r=1\)</span>.</strong> The exact values are</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega_n)|=2\zeta,
+\qquad M_{\mathrm{dB}}(\omega_n)=20\log_{10}(2\zeta),
+\qquad \phi(\omega_n)=90^\circ.\]</div>
+<p>For small damping, the pole block’s resonant peak becomes a <strong>dip</strong> in the zero block’s magnitude. A minimum occurs at <span class="math notranslate nohighlight">\(\omega_n\sqrt{1-2\zeta^2}\)</span> when <span class="math notranslate nohighlight">\(0&lt;\zeta&lt;1/\sqrt{2}\)</span>. Its magnitude remains nonzero for <span class="math notranslate nohighlight">\(\zeta&gt;0\)</span>; the zeros are off the imaginary axis.</p>
+<p><strong>Sketch.</strong> Draw a horizontal magnitude line at <span class="math notranslate nohighlight">\(0\)</span> dB below <span class="math notranslate nohighlight">\(\omega_n\)</span> and a line of slope <span class="math notranslate nohighlight">\(40\)</span> dB per decade above it. Use the exact corner magnitude to guide the curve near <span class="math notranslate nohighlight">\(\omega_n\)</span>, adding a dip for small damping. Sketch the phase from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(180^\circ\)</span>, starting one decade below the corner and ending one decade above, and pass through <span class="math notranslate nohighlight">\(90^\circ\)</span> at the corner. As with the pole pair, damping controls the actual sharpness of the transition. This zero factor is an ideal building block whose magnitude grows without bound at high frequency.</p>
+<figure class="align-center" id="fig-ch8-block-second-order-zeros">
+<a class="reference internal image-reference" href="_images/bode-block-second-order-zeros.svg"><img alt="Normalized Bode plots for a second-order zero pair at damping ratios 0.1, 0.3, 0.7, and 1. Smaller damping produces a magnitude dip and a sharper phase transition. The magnitude asymptote rises at forty decibels per decade above the corner, and phase tends to one hundred eighty degrees." src="_images/bode-block-second-order-zeros.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Second-order zeros plotted against <span class="math notranslate nohighlight">\(\omega/\omega_c\)</span>, with <span class="math notranslate nohighlight">\(\omega_c=\omega_n\)</span>. Both the decibel magnitude and phase are the negatives of the corresponding pole-pair contributions.</span><a class="headerlink" href="#fig-ch8-block-second-order-zeros" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="building-block-summary">
+<h3>Building-block summary<a class="headerlink" href="#building-block-summary" title="Link to this heading">#</a></h3>
+<p>The table below collects the basic sketch shapes. The shapes are schematic, and frequency increases from left to right in every thumbnail. Magnitude labels are in decibels, and endpoint labels indicate the limits as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span> and <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>. Slopes apply to the slanted segments; horizontal segments have zero slope. The phase sketches use the two-decade transition convention.</p>
+<p>Here <span class="math notranslate nohighlight">\(K&gt;0\)</span>, <span class="math notranslate nohighlight">\(a&gt;0\)</span>, and <span class="math notranslate nohighlight">\(Q(s)=(s/\omega_n)^2+2\zeta(s/\omega_n)+1\)</span>, with <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> and <span class="math notranslate nohighlight">\(0&lt;\zeta\leq1\)</span>. The RHP rows use the same factors and phase branches as above. The second-order magnitude sketches show only the asymptotes; damping-dependent peaks and dips are omitted.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p>Magnitude sketch (dB)</p></th>
+<th class="head"><p>Phase sketch</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Positive gain</strong>, <span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p><img alt="Constant magnitude of 20 log base ten K decibels, with zero slope." src="_images/bode-summary-positive-gain-magnitude.svg" /></p></td>
+<td><p><img alt="Constant phase of zero degrees, with zero slope." src="_images/bode-summary-positive-gain-phase.svg" /></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>LHP pole</strong>, <span class="math notranslate nohighlight">\(a/(s+a)\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then falls at twenty decibels per decade toward minus infinity." src="_images/bode-summary-lhp-pole-magnitude.svg" /></p></td>
+<td><p><img alt="Phase decreases from zero to minus ninety degrees, with transition slope minus forty-five degrees per decade." src="_images/bode-summary-lhp-pole-phase.svg" /></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>LHP zero</strong>, <span class="math notranslate nohighlight">\((s+a)/a\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then rises at twenty decibels per decade toward plus infinity." src="_images/bode-summary-lhp-zero-magnitude.svg" /></p></td>
+<td><p><img alt="Phase increases from zero to ninety degrees, with transition slope forty-five degrees per decade." src="_images/bode-summary-lhp-zero-phase.svg" /></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pure integrator</strong>, <span class="math notranslate nohighlight">\(1/s\)</span></p></td>
+<td><p><img alt="Magnitude falls from plus infinity to minus infinity at twenty decibels per decade." src="_images/bode-summary-integrator-magnitude.svg" /></p></td>
+<td><p><img alt="Constant phase of minus ninety degrees, with zero slope." src="_images/bode-summary-integrator-phase.svg" /></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Pure differentiator</strong>, <span class="math notranslate nohighlight">\(s\)</span></p></td>
+<td><p><img alt="Magnitude rises from minus infinity to plus infinity at twenty decibels per decade." src="_images/bode-summary-differentiator-magnitude.svg" /></p></td>
+<td><p><img alt="Constant phase of ninety degrees, with zero slope." src="_images/bode-summary-differentiator-phase.svg" /></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Negative gain</strong>, <span class="math notranslate nohighlight">\(-K\)</span></p></td>
+<td><p><img alt="Constant magnitude of 20 log base ten K decibels, with zero slope." src="_images/bode-summary-negative-gain-magnitude.svg" /></p></td>
+<td><p><img alt="Constant phase of minus one hundred eighty degrees, with zero slope." src="_images/bode-summary-negative-gain-phase.svg" /></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RHP pole</strong>, <span class="math notranslate nohighlight">\(a/(s-a)\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then falls at twenty decibels per decade toward minus infinity." src="_images/bode-summary-rhp-pole-magnitude.svg" /></p></td>
+<td><p><img alt="Phase increases from minus one hundred eighty to minus ninety degrees, with transition slope forty-five degrees per decade." src="_images/bode-summary-rhp-pole-phase.svg" /></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>RHP zero</strong>, <span class="math notranslate nohighlight">\((s-a)/a\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then rises at twenty decibels per decade toward plus infinity." src="_images/bode-summary-rhp-zero-magnitude.svg" /></p></td>
+<td><p><img alt="Phase decreases from one hundred eighty to ninety degrees, with transition slope minus forty-five degrees per decade." src="_images/bode-summary-rhp-zero-phase.svg" /></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Second-order poles</strong>, <span class="math notranslate nohighlight">\(1/Q(s)\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then falls at forty decibels per decade toward minus infinity." src="_images/bode-summary-second-order-poles-magnitude.svg" /></p></td>
+<td><p><img alt="Phase decreases from zero to minus one hundred eighty degrees, with rough transition slope minus ninety degrees per decade." src="_images/bode-summary-second-order-poles-phase.svg" /></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Second-order zeros</strong>, <span class="math notranslate nohighlight">\(Q(s)\)</span></p></td>
+<td><p><img alt="Magnitude starts at zero decibels, then rises at forty decibels per decade toward plus infinity." src="_images/bode-summary-second-order-zeros-magnitude.svg" /></p></td>
+<td><p><img alt="Phase increases from zero to one hundred eighty degrees, with rough transition slope ninety degrees per decade." src="_images/bode-summary-second-order-zeros-phase.svg" /></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="putting-the-building-blocks-together">
+<h2>Putting the building blocks together<a class="headerlink" href="#putting-the-building-blocks-together" title="Link to this heading">#</a></h2>
+<p>We can now turn the addition rules from the beginning of the chapter into a practical sketching procedure. The goal is to keep track of three things: <strong>where the plots start, how each block changes them, and where they must end</strong>. A sketch that passes these checks is much easier to trust than one assembled by remembering the shape of each block alone.</p>
+<section id="a-sketching-checklist">
+<h3>A sketching checklist<a class="headerlink" href="#a-sketching-checklist" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Factor and normalize the transfer function.</strong> Identify the gain, poles and zeros at the origin, nonzero real poles and zeros, and second-order pairs. Extract constants carefully: for example, <span class="math notranslate nohighlight">\(s+a=a(1+s/a)\)</span>, so normalizing a factor changes the gain outside the product. Keep track of negative signs and right-half-plane roots. Simplify any common numerator and denominator factors before counting the blocks.</p></li>
+<li><p><strong>List the corner frequencies in increasing order.</strong> A real root at <span class="math notranslate nohighlight">\(\pm a\)</span> has corner frequency <span class="math notranslate nohighlight">\(a\)</span>; a second-order pair has corner frequency <span class="math notranslate nohighlight">\(\omega_n\)</span>. Roots at the origin contribute from the start and have no positive corner to list. For the combined plot, use a <strong>common frequency axis</strong>, usually <span class="math notranslate nohighlight">\(\omega\)</span> in rad/s. A value <span class="math notranslate nohighlight">\(r=1\)</span> refers to a different physical frequency for blocks with different corners, so we cannot add their normalized plots at the same <span class="math notranslate nohighlight">\(r\)</span>.</p></li>
+<li><p><strong>Choose a positive starting and ending frequency.</strong> A useful first choice is to start one decade below the lowest nonzero corner and end one decade above the highest. This includes the usual phase-transition intervals. Extend the range if the exact response has not approached its limiting behavior closely enough. Starting two decades below the first corner often makes the initial phase easier to identify. If every pole and zero is at the origin, choose a positive frequency range appropriate to the application; there is no nonzero corner to set the range.</p></li>
+<li><p><strong>Calculate the starting magnitude and phase.</strong> Add the contributions of all blocks at the chosen starting frequency. Use their low-frequency limits for an initial estimate, then evaluate <span class="math notranslate nohighlight">\(G(i\omega_{\mathrm{start}})\)</span> if needed. A positive gain contributes <span class="math notranslate nohighlight">\(20\log_{10}K\)</span> dB and <span class="math notranslate nohighlight">\(0^\circ\)</span>; a negative gain has the same magnitude but contributes a <span class="math notranslate nohighlight">\(180^\circ\)</span> phase offset. Each integrator contributes a <span class="math notranslate nohighlight">\(-20\)</span> dB-per-decade slope and <span class="math notranslate nohighlight">\(-90^\circ\)</span> from the start; each differentiator contributes the opposite. Thus, the plot need not start at <span class="math notranslate nohighlight">\(0\)</span> dB, at <span class="math notranslate nohighlight">\(0^\circ\)</span>, or with a horizontal magnitude line. The starting frequency chooses the visible window; it does not let us choose the starting height arbitrarily.</p></li>
+<li><p><strong>Update the magnitude slope at every corner.</strong> A first-order zero adds <span class="math notranslate nohighlight">\(20\)</span> dB per decade and a first-order pole subtracts <span class="math notranslate nohighlight">\(20\)</span>; a second-order zero pair adds <span class="math notranslate nohighlight">\(40\)</span> and a pole pair subtracts <span class="math notranslate nohighlight">\(40\)</span>. Repeated roots count repeatedly. Right- and left-half-plane roots produce the same magnitude-slope changes. Continue each segment from the height reached by the previous segment, rather than restarting at <span class="math notranslate nohighlight">\(0\)</span> dB.</p></li>
+<li><p><strong>Add the phase contributions at each frequency.</strong> Mark the transition intervals, including those that overlap, and add their vertical values. Use each block’s phase direction and starting phase; magnitude slopes alone do not determine these. Keep a continuous phase branch, allowing the total to pass below <span class="math notranslate nohighlight">\(-180^\circ\)</span> or above <span class="math notranslate nohighlight">\(180^\circ\)</span>. For second-order blocks, use damping to judge whether the phase transition should be sharper than the rough straight-line convention.</p></li>
+<li><p><strong>Check the corners and the high-frequency limits.</strong> First-order magnitude asymptotes miss the exact value by about <span class="math notranslate nohighlight">\(3\)</span> dB at their own corner, while lightly damped second-order blocks can produce much larger peaks or dips. Evaluate a few exact points near important corners. Finally, check the ending magnitude slope and phase against the transfer function’s overall pole and zero counts, signs, and locations, as described below.</p></li>
+</ol>
+</section>
+<section id="checking-the-two-ends-of-the-sketch">
+<h3>Checking the two ends of the sketch<a class="headerlink" href="#checking-the-two-ends-of-the-sketch" title="Link to this heading">#</a></h3>
+<p>At low frequency, normalized nonzero LHP factors approach one. If the remaining low-frequency expression is <span class="math notranslate nohighlight">\(G(i\omega)\approx K_0(i\omega)^q\)</span>, then <span class="math notranslate nohighlight">\(q\)</span> is the number of zeros at the origin minus the number of poles at the origin. The starting magnitude slope is <span class="math notranslate nohighlight">\(20q\)</span> dB per decade, and the limiting phase is <span class="math notranslate nohighlight">\(\angle K_0+90^\circ q\)</span>. Include any signs from RHP factors in <span class="math notranslate nohighlight">\(K_0\)</span>. When <span class="math notranslate nohighlight">\(q\ne0\)</span>, this coefficient is not a finite, nonzero static gain; use the chosen positive starting frequency to find a magnitude value.</p>
+<p>At high frequency, let <span class="math notranslate nohighlight">\(N_z\)</span> and <span class="math notranslate nohighlight">\(N_p\)</span> be the total numbers of finite zeros and poles, <strong>including multiplicity and roots at the origin</strong>. A second-order pair counts as two. The ending magnitude slope must be</p>
+<div class="math notranslate nohighlight">
+\[S_{\mathrm{high}}=20(N_z-N_p)\quad\text{dB per decade}.\]</div>
+<p>For example, three poles and one zero require a final slope of <span class="math notranslate nohighlight">\(-40\)</span> dB per decade. A flat ending slope requires equal numerator and denominator degrees, although its height still depends on the gain.</p>
+<p>The phase check also requires signs and root locations. If all nonzero roots are in the LHP and the normalized overall gain is positive, the continuous phase tends to <span class="math notranslate nohighlight">\(90^\circ(N_z-N_p)\)</span>. A negative gain adds its chosen <span class="math notranslate nohighlight">\(180^\circ\)</span> offset, while RHP roots change the phase contributions even though their magnitude slopes are unchanged. More generally, if the ratio of the leading polynomial coefficients is <span class="math notranslate nohighlight">\(\kappa\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx\kappa(i\omega)^{N_z-N_p},
+\qquad
+\phi_{\mathrm{high}}\equiv\angle\kappa
++90^\circ(N_z-N_p)\pmod{360^\circ}.\]</div>
+<p>This last check determines the angle modulo <span class="math notranslate nohighlight">\(360^\circ\)</span>. Add the individual block phases to determine which continuous branch the sketch follows. For example, an ending phase of <span class="math notranslate nohighlight">\(-270^\circ\)</span> and one of <span class="math notranslate nohighlight">\(90^\circ\)</span> represent the same complex direction, but only one may continue smoothly from the chosen starting phase.</p>
+</section>
+<section id="worked-examples">
+<h3>Worked examples<a class="headerlink" href="#worked-examples" title="Link to this heading">#</a></h3>
+<p>The following figures show the individual <strong>sketched</strong> contributions, their sum, and the exact combined response. All contributions in a figure are evaluated on the same physical frequency axis. Differences between the exact curve and the summed sketch show where the building-block approximations matter.</p>
+<p>Each example also includes magnitude- and phase-slope tables, with frequency decades as columns and building blocks as rows. All column boundaries are in rad/s; the first or last column is shortened when the plotted range ends partway through a decade. Entries are <strong>slopes of the straight-line sketches</strong>, in dB/decade or degrees/decade, rather than magnitude or phase values. Add the block entries vertically to obtain the total slope.</p>
+<p>A slope can change inside a decade. For example, <span class="math notranslate nohighlight">\(0\xrightarrow{2}+20\)</span> means a slope of zero below <span class="math notranslate nohighlight">\(2\)</span> rad/s and <span class="math notranslate nohighlight">\(+20\)</span> above it, within that column. Multiple arrows indicate successive changes at the frequencies written above them. A zero phase slope means a constant phase, which need not be <span class="math notranslate nohighlight">\(0^\circ\)</span>: the integrator’s phase remains <span class="math notranslate nohighlight">\(-90^\circ\)</span>, and the negative gain’s phase remains <span class="math notranslate nohighlight">\(-180^\circ\)</span>. The second-order phase slopes use the rough two-decade transition described earlier.</p>
+<div class="example admonition" id="ch8-example-combined-real-factors">
+<p class="admonition-title">Example: Normalizing the gain and tracking the slopes</p>
+<p>Sketch</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{100(s+2)}{(s+10)(s+100)}
+=0.2\,\frac{1+s/2}{(1+s/10)(1+s/100)}.\]</div>
+<p><strong>Blocks and starting point.</strong> The normalized gain is <span class="math notranslate nohighlight">\(0.2\)</span>, rather than <span class="math notranslate nohighlight">\(100\)</span>. There is an LHP zero at <span class="math notranslate nohighlight">\(-2\)</span> and LHP poles at <span class="math notranslate nohighlight">\(-10\)</span> and <span class="math notranslate nohighlight">\(-100\)</span>, giving corners at <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, and <span class="math notranslate nohighlight">\(100\)</span> rad/s. Choose <span class="math notranslate nohighlight">\(0.02\leq\omega\leq10^4\)</span> rad/s. Well below the first corner, <span class="math notranslate nohighlight">\(G(i\omega)\approx0.2\)</span>, so the magnitude starts near <span class="math notranslate nohighlight">\(20\log_{10}(0.2)=-13.98\)</span> dB, the phase near <span class="math notranslate nohighlight">\(0^\circ\)</span>, and the magnitude slope at zero.</p>
+<p><strong>Magnitude.</strong> Start with zero slope below <span class="math notranslate nohighlight">\(2\)</span> rad/s. The zero adds <span class="math notranslate nohighlight">\(20\)</span> dB per decade at <span class="math notranslate nohighlight">\(2\)</span> rad/s; the poles each subtract <span class="math notranslate nohighlight">\(20\)</span> at <span class="math notranslate nohighlight">\(10\)</span> and <span class="math notranslate nohighlight">\(100\)</span> rad/s. The tables below show each block’s contribution across the plotted decades.</p>
+<p>The magnitude sketch reaches <span class="math notranslate nohighlight">\(-13.98+20\log_{10}(10/2)=0\)</span> dB at <span class="math notranslate nohighlight">\(10\)</span> rad/s, stays at <span class="math notranslate nohighlight">\(0\)</span> dB until <span class="math notranslate nohighlight">\(100\)</span> rad/s, then falls. These are sketch values; the exact curve is rounded near the corners.</p>
+<p><strong>Phase.</strong> The exact phase is</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=\tan^{-1}(\omega/2)
+-\tan^{-1}(\omega/10)-\tan^{-1}(\omega/100).\]</div>
+<p>For the sketch, the zero’s transition spans <span class="math notranslate nohighlight">\(0.2\)</span> to <span class="math notranslate nohighlight">\(20\)</span> rad/s, while the two pole transitions span <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(100\)</span> and <span class="math notranslate nohighlight">\(10\)</span> to <span class="math notranslate nohighlight">\(1000\)</span> rad/s. The intervals overlap, so add their contributions instead of finishing one transition before starting the next. The zero initially raises the phase; the poles eventually bring it down.</p>
+<p><strong>Ending check.</strong> One zero and two poles give a final slope of <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and phase of <span class="math notranslate nohighlight">\(-90^\circ\)</span>. Directly, <span class="math notranslate nohighlight">\(G(i\omega)\approx100/(i\omega)\)</span>, which confirms both limits and the height of the high-frequency asymptote.</p>
+<p><strong>Magnitude slopes (dB/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.02\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(10^4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(0.2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Zero at <span class="math notranslate nohighlight">\(-2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pole at <span class="math notranslate nohighlight">\(-10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-100\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Phase slopes (degrees/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.02\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(10^4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(0.2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Zero at <span class="math notranslate nohighlight">\(-2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.2}+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\xrightarrow{20}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pole at <span class="math notranslate nohighlight">\(-10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-100\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.2}+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{20}-90\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-center" id="fig-ch8-combined-real-factors">
+<a class="reference internal image-reference" href="_images/bode-combined-real-factors.svg"><img alt="Bode construction for a gain, one left-half-plane zero, and two left-half-plane poles. The magnitude sketch has slopes zero, plus twenty, zero, and minus twenty decibels per decade. The phase initially rises and ultimately tends to minus ninety degrees." src="_images/bode-combined-real-factors.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Combining a gain, one zero, and two poles. Thin dotted curves are individual sketches; their sum is dashed orange, and the exact combined response is solid blue.</span><a class="headerlink" href="#fig-ch8-combined-real-factors" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="example admonition" id="ch8-example-combined-integrator">
+<p class="admonition-title">Example: Starting with an integrator</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{100(s+10)}{s(s+100)}
+=10\,\frac{1+s/10}{s(1+s/100)}.\]</div>
+<p><strong>Blocks and starting point.</strong> There is a gain of <span class="math notranslate nohighlight">\(10\)</span>, an integrator, an LHP zero with corner <span class="math notranslate nohighlight">\(10\)</span> rad/s, and an LHP pole with corner <span class="math notranslate nohighlight">\(100\)</span> rad/s. Choose <span class="math notranslate nohighlight">\(0.1\leq\omega\leq10^4\)</span> rad/s. Below the nonzero corners,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx\frac{10}{i\omega}.\]</div>
+<p>At <span class="math notranslate nohighlight">\(\omega_{\mathrm{start}}=0.1\)</span> rad/s, the magnitude is therefore approximately <span class="math notranslate nohighlight">\(100\)</span>, or <span class="math notranslate nohighlight">\(40\)</span> dB, and the phase is approximately <span class="math notranslate nohighlight">\(-90^\circ\)</span>. There is no finite static gain to use as a horizontal starting level.</p>
+<p><strong>Magnitude.</strong> The integrator gives an initial slope of <span class="math notranslate nohighlight">\(-20\)</span> dB per decade. Starting at <span class="math notranslate nohighlight">\(40\)</span> dB at <span class="math notranslate nohighlight">\(0.1\)</span> rad/s, the sketch falls to <span class="math notranslate nohighlight">\(0\)</span> dB at <span class="math notranslate nohighlight">\(10\)</span> rad/s. The zero then changes the total slope to zero. At <span class="math notranslate nohighlight">\(100\)</span> rad/s, the remaining pole restores a slope of <span class="math notranslate nohighlight">\(-20\)</span> dB per decade.</p>
+<p><strong>Phase.</strong> Add the zero and pole transitions to the integrator’s constant <span class="math notranslate nohighlight">\(-90^\circ\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=-90^\circ
++\tan^{-1}(\omega/10)-\tan^{-1}(\omega/100),\]</div>
+<p>where the inverse tangents are expressed in degrees. The phase rises above <span class="math notranslate nohighlight">\(-90^\circ\)</span> over the middle frequencies, then returns toward <span class="math notranslate nohighlight">\(-90^\circ\)</span> as the pole’s contribution catches up.</p>
+<p><strong>Ending check.</strong> Count the pole at the origin: there are two poles and one zero. The final slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, and the final phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>. The approximation <span class="math notranslate nohighlight">\(G(i\omega)\approx100/(i\omega)\)</span> confirms these limits. The starting and ending slopes happen to match, even though the magnitude is flat between the two nonzero corners.</p>
+<p><strong>Magnitude slopes (dB/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(10^4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Integrator <span class="math notranslate nohighlight">\(1/s\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Zero at <span class="math notranslate nohighlight">\(-10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-100\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Phase slopes (degrees/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(10^4\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Integrator <span class="math notranslate nohighlight">\(1/s\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Zero at <span class="math notranslate nohighlight">\(-10\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-100\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-center" id="fig-ch8-combined-integrator">
+<a class="reference internal image-reference" href="_images/bode-combined-integrator.svg"><img alt="Bode construction with an integrator, gain, zero, and pole. The magnitude starts at forty decibels at 0.1 radians per second with a falling slope, becomes flat between ten and one hundred radians per second, then falls again. Phase starts and ends near minus ninety degrees." src="_images/bode-combined-integrator.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">An integrator sets the initial slope and phase. The gain and chosen starting frequency together determine the starting magnitude.</span><a class="headerlink" href="#fig-ch8-combined-integrator" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="example admonition" id="ch8-example-combined-second-order">
+<p class="admonition-title">Example: Including a lightly damped pole pair</p>
+<p>Sketch</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{5(s+20)}{s^2+2s+25}
+=4\,\frac{1+s/20}{(s/5)^2+0.4(s/5)+1}.\]</div>
+<p><strong>Blocks and starting point.</strong> The gain is <span class="math notranslate nohighlight">\(4\)</span>, the second-order pole pair has <span class="math notranslate nohighlight">\(\omega_n=5\)</span> rad/s and <span class="math notranslate nohighlight">\(\zeta=0.2\)</span>, and the LHP zero has corner <span class="math notranslate nohighlight">\(20\)</span> rad/s. Choose <span class="math notranslate nohighlight">\(0.05\leq\omega\leq2000\)</span> rad/s. The low-frequency magnitude is approximately <span class="math notranslate nohighlight">\(20\log_{10}4=12.04\)</span> dB, with phase near <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+<p><strong>Magnitude.</strong> Start horizontally at <span class="math notranslate nohighlight">\(12.04\)</span> dB. At <span class="math notranslate nohighlight">\(5\)</span> rad/s, the pole pair changes the slope to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade. At <span class="math notranslate nohighlight">\(20\)</span> rad/s, the zero changes it to <span class="math notranslate nohighlight">\(-20\)</span>. The sketch reaches <span class="math notranslate nohighlight">\(12.04-40\log_{10}(20/5)=-12.04\)</span> dB at <span class="math notranslate nohighlight">\(20\)</span> rad/s.</p>
+<p><strong>Check near the pole pair.</strong> Because damping is small, the straight-line sketch misses a substantial peak near <span class="math notranslate nohighlight">\(5\)</span> rad/s. At the natural frequency, the pole block contributes magnitude <span class="math notranslate nohighlight">\(1/(2\zeta)=2.5\)</span>, while the zero contributes <span class="math notranslate nohighlight">\(\sqrt{1+(5/20)^2}\)</span>. Thus,</p>
+<div class="math notranslate nohighlight">
+\[|G(5i)|=4(2.5)\sqrt{1+(5/20)^2}\approx10.31,\]</div>
+<p>or approximately <span class="math notranslate nohighlight">\(20.26\)</span> dB. Marking this point gives a much better picture than joining the asymptotes alone. It is a check at <span class="math notranslate nohighlight">\(\omega_n\)</span>, not a calculation of the exact peak location of the combined system.</p>
+<p><strong>Phase.</strong> Add the pole pair’s <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(-180^\circ\)</span> transition to the zero’s <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(90^\circ\)</span> transition. At <span class="math notranslate nohighlight">\(5\)</span> rad/s, their sum is <span class="math notranslate nohighlight">\(-90^\circ+\tan^{-1}(5/20)\approx-75.96^\circ\)</span>. The lightly damped pair makes the exact drop much sharper than the rough phase sketch.</p>
+<p><strong>Ending check.</strong> The pair counts as two poles. With one zero, the final slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and the final phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>. The leading terms give <span class="math notranslate nohighlight">\(G(i\omega)\approx5/(i\omega)\)</span>, consistent with the high-frequency magnitude line.</p>
+<p><strong>Magnitude slopes (dB/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.05\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(2000\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole pair, <span class="math notranslate nohighlight">\(\omega_n=5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{5}-40\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-40\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-40\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-40\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Zero at <span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{20}+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{5}-40\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-40\xrightarrow{20}-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Phase slopes (degrees/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.05\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(2000\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole pair, <span class="math notranslate nohighlight">\(\omega_n=5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.5}-90\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-90\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-90\xrightarrow{50}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Zero at <span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\xrightarrow{200}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.5}-90\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-90\xrightarrow{2}-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{50}+45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+45\xrightarrow{200}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-center" id="fig-ch8-combined-second-order">
+<a class="reference internal image-reference" href="_images/bode-combined-second-order.svg"><img alt="A gain, lightly damped pole pair, and zero combine into a Bode response with a peak near five radians per second. The straight-line magnitude sketch misses the peak. The final magnitude slope is minus twenty decibels per decade and phase tends to minus ninety degrees." src="_images/bode-combined-second-order.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">A second-order pair contributes two poles, while its damping determines the correction near the corner. The exact curve reveals the peak that the basic magnitude sketch misses.</span><a class="headerlink" href="#fig-ch8-combined-second-order" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+<div class="example admonition" id="ch8-example-combined-rhp-zero">
+<p class="admonition-title">Example: A right-half-plane zero and the phase check</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+G(s)&amp;=\frac{-250(s-2)}{(s+5)(s+20)}\\
+&amp;=5\,\frac{1-s/2}{(1+s/5)(1+s/20)}\\
+&amp;=(-5)\,\frac{(s-2)/2}{(1+s/5)(1+s/20)}.
+\end{aligned}\end{split}\]</div>
+<p><strong>Blocks and starting point.</strong> The final form uses the RHP-zero block introduced earlier and a negative gain. Their low-frequency phases are <span class="math notranslate nohighlight">\(180^\circ\)</span> and <span class="math notranslate nohighlight">\(-180^\circ\)</span>, which cancel. Thus, despite the negative gain in this factorization, the complete transfer function starts with magnitude approximately <span class="math notranslate nohighlight">\(5\)</span>, or <span class="math notranslate nohighlight">\(13.98\)</span> dB, and phase approximately <span class="math notranslate nohighlight">\(0^\circ\)</span>. Choose <span class="math notranslate nohighlight">\(0.02\leq\omega\leq2000\)</span> rad/s.</p>
+<p><strong>Magnitude.</strong> The zero at <span class="math notranslate nohighlight">\(+2\)</span> has the same magnitude contribution as a zero at <span class="math notranslate nohighlight">\(-2\)</span>. The two LHP poles have corners <span class="math notranslate nohighlight">\(5\)</span> and <span class="math notranslate nohighlight">\(20\)</span> rad/s. Starting from a flat magnitude, the total slopes are <span class="math notranslate nohighlight">\(20\)</span> dB per decade from <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(5\)</span>, zero from <span class="math notranslate nohighlight">\(5\)</span> to <span class="math notranslate nohighlight">\(20\)</span>, and <span class="math notranslate nohighlight">\(-20\)</span> above <span class="math notranslate nohighlight">\(20\)</span> rad/s. The sketch reaches <span class="math notranslate nohighlight">\(13.98+20\log_{10}(5/2)=21.94\)</span> dB at <span class="math notranslate nohighlight">\(5\)</span> rad/s and remains there until <span class="math notranslate nohighlight">\(20\)</span> rad/s.</p>
+<p><strong>Phase.</strong> The factor <span class="math notranslate nohighlight">\(1-s/2\)</span> has phase <span class="math notranslate nohighlight">\(-\tan^{-1}(\omega/2)\)</span>: equivalently, add the negative gain’s <span class="math notranslate nohighlight">\(-180^\circ\)</span> to the RHP-zero block’s <span class="math notranslate nohighlight">\(180^\circ-\tan^{-1}(\omega/2)\)</span>. Including the two poles gives</p>
+<div class="math notranslate nohighlight">
+\[\phi(\omega)=-\tan^{-1}(\omega/2)
+-\tan^{-1}(\omega/5)-\tan^{-1}(\omega/20).\]</div>
+<p>All three phase transitions decrease the total. The phase therefore tends to <span class="math notranslate nohighlight">\(-270^\circ\)</span>, rather than the <span class="math notranslate nohighlight">\(-90^\circ\)</span> that an LHP zero with these two poles would produce. Their magnitude plots would be identical.</p>
+<p><strong>Ending check.</strong> One zero and two poles still require a final magnitude slope of <span class="math notranslate nohighlight">\(-20\)</span> dB per decade. However, the leading terms now give <span class="math notranslate nohighlight">\(G(i\omega)\approx-250/(i\omega)\)</span>, whose angle is <span class="math notranslate nohighlight">\(90^\circ\)</span> modulo <span class="math notranslate nohighlight">\(360^\circ\)</span>. This agrees with the continuous phase ending at <span class="math notranslate nohighlight">\(-270^\circ\)</span>. Pole and zero counts check the magnitude slope; their signs and locations are essential for checking the phase branch.</p>
+<p><strong>Magnitude slopes (dB/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.02\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(2000\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(-5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>RHP zero <span class="math notranslate nohighlight">\((s-2)/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(+20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pole at <span class="math notranslate nohighlight">\(-5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{5}-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{20}-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}+20\xrightarrow{5}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{20}-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-20\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Phase slopes (degrees/decade)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Building block</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.02\)</span>–<span class="math notranslate nohighlight">\(0.1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(0.1\)</span>–<span class="math notranslate nohighlight">\(1\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(10\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10\)</span>–<span class="math notranslate nohighlight">\(100\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(100\)</span>–<span class="math notranslate nohighlight">\(10^3\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(10^3\)</span>–<span class="math notranslate nohighlight">\(2000\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Gain <span class="math notranslate nohighlight">\(-5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>RHP zero <span class="math notranslate nohighlight">\((s-2)/2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.2}-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{20}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pole at <span class="math notranslate nohighlight">\(-5\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.5}-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{50}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pole at <span class="math notranslate nohighlight">\(-20\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{2}-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{200}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\xrightarrow{0.2}-45\xrightarrow{0.5}-90\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-90\xrightarrow{2}-135\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-135\xrightarrow{20}-90\xrightarrow{50}-45\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-45\xrightarrow{200}0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure class="align-center" id="fig-ch8-combined-rhp-zero">
+<a class="reference internal image-reference" href="_images/bode-combined-rhp-zero.svg"><img alt="A right-half-plane zero, negative gain, and two left-half-plane poles have low-frequency phase zero but high-frequency continuous phase minus two hundred seventy degrees. The magnitude slopes are the same as for a corresponding left-half-plane zero." src="_images/bode-combined-rhp-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">A RHP zero changes the phase direction without changing its magnitude contribution. Adding the block phases continuously avoids an incorrect high-frequency phase check.</span><a class="headerlink" href="#fig-ch8-combined-rhp-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch8-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 15 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>Why do we use decibels for the magnitude plot and a logarithmic frequency axis? When we combine building blocks, which addition rules are exact and which parts of the sketch are approximations?</p></li>
+<li><p>Normalize <span class="math notranslate nohighlight">\(G(s)=50(s+4)/[(s+2)(s+20)]\)</span>. What is the overall gain, and what are the corner frequencies? What low-frequency magnitude and phase should the sketch approach?</p></li>
+<li><p>How would you choose a starting and ending frequency for a system with corners at <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, and <span class="math notranslate nohighlight">\(100\)</span> rad/s? Does choosing the starting frequency also let you choose the starting magnitude?</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(G(s)=10/s\)</span>, find the magnitude in decibels and phase at <span class="math notranslate nohighlight">\(\omega=0.1\)</span> rad/s. What are the magnitude slope and phase slope? Why is there no corner at a positive frequency?</p></li>
+<li><p>For an LHP pole with corner <span class="math notranslate nohighlight">\(a\)</span>, over which interval do we sketch the phase transition? What is its slope in degrees per decade? How do these answers change for an LHP zero?</p></li>
+<li><p>The blocks <span class="math notranslate nohighlight">\(a/(s+a)\)</span> and <span class="math notranslate nohighlight">\(a/(s-a)\)</span> have the same magnitude at every positive frequency. Do they have the same phase? State the low- and high-frequency phase limits using the conventions in this chapter.</p></li>
+<li><p>For the normalized second-order pole block with <span class="math notranslate nohighlight">\(\zeta=0.1\)</span>, what are its magnitude and phase at <span class="math notranslate nohighlight">\(\omega=\omega_n\)</span>? What is its high-frequency magnitude slope? Why does the basic magnitude sketch need a correction near the corner?</p></li>
+<li><p>A transfer function has four poles and one zero, counting multiplicity and roots at the origin. What final magnitude slope must its Bode plot have? What additional information is needed to check the final phase and its continuous branch?</p></li>
+<li><p>For the LHP-pole block <span class="math notranslate nohighlight">\(G(i\omega)=1/(1+ir)\)</span>, where is the point in the complex plane at <span class="math notranslate nohighlight">\(r=1\)</span>? As <span class="math notranslate nohighlight">\(r\)</span> increases, which way does the vector from the origin rotate, and what phase does it approach?</p></li>
+<li><p>Can we evaluate <span class="math notranslate nohighlight">\(G(i\omega)\)</span> and sketch Bode plots for a system with a RHP pole? Do those plots guarantee that a sinusoidal input produces an attracting sinusoidal steady-state response?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong>Decibels turn magnitude products into sums; the logarithmic axis displays frequency ratios and makes power-law asymptotes straight.</strong> Adding block magnitudes in decibels and adding their phases are exact operations, with angles understood modulo <span class="math notranslate nohighlight">\(360^\circ\)</span>. Approximating each block by magnitude asymptotes and straight-line phase transitions introduces the sketching error.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(G(s)=5(1+s/4)/[(1+s/2)(1+s/20)]\)</span>.</strong> The gain is <span class="math notranslate nohighlight">\(5\)</span>, and the corners are <span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(4\)</span>, and <span class="math notranslate nohighlight">\(20\)</span> rad/s. The low-frequency magnitude tends to <span class="math notranslate nohighlight">\(20\log_{10}5\approx13.98\)</span> dB and the phase to <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></li>
+<li><p><strong>A reasonable first range is <span class="math notranslate nohighlight">\(0.2\)</span> to <span class="math notranslate nohighlight">\(1000\)</span> rad/s.</strong> Starting at <span class="math notranslate nohighlight">\(0.02\)</span> rad/s instead gives more room to see the low-frequency limit. The transfer function fixes the starting magnitude and phase; changing the range only changes which part of the curves is visible.</p></li>
+<li><p><strong>The magnitude is <span class="math notranslate nohighlight">\(100\)</span>, or <span class="math notranslate nohighlight">\(40\)</span> dB, and the phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</strong> The magnitude slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, while the phase slope is zero because the phase is constant. The pole is at the origin, which lies infinitely far to the left on a logarithmic frequency axis.</p></li>
+<li><p><strong>The transition spans <span class="math notranslate nohighlight">\(a/10\)</span> to <span class="math notranslate nohighlight">\(10a\)</span>, with slope <span class="math notranslate nohighlight">\(-45^\circ\)</span> per decade for the pole.</strong> It connects <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>. The LHP zero uses the same interval but slope <span class="math notranslate nohighlight">\(+45^\circ\)</span> per decade, connecting <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(90^\circ\)</span>.</p></li>
+<li><p><strong>Their phase limits differ.</strong> The LHP pole goes from <span class="math notranslate nohighlight">\(0^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>; the RHP pole <span class="math notranslate nohighlight">\(a/(s-a)\)</span> goes from <span class="math notranslate nohighlight">\(-180^\circ\)</span> to <span class="math notranslate nohighlight">\(-90^\circ\)</span>. These limits depend on the sign in the chosen normalized factor, so keep any extracted negative gain when comparing representations.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(|G(i\omega_n)|=1/(2\zeta)=5\)</span>, or approximately <span class="math notranslate nohighlight">\(13.98\)</span> dB, and the phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</strong> The final magnitude slope is <span class="math notranslate nohighlight">\(-40\)</span> dB per decade because the block contains two poles. Small damping produces a resonant peak near the corner that the two straight magnitude asymptotes omit; the peak is not exactly at <span class="math notranslate nohighlight">\(\omega_n\)</span> for positive damping.</p></li>
+<li><p><strong>The final magnitude slope is <span class="math notranslate nohighlight">\(20(1-4)=-60\)</span> dB per decade.</strong> Check the gain’s sign and whether the roots lie in the LHP or RHP, then add the block phases continuously. If all nonzero roots are in the LHP and the normalized gain is positive, the continuous phase tends to <span class="math notranslate nohighlight">\(-270^\circ\)</span>. The leading-coefficient check determines the limiting angle only modulo <span class="math notranslate nohighlight">\(360^\circ\)</span>.</p></li>
+<li><p><strong>At <span class="math notranslate nohighlight">\(r=1\)</span>, <span class="math notranslate nohighlight">\(G(i\omega)=(1-i)/2\)</span>, so the point is <span class="math notranslate nohighlight">\((1/2,-1/2)\)</span> and its phase is <span class="math notranslate nohighlight">\(-45^\circ\)</span>.</strong> The vector rotates clockwise as <span class="math notranslate nohighlight">\(r\)</span> increases, with its phase approaching <span class="math notranslate nohighlight">\(-90^\circ\)</span>. Although the point approaches the origin, its limiting direction determines the limiting phase; the angle at the origin itself is undefined.</p></li>
+<li><p><strong>Yes, wherever <span class="math notranslate nohighlight">\(G(i\omega)\)</span> is finite, but an attracting sinusoidal steady state is not guaranteed.</strong> A RHP pole allows growing natural-response terms. The algebraic frequency response describes a sinusoidal particular response, while the complete response can grow instead of approaching it.</p></li>
+</ol>
+</div>
+</section>
+<section id="problems">
+<h2>Problems<a class="headerlink" href="#problems" title="Link to this heading">#</a></h2>
+<section id="complex-plane-sketches-of-building-blocks">
+<h3>Complex-plane sketches of building blocks<a class="headerlink" href="#complex-plane-sketches-of-building-blocks" title="Link to this heading">#</a></h3>
+<div class="problem admonition" id="ch8-problem-building-block-paths">
+<p class="admonition-title">Problem 1: Paths of the individual building blocks</p>
+<p>Sketch the path of <span class="math notranslate nohighlight">\(G(i\omega)\)</span> for each of the <strong>ten individual building blocks</strong> in the building-block summary. Use <span class="math notranslate nohighlight">\(K=2\)</span>, <span class="math notranslate nohighlight">\(a=3\)</span> rad/s, and, for the second-order blocks, <span class="math notranslate nohighlight">\(\omega_n=5\)</span> rad/s and <span class="math notranslate nohighlight">\(\zeta=0.2\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Plot <span class="math notranslate nohighlight">\(\operatorname{Re}G(i\omega)\)</span> horizontally and <span class="math notranslate nohighlight">\(\operatorname{Im}G(i\omega)\)</span> vertically. These axes describe the value of the frequency response, rather than pole and zero locations in the <span class="math notranslate nohighlight">\(s\)</span>-plane. Include only positive <span class="math notranslate nohighlight">\(\omega\)</span>.</p></li>
+<li><p>For each block with a nonzero corner, calculate points at <span class="math notranslate nohighlight">\(r=0.1\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, and <span class="math notranslate nohighlight">\(10\)</span>, where <span class="math notranslate nohighlight">\(r=\omega/\omega_c\)</span>. Label the corresponding frequencies and identify the limits as <span class="math notranslate nohighlight">\(\omega\to0^+\)</span> and <span class="math notranslate nohighlight">\(\omega\to\infty\)</span>.</p></li>
+<li><p>For the integrator and differentiator, use <span class="math notranslate nohighlight">\(\omega=0.1\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, and <span class="math notranslate nohighlight">\(10\)</span> rad/s instead. For the constant gains, explain why all frequency values give the same point.</p></li>
+<li><p>For blocks whose points move, connect them with a smooth schematic path and add arrows for increasing <span class="math notranslate nohighlight">\(\omega\)</span>. If a path approaches the origin or becomes unbounded, indicate its limiting direction. Draw vectors from the origin to selected points and explain how their rotation, or absence of rotation, verifies the block’s phase behavior.</p></li>
+</ol>
+</div>
+</section>
+<section id="bode-plot-practice">
+<h3>Bode plot practice<a class="headerlink" href="#bode-plot-practice" title="Link to this heading">#</a></h3>
+<p>For <strong>every transfer function</strong> in the problems below, complete the following steps before answering its additional questions. Take frequencies in rad/s. Use the building-block sketches to construct the Bode plots of the complete transfer function.</p>
+<ol class="arabic simple">
+<li><p>Write the transfer function in normalized building-block form. Identify its gain, poles, zeros, and nonzero corner frequencies. For a second-order block, identify <span class="math notranslate nohighlight">\(\omega_n\)</span> and <span class="math notranslate nohighlight">\(\zeta\)</span>.</p></li>
+<li><p>Choose a positive frequency range. Determine the starting magnitude and phase, then make tables of each block’s contribution to the magnitude and phase slopes, including the total slopes.</p></li>
+<li><p>Sketch the Bode magnitude and continuous phase plots by hand. Mark the corners and check the final magnitude slope and phase. Where appropriate, indicate a damping-dependent peak or dip and calculate a representative exact value near it.</p></li>
+</ol>
+<div class="problem admonition" id="ch8-problem-first-order-paths">
+<p class="admonition-title">Problem 2: First-order factors and a sign change</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G_1(s)=\frac{12}{s+3},
+\qquad
+G_2(s)=\frac{2(s+3)}{s+12},
+\qquad
+G_3(s)=\frac{-12}{s+3}.
+\]</div>
+<ol class="arabic simple">
+<li><p>For <span class="math notranslate nohighlight">\(G_1\)</span>, calculate the exact magnitude and phase at <span class="math notranslate nohighlight">\(\omega=3\)</span> rad/s and compare them with the low-frequency limits and the values on your sketches.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(G_2\)</span>, compare its low- and high-frequency gains. Use the order of the zero and pole corners to explain the phase increase and subsequent return toward <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></li>
+<li><p>Compare <span class="math notranslate nohighlight">\(G_1\)</span> and <span class="math notranslate nohighlight">\(G_3\)</span>. Describe how multiplication by <span class="math notranslate nohighlight">\(-1\)</span> changes the magnitude and continuous phase plots. Use a phase branch starting at <span class="math notranslate nohighlight">\(-180^\circ\)</span> for <span class="math notranslate nohighlight">\(G_3\)</span>.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-zero-between-poles">
+<p class="admonition-title">Problem 3: A zero between two poles</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=\frac{40(s+5)}{(s+1)(s+20)}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Explain why the normalized gain differs from the coefficient <span class="math notranslate nohighlight">\(40\)</span> in the unnormalized expression.</p></li>
+<li><p>Identify the frequency intervals over which the magnitude sketch is flat, falling, or rising. Account for the overlapping phase transitions.</p></li>
+<li><p>Calculate the exact magnitude and phase at <span class="math notranslate nohighlight">\(\omega=1\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, and <span class="math notranslate nohighlight">\(20\)</span> rad/s. Mark these values on the Bode plots and compare them with the straight-line sketches.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-origin-paths">
+<p class="admonition-title">Problem 4: An integrator and a differentiating factor</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G_1(s)=\frac{30}{s(s+6)},
+\qquad
+G_2(s)=\frac{3s}{s+6}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Start both Bode plots at <span class="math notranslate nohighlight">\(\omega=0.06\)</span> rad/s. Calculate the starting magnitude and phase estimates and explain why neither plot starts with a horizontal magnitude asymptote.</p></li>
+<li><p>Explain why the origin is absent from the logarithmic frequency axis even though the pole or zero there affects the entire sketch.</p></li>
+<li><p>For each transfer function, find the low- and high-frequency limits of the magnitude and phase. Calculate their exact values at <span class="math notranslate nohighlight">\(\omega=6\)</span> rad/s and compare them with your sketches.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-repeated-factors">
+<p class="admonition-title">Problem 5: Repeated poles and zeros</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=\frac{8(s+4)^2}{(s+1)(s+16)^2}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Treat the repeated zero and repeated pole as repeated first-order blocks. What are their magnitude-slope changes and phase-transition slopes?</p></li>
+<li><p>Count all poles and zeros with multiplicity and use the count to check the high-frequency behavior.</p></li>
+<li><p>Calculate the exact phase at <span class="math notranslate nohighlight">\(\omega=1\)</span>, <span class="math notranslate nohighlight">\(4\)</span>, and <span class="math notranslate nohighlight">\(16\)</span> rad/s and mark these values on the phase plot. Does the phase change in only one direction throughout the frequency range? If needed, evaluate additional frequencies between the corners to check the shape of your phase sketch.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-damped-pole-pair">
+<p class="admonition-title">Problem 6: Damping and a second-order pole pair</p>
+<p>Consider the family</p>
+<div class="math notranslate nohighlight">
+\[
+G_\zeta(s)=\frac{100}{s^2+20\zeta s+100},
+\qquad \zeta\in\{0.2,\,0.8,\,1\}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Sketch the three Bode responses on common axes. Which asymptotes and phase limits are shared, and which features depend on damping?</p></li>
+<li><p>Calculate the exact magnitude and phase at <span class="math notranslate nohighlight">\(\omega=10\)</span> rad/s for each damping ratio and mark these values on the Bode plots. Which value is independent of damping?</p></li>
+<li><p>Which responses have a resonant peak above the low-frequency magnitude? For those that do, calculate its frequency and explain why it differs from the corner frequency.</p></li>
+<li><p>Compare the Bode plots near the corner. How does smaller damping change the maximum magnitude and the sharpness of the phase transition?</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-second-order-zeros">
+<p class="admonition-title">Problem 7: A second-order zero pair</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=\frac{s^2+2s+25}{(s+1)(s+20)}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Identify the natural frequency and damping ratio of the zero pair. Sketch its magnitude dip as a correction to the combined straight-line asymptotes.</p></li>
+<li><p>Find the low- and high-frequency gains. Explain why the final magnitude slope is zero without requiring the two endpoint magnitudes to be equal.</p></li>
+<li><p>Calculate the exact magnitude and phase at <span class="math notranslate nohighlight">\(\omega=1\)</span>, <span class="math notranslate nohighlight">\(5\)</span>, and <span class="math notranslate nohighlight">\(20\)</span> rad/s. Mark these values on the Bode plots and use them to refine the sketches near the corners.</p></li>
+<li><p>Does the magnitude minimum of the complete transfer function necessarily occur at the minimum of its isolated zero block? Explain how the other factors affect the combined response.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-rhp-zero-comparison">
+<p class="admonition-title">Problem 8: Moving a zero into the right half-plane</p>
+<p>Compare</p>
+<div class="math notranslate nohighlight">
+\[
+G_L(s)=\frac{6(s+2)}{(s+4)(s+12)},
+\qquad
+G_R(s)=\frac{-6(s-2)}{(s+4)(s+12)}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Show that the two transfer functions have the same low-frequency gain and the same magnitude at every frequency.</p></li>
+<li><p>Use normalized factors, including any necessary negative gain, to determine their continuous phase curves starting near <span class="math notranslate nohighlight">\(0^\circ\)</span>. Compare the limiting phases and explain why pole and zero counts alone do not distinguish them.</p></li>
+<li><p>Calculate the exact phase of each transfer function at <span class="math notranslate nohighlight">\(\omega=2\)</span>, <span class="math notranslate nohighlight">\(4\)</span>, and <span class="math notranslate nohighlight">\(12\)</span> rad/s and mark the results on their phase plots. Explain how the phase curves differ despite their identical magnitude curves.</p></li>
+<li><p>Does moving the zero into the RHP make either system BIBO unstable? Justify your answer using the pole locations.</p></li>
+</ol>
+</div>
+<div class="problem admonition" id="ch8-problem-rhp-pole-path">
+<p class="admonition-title">Problem 9: A right-half-plane pole</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[
+G(s)=\frac{4}{(s-2)(s+8)}.
+\]</div>
+<ol class="arabic simple">
+<li><p>Normalize the transfer function using the RHP-pole convention in this chapter. Check the gain’s sign and the starting phase carefully; use a continuous phase branch starting at <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p></li>
+<li><p>Determine whether the phase changes monotonically, and check its high-frequency limit against the leading terms of the transfer function.</p></li>
+<li><p>Calculate the exact magnitude and phase at <span class="math notranslate nohighlight">\(\omega=2\)</span> and <span class="math notranslate nohighlight">\(8\)</span> rad/s. Mark these values on the Bode plots and compare them with your sketches.</p></li>
+<li><p>Is the system BIBO stable? Explain what its Bode plot tells us about a sinusoidal particular response, and why the complete response need not approach it.</p></li>
+</ol>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="07-frequency-response.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Frequency response</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="09-system-identification.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">System identification</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-building-blocks">Combining building blocks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitudes-add-when-expressed-in-decibels">Magnitudes add when expressed in decibels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phases-add">Phases add</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-the-overall-sketch">Build the overall sketch</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sketching-from-asymptotic-behavior">Sketching from asymptotic behavior</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#individual-building-blocks">Individual building blocks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-positive-gain">Constant positive gain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lhp-pole">LHP pole</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lhp-zero">LHP zero</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-integrator">Pure integrator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-differentiator">Pure differentiator</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#negative-gain">Negative gain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rhp-pole">RHP pole</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rhp-zero">RHP zero</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-poles">Second-order poles</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-zeros">Second-order zeros</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#building-block-summary">Building-block summary</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-the-building-blocks-together">Putting the building blocks together</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-sketching-checklist">A sketching checklist</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-the-two-ends-of-the-sketch">Checking the two ends of the sketch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-examples">Worked examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems">Problems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-plane-sketches-of-building-blocks">Complex-plane sketches of building blocks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bode-plot-practice">Bode plot practice</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

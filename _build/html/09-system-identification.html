@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>System identification &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '09-system-identification';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="State-space representation" href="10-state-space.html" />
+    <link rel="prev" title="Bode plot sketching" href="08-bode-plot-sketching.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction to Linear Systems for Aerospace Engineers
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">System identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-state-space.html">State-space representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers/issues/new?title=Issue%20on%20page%20%2F09-system-identification.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/09-system-identification.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>System identification</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inferring-a-transfer-function-from-a-bode-plot">Inferring a transfer function from a Bode plot</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="system-identification">
+<h1>System identification<a class="headerlink" href="#system-identification" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before starting this chapter, make sure you have a solid understanding of <a class="reference internal" href="08-bode-plot-sketching.html"><span class="std std-doc">Bode plots</span></a>, particularly how gains, poles, and zeros contribute to the magnitude and phase plots. Here we will work backward from those plots to infer a transfer function, which will be challenging without a firm grasp of the sketching rules.</p>
+</div>
+<p>In many real-world engineering problems, the parameters needed to describe a system are unknown or known only approximately. An aircraft’s lift and drag coefficients may need to be determined experimentally, a vehicle’s mass may change with its payload, or the friction and damping parameters of a mechanism may be difficult to calculate. Even when we know the form of the governing equations, we often need to perform experiments and collect data to estimate the values that belong in those equations. <strong>System identification</strong> is the process of using measured system behavior to estimate a model and its parameters.</p>
+<p>These estimates rely on physical principles that tell us how we expect the measurements to behave. For example, Newton’s laws relate applied forces to motion, while spring and damping models describe how forces depend on displacement and velocity. Such relationships provide a model structure: they describe how the unknown parameters affect the response. Experimental measurements then help us determine parameter values that make the model agree with the observed behavior.</p>
+<p>In this chapter, we use what we know about the frequency response of LTI systems to guide that estimation. For a stable LTI system, a sinusoidal input produces a sinusoidal steady-state output at the same frequency. By measuring the output-to-input amplitude ratio and the phase shift after transients have decayed, we can estimate <span class="math notranslate nohighlight">\(G(i\omega)\)</span> at the input frequency. Repeating this experiment over a range of frequencies lets us construct a <strong>Bode plot from experimental data</strong>. We then use its gain, slopes, corner frequencies, and phase transitions to infer a candidate transfer function and estimate its parameters. Instead of starting with a transfer function and predicting the response, we start with the measured response and work toward a transfer function, checking the resulting model against additional measurements.</p>
+<section id="inferring-a-transfer-function-from-a-bode-plot">
+<h2>Inferring a transfer function from a Bode plot<a class="headerlink" href="#inferring-a-transfer-function-from-a-bode-plot" title="Link to this heading">#</a></h2>
+<p>There is no additional theory to develop in this section. The task depends on your familiarity with the Bode plot sketching rules: we now apply those rules in reverse. We will work through three examples, reading each plot from left to right and identifying the features that help us choose a transfer function.</p>
+<p>Begin with the starting magnitude, magnitude slope, and phase. Then look for changes in slope and the corresponding phase transitions. A downward magnitude-slope change suggests a pole, while an upward change suggests a zero. The phase helps determine whether that root belongs in the LHP or RHP, once we account for the gain’s sign and the other blocks already identified. For example, the LHP pole contributes a phase decrease, whereas the RHP-pole block used in Chapter 8 contributes an increase. A magnitude plot alone cannot distinguish them.</p>
+<p>The plots below are idealized so that the features are easy to read. The dashed lines show the asymptotic magnitude and rough phase sketches used to interpret the smooth response curves. Our goal is a simple transfer function that agrees with <strong>both</strong> plots. After identifying its blocks, use a magnitude value to determine the gain, then check the complete model against the remaining features.</p>
+<!-- Adapted from module_02.pdf, PDF page 79 (slide 83). -->
+<div class="example admonition" id="ch9-example-pole-zero">
+<p class="admonition-title">Example 1: A pole followed by a zero</p>
+<p>Consider the magnitude and phase curves in <a class="reference internal" href="#fig-ch9-sysid-pole-zero"><span class="std std-numref">Fig. 43</span></a>.</p>
+<figure class="align-center" id="fig-ch9-sysid-pole-zero">
+<a class="reference internal image-reference" href="_images/sysid-pole-zero.svg"><img alt="Bode response starting near one hundred decibels and zero degrees. Magnitude changes from flat to minus twenty decibels per decade at 0.01 radians per second, then becomes flat near forty decibels above ten radians per second. Phase decreases near the first corner and increases near the second." src="_images/sysid-pole-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">An idealized response with corners at <span class="math notranslate nohighlight">\(0.01\)</span> and <span class="math notranslate nohighlight">\(10\)</span> rad/s. Read the starting values and the changes in magnitude slope and phase together.</span><a class="headerlink" href="#fig-ch9-sysid-pole-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low frequencies</p></td>
+<td><p>The magnitude is flat near <span class="math notranslate nohighlight">\(100\)</span> dB and the phase is near <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>A finite positive low-frequency gain, with no net integrator or differentiator contribution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(0.01\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, accompanied by a phase decrease.</p></td>
+<td><p>An LHP pole at <span class="math notranslate nohighlight">\(s=-0.01\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Between the corners</p></td>
+<td><p>The magnitude falls at approximately <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, and the phase approaches <span class="math notranslate nohighlight">\(-90^\circ\)</span> before the next transition becomes important.</p></td>
+<td><p>The pole dominates this part of the response.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(10\)</span> rad/s</p></td>
+<td><p>The magnitude slope increases by <span class="math notranslate nohighlight">\(20\)</span> dB per decade, becoming flat, while the phase rises.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-10\)</span>. A RHP zero would contribute a phase decrease instead.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The magnitude approaches <span class="math notranslate nohighlight">\(40\)</span> dB and the phase returns toward <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>One pole and one zero give equal numerator and denominator degrees, consistent with a flat final magnitude.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Build the model.</strong> The corner locations suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+10}{s+0.01},\]</div>
+<p>with <span class="math notranslate nohighlight">\(K&gt;0\)</span> to give the observed low-frequency phase. To find <span class="math notranslate nohighlight">\(K\)</span>, convert the starting magnitude from decibels to a linear ratio:</p>
+<div class="math notranslate nohighlight">
+\[100=20\log_{10}|G(0)|
+\quad\Longrightarrow\quad |G(0)|=10^5.\]</div>
+<p>For frequencies well below <span class="math notranslate nohighlight">\(0.01\)</span> rad/s, the model gives <span class="math notranslate nohighlight">\(G(i\omega)\approx K(10/0.01)=1000K\)</span>. Therefore <span class="math notranslate nohighlight">\(1000K=10^5\)</span>, so <span class="math notranslate nohighlight">\(K=100\)</span>. The identified transfer function, in unnormalized and normalized forms, is</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=100\frac{s+10}{s+0.01}
+=10^5\frac{1+s/10}{1+s/0.01}.}\]</div>
+<p>The coefficient <span class="math notranslate nohighlight">\(100\)</span> in the unnormalized form is different from the normalized gain <span class="math notranslate nohighlight">\(10^5\)</span>. Extracting the constants from the pole and zero factors accounts for that difference.</p>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx100\)</span>, giving <span class="math notranslate nohighlight">\(20\log_{10}100=40\)</span> dB and phase <span class="math notranslate nohighlight">\(0^\circ\)</span>. Both match the right-hand end of the plot.</p>
+</div>
+<!-- Adapted from module_02.pdf, PDF page 80 (slide 84). -->
+<div class="example admonition" id="ch9-example-integrator-pole-zero">
+<p class="admonition-title">Example 2: An integrator changes the starting behavior</p>
+<p>Now consider <a class="reference internal" href="#fig-ch9-sysid-integrator-pole-zero"><span class="std std-numref">Fig. 44</span></a>. The nonzero corners resemble those in the first example, but the starting slope and phase are different.</p>
+<figure class="align-center" id="fig-ch9-sysid-integrator-pole-zero">
+<a class="reference internal image-reference" href="_images/sysid-integrator-pole-zero.svg"><img alt="Bode response starting at about one hundred eighty decibels at one ten-thousandth radian per second, with phase near minus ninety degrees. Magnitude initially falls at twenty decibels per decade, steepens to forty at 0.01 radians per second, and returns to twenty above ten. Phase falls toward minus one hundred eighty degrees and then returns toward minus ninety." src="_images/sysid-integrator-pole-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">The initial magnitude slope and phase reveal a pole at the origin before either nonzero corner is reached.</span><a class="headerlink" href="#fig-ch9-sysid-integrator-pole-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Left edge, <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span> rad/s</p></td>
+<td><p>The magnitude is approximately <span class="math notranslate nohighlight">\(180\)</span> dB, is already falling at <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, and the phase is near <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>An integrator and a positive gain. The <span class="math notranslate nohighlight">\(180\)</span> dB value is measured at a specified positive frequency, rather than being a finite static gain.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(0.01\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(-20\)</span> to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, and the phase decreases further.</p></td>
+<td><p>An additional LHP pole at <span class="math notranslate nohighlight">\(s=-0.01\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Between the corners</p></td>
+<td><p>The slope is approximately <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, and the phase approaches <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p></td>
+<td><p>Two pole contributions are active: the integrator and the nonzero pole.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(10\)</span> rad/s</p></td>
+<td><p>The slope increases from <span class="math notranslate nohighlight">\(-40\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, accompanied by a phase increase.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-10\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The magnitude keeps falling at <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and the phase returns toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>Two poles and one zero, consistent with one net pole at high frequency.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Build the model.</strong> These features suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+10}{s(s+0.01)},
+\qquad K&gt;0.\]</div>
+<p>There is a pole at the origin, so we cannot use <span class="math notranslate nohighlight">\(G(0)\)</span> to find a finite starting level. Instead, use the magnitude at <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span> rad/s. Since this frequency is well below <span class="math notranslate nohighlight">\(0.01\)</span> rad/s,</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|\approx\frac{10K}{0.01\omega}
+=\frac{1000K}{\omega}.\]</div>
+<p>At <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span>, this becomes <span class="math notranslate nohighlight">\(10^7K\)</span>. Reading approximately <span class="math notranslate nohighlight">\(180\)</span> dB from the plot gives</p>
+<div class="math notranslate nohighlight">
+\[10^7K\approx10^{180/20}=10^9,
+\qquad K\approx100.\]</div>
+<p>Thus, the inferred model is</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=100\frac{s+10}{s(s+0.01)}
+=10^5\frac{1+s/10}{s(1+s/0.01)}.}\]</div>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx100/(i\omega)\)</span>. Its magnitude slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and its phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>, matching the plot. The starting phase is also consistent: the normalized nonzero factors approach one, leaving the integrator’s <span class="math notranslate nohighlight">\(-90^\circ\)</span> contribution.</p>
+<p>The integrator makes this model non-BIBO-stable. As discussed in Chapter 7, its algebraic frequency response still describes a sinusoidal particular response, although the complete response need not approach that sinusoid.</p>
+</div>
+<!-- Adapted from module_02.pdf, PDF page 81 (slide 85). -->
+<div class="example admonition" id="ch9-example-two-poles-zero">
+<p class="admonition-title">Example 3: Two poles followed by a zero</p>
+<p>The response in <a class="reference internal" href="#fig-ch9-sysid-two-poles-zero"><span class="std std-numref">Fig. 45</span></a> has three nonzero corners. Follow the <strong>change</strong> in slope at each one, rather than interpreting the total slope as a new block’s contribution.</p>
+<figure class="align-center" id="fig-ch9-sysid-two-poles-zero">
+<a class="reference internal image-reference" href="_images/sysid-two-poles-zero.svg"><img alt="Bode response starting near twenty decibels and zero degrees. Corners at two and two hundred radians per second change the magnitude slope to minus twenty and then minus forty decibels per decade. A corner at five thousand changes it back to minus twenty. Phase decreases across the two pole transitions, then rises toward minus ninety degrees." src="_images/sysid-two-poles-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Two downward slope changes and one upward change suggest two poles and a zero. The phase transitions determine their LHP or RHP interpretation.</span><a class="headerlink" href="#fig-ch9-sysid-two-poles-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low frequencies</p></td>
+<td><p>The magnitude is flat near <span class="math notranslate nohighlight">\(20\)</span> dB and the phase is near <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>A finite positive low-frequency gain of approximately <span class="math notranslate nohighlight">\(10\)</span>, with no net origin contribution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(2\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, while the phase decreases.</p></td>
+<td><p>An LHP pole at <span class="math notranslate nohighlight">\(s=-2\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Near <span class="math notranslate nohighlight">\(200\)</span> rad/s</p></td>
+<td><p>The slope changes from <span class="math notranslate nohighlight">\(-20\)</span> to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, with another phase decrease.</p></td>
+<td><p>A second LHP pole at <span class="math notranslate nohighlight">\(s=-200\)</span>. Its added slope is <span class="math notranslate nohighlight">\(-20\)</span>, not <span class="math notranslate nohighlight">\(-40\)</span> dB per decade.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(5000\)</span> rad/s</p></td>
+<td><p>The slope increases from <span class="math notranslate nohighlight">\(-40\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, while the phase is recovering toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-5000\)</span>. Its phase contribution is positive, even though the total phase remains negative.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The final slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and the phase tends toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>Two poles and one zero, consistent with the three identified corners.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The phase transitions overlap: the second pole’s transition spans approximately <span class="math notranslate nohighlight">\(20\)</span> to <span class="math notranslate nohighlight">\(2000\)</span> rad/s, while the zero’s spans <span class="math notranslate nohighlight">\(500\)</span> to <span class="math notranslate nohighlight">\(50{,}000\)</span> rad/s. Thus, the combined phase need not turn upward exactly at the zero’s corner. Look for its positive contribution within the overall trend, and check the sum of the proposed block phases.</p>
+<p><strong>Build the model.</strong> The corner frequencies and phase directions suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+5000}{(s+2)(s+200)},
+\qquad K&gt;0.\]</div>
+<p>The starting magnitude gives <span class="math notranslate nohighlight">\(|G(0)|\approx10^{20/20}=10\)</span>. At frequencies well below <span class="math notranslate nohighlight">\(2\)</span> rad/s,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx K\frac{5000}{2(200)}=12.5K.\]</div>
+<p>Therefore <span class="math notranslate nohighlight">\(12.5K\approx10\)</span>, giving <span class="math notranslate nohighlight">\(K\approx0.8\)</span>. In unnormalized and normalized forms,</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=0.8\frac{s+5000}{(s+2)(s+200)}
+=10\frac{1+s/5000}{(1+s/2)(1+s/200)}.}\]</div>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx0.8/(i\omega)\)</span>, giving the observed <span class="math notranslate nohighlight">\(-20\)</span> dB-per-decade slope and <span class="math notranslate nohighlight">\(-90^\circ\)</span> phase limit. Adding the two LHP-pole phase changes and the LHP-zero phase change gives <span class="math notranslate nohighlight">\(-90^\circ-90^\circ+90^\circ=-90^\circ\)</span>, so the root locations agree with the phase as well as the magnitude.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="08-bode-plot-sketching.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bode plot sketching</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10-state-space.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">State-space representation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inferring-a-transfer-function-from-a-bode-plot">Inferring a transfer function from a Bode plot</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Logarithm rules &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=5bd72393" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'a05-logarithm-rules';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Laplace Transform Reference" href="a04-laplace-transforms.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction to Linear Systems for Aerospace Engineers
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-state-space.html">State-space representation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Logarithm rules</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers/issues/new?title=Issue%20on%20page%20%2Fa05-logarithm-rules.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/a05-logarithm-rules.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Logarithm rules</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-common-bases">Definition and common bases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#product-quotient-and-power-rules">Product, quotient, and power rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-the-base">Changing the base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-frequency-axes-and-decades">Logarithmic frequency axes and decades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitude-ratios-in-decibels">Magnitude ratios in decibels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-transfer-function-factors-add-in-a-bode-magnitude-plot">Why transfer-function factors add in a Bode magnitude plot</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="logarithm-rules">
+<span id="logarithm-rules-reference"></span><h1>Logarithm rules<a class="headerlink" href="#logarithm-rules" title="Link to this heading">#</a></h1>
+<p>Logarithms turn multiplication into addition and powers into scale factors. These properties are central to Bode plots: they let us combine the magnitude contributions of individual transfer-function factors by adding or subtracting curves. This appendix reviews the identities and conventions used in the <a class="reference internal" href="08-bode-plot-sketching.html"><span class="std std-doc">Bode plot sketching chapter</span></a>.</p>
+<section id="definition-and-common-bases">
+<h2>Definition and common bases<a class="headerlink" href="#definition-and-common-bases" title="Link to this heading">#</a></h2>
+<p>A logarithm answers the question: to what power must a base be raised to obtain a given number? For a base <span class="math notranslate nohighlight">\(b&gt;0\)</span>, <span class="math notranslate nohighlight">\(b\neq1\)</span>, and an argument <span class="math notranslate nohighlight">\(x&gt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\log_b x=y
+\quad\Longleftrightarrow\quad
+b^y=x.\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(\log_{10}1000=3\)</span> because <span class="math notranslate nohighlight">\(10^3=1000\)</span>. The <strong>common logarithm</strong> has base ten, written <span class="math notranslate nohighlight">\(\log_{10}x\)</span>, while the <strong>natural logarithm</strong> has base <span class="math notranslate nohighlight">\(e\)</span>, written <span class="math notranslate nohighlight">\(\ln x\)</span>. In Bode magnitude plots, we use base ten.</p>
+<p>The basic inverse relationships are</p>
+<div class="math notranslate nohighlight">
+\[b^{\log_b x}=x,
+\qquad \log_b(b^y)=y.\]</div>
+<p>In particular, <span class="math notranslate nohighlight">\(\log_b1=0\)</span> and <span class="math notranslate nohighlight">\(\log_bb=1\)</span>. These are real-logarithm identities: zero and negative numbers do not have a real logarithm. Complex logarithms require additional conventions and are outside the scope of this appendix.</p>
+</section>
+<section id="product-quotient-and-power-rules">
+<h2>Product, quotient, and power rules<a class="headerlink" href="#product-quotient-and-power-rules" title="Link to this heading">#</a></h2>
+<p>For <span class="math notranslate nohighlight">\(x,y&gt;0\)</span> and a real exponent <span class="math notranslate nohighlight">\(p\)</span>, the following rules hold:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Rule</p></th>
+<th class="head text-left"><p>Identity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Product</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\log_b(xy)=\log_bx+\log_by\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Quotient</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\log_b(x/y)=\log_bx-\log_by\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Power</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\log_b(x^p)=p\log_bx\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Reciprocal</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\log_b(1/x)=-\log_bx\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Square root</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\log_b\sqrt{x}=\tfrac12\log_bx\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The product rule follows directly from exponent laws. If <span class="math notranslate nohighlight">\(x=b^u\)</span> and <span class="math notranslate nohighlight">\(y=b^v\)</span>, then <span class="math notranslate nohighlight">\(xy=b^{u+v}\)</span>, so <span class="math notranslate nohighlight">\(\log_b(xy)=u+v\)</span>. The quotient and power rules follow in the same way.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: Expanding a logarithm</p>
+<p>For <span class="math notranslate nohighlight">\(x,y&gt;0\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\log_{10}\left(\frac{1000x^2}{y}\right)
+&amp;=\log_{10}1000+\log_{10}(x^2)-\log_{10}y\\
+&amp;=3+2\log_{10}x-\log_{10}y.
+\end{aligned}\end{split}\]</div>
+<p>Conversely, these steps can be reversed to combine a sum or difference of logarithms into one logarithm.</p>
+</div>
+<p>There is <strong>no corresponding rule for the logarithm of a sum</strong>. In general,</p>
+<div class="math notranslate nohighlight">
+\[\log_b(x+y)\neq\log_bx+\log_by.\]</div>
+<p>For example, <span class="math notranslate nohighlight">\(\log_{10}(1+1)=\log_{10}2\neq0\)</span>, whereas <span class="math notranslate nohighlight">\(\log_{10}1+\log_{10}1=0\)</span>. We must also distinguish <span class="math notranslate nohighlight">\(\log_b(x^p)=p\log_bx\)</span> from <span class="math notranslate nohighlight">\((\log_bx)^p\)</span>: the latter raises the logarithm itself to a power.</p>
+</section>
+<section id="changing-the-base">
+<h2>Changing the base<a class="headerlink" href="#changing-the-base" title="Link to this heading">#</a></h2>
+<p>For any valid logarithm bases <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\log_bx=\frac{\log_cx}{\log_cb}.\]</div>
+<p>In particular,</p>
+<div class="math notranslate nohighlight">
+\[\log_{10}x=\frac{\ln x}{\ln10}.\]</div>
+<p>This is useful when a calculation provides natural logarithms but the desired result uses base ten. Always check the base specified by a formula or software function.</p>
+</section>
+<section id="logarithmic-frequency-axes-and-decades">
+<h2>Logarithmic frequency axes and decades<a class="headerlink" href="#logarithmic-frequency-axes-and-decades" title="Link to this heading">#</a></h2>
+<p>On a logarithmic axis, equal distances represent equal <strong>ratios</strong>, rather than equal differences. Frequencies <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(10\)</span>, <span class="math notranslate nohighlight">\(100\)</span>, and <span class="math notranslate nohighlight">\(1000\)</span> rad/s are equally spaced on a base-ten logarithmic axis because their base-ten logarithms are <span class="math notranslate nohighlight">\(0\)</span>, <span class="math notranslate nohighlight">\(1\)</span>, <span class="math notranslate nohighlight">\(2\)</span>, and <span class="math notranslate nohighlight">\(3\)</span>.</p>
+<p>A factor-of-ten increase in frequency is called a <strong>decade</strong>. Both <span class="math notranslate nohighlight">\(1\)</span> to <span class="math notranslate nohighlight">\(10\)</span> rad/s and <span class="math notranslate nohighlight">\(20\)</span> to <span class="math notranslate nohighlight">\(200\)</span> rad/s span one decade. More generally, the number of decades between two positive frequencies is</p>
+<div class="math notranslate nohighlight">
+\[\log_{10}\left(\frac{\omega_2}{\omega_1}\right).\]</div>
+<p>The ratio is dimensionless, and both frequencies must be expressed in the same units. A logarithmic frequency axis cannot include <span class="math notranslate nohighlight">\(\omega=0\)</span>; low-frequency behavior is described by approaching zero from positive frequencies.</p>
+</section>
+<section id="magnitude-ratios-in-decibels">
+<h2>Magnitude ratios in decibels<a class="headerlink" href="#magnitude-ratios-in-decibels" title="Link to this heading">#</a></h2>
+<p>For a positive, dimensionless <strong>amplitude ratio</strong> <span class="math notranslate nohighlight">\(M\)</span>, its value in decibels is</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}=20\log_{10}M.\]</div>
+<p>To recover the amplitude ratio from its decibel value, use</p>
+<div class="math notranslate nohighlight">
+\[M=10^{M_{\mathrm{dB}}/20}.\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Amplitude ratio <span class="math notranslate nohighlight">\(M\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(20\log_{10}M\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(0.1\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(-20\)</span> dB</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(0.5\)</span></p></td>
+<td class="text-left"><p>Approximately <span class="math notranslate nohighlight">\(-6.02\)</span> dB</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span> dB</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td class="text-left"><p>Approximately <span class="math notranslate nohighlight">\(6.02\)</span> dB</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(10\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(20\)</span> dB</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A negative decibel value means an amplitude ratio below one; it does not mean a negative amplitude. As <span class="math notranslate nohighlight">\(M\to0^+\)</span>, the decibel value tends to <span class="math notranslate nohighlight">\(-\infty\)</span>. This is a limit, since <span class="math notranslate nohighlight">\(\log_{10}0\)</span> is undefined.</p>
+<p>Decibels describe ratios. If a frequency-response magnitude has units, such as m/N, its decibel value requires a reference magnitude with the same units: <span class="math notranslate nohighlight">\(20\log_{10}(M/M_{\mathrm{ref}})\)</span>. For a dimensionless displacement-to-displacement transfer function, <span class="math notranslate nohighlight">\(M=|G(i\omega)|\)</span> is already a ratio. The factor <span class="math notranslate nohighlight">\(20\)</span> applies to amplitude ratios; power ratios use <span class="math notranslate nohighlight">\(10\log_{10}\)</span> instead.</p>
+</section>
+<section id="why-transfer-function-factors-add-in-a-bode-magnitude-plot">
+<h2>Why transfer-function factors add in a Bode magnitude plot<a class="headerlink" href="#why-transfer-function-factors-add-in-a-bode-magnitude-plot" title="Link to this heading">#</a></h2>
+<p>Consider the dimensionless transfer function</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{1+s/\omega_z}
+{(1+s/\omega_1)(1+s/\omega_2)},\]</div>
+<p>where <span class="math notranslate nohighlight">\(K\neq0\)</span> is real and the three frequency parameters are positive. Its magnitude is a product and quotient of positive factors. Applying the logarithm rules gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+20\log_{10}|G(i\omega)|
+={}&amp;20\log_{10}|K|\\
+&amp;+20\log_{10}|1+i\omega/\omega_z|\\
+&amp;-20\log_{10}|1+i\omega/\omega_1|\\
+&amp;-20\log_{10}|1+i\omega/\omega_2|.
+\end{aligned}\end{split}\]</div>
+<p>The gain and numerator-factor contributions add, while denominator-factor contributions subtract. This logarithmic identity is <strong>exact</strong>; approximations enter when we replace each factor’s magnitude curve with a simpler sketch. A negative <span class="math notranslate nohighlight">\(K\)</span> contributes the same magnitude as <span class="math notranslate nohighlight">\(|K|\)</span>; its sign is accounted for separately in the phase plot.</p>
+<p>The power rule also explains slopes measured in dB per decade. If <span class="math notranslate nohighlight">\(M=(\omega/\omega_{\mathrm{ref}})^n\)</span>, then</p>
+<div class="math notranslate nohighlight">
+\[M_{\mathrm{dB}}=20n\log_{10}\left(\frac{\omega}{\omega_{\mathrm{ref}}}\right).\]</div>
+<p>Increasing <span class="math notranslate nohighlight">\(\omega\)</span> by a factor of ten increases the logarithm by one, so the magnitude changes by <span class="math notranslate nohighlight">\(20n\)</span> dB. This gives a straight line with slope <span class="math notranslate nohighlight">\(20n\)</span> dB per decade on a Bode magnitude plot.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="a04-laplace-transforms.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Laplace Transform Reference</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definition-and-common-bases">Definition and common bases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#product-quotient-and-power-rules">Product, quotient, and power rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-the-base">Changing the base</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithmic-frequency-axes-and-decades">Logarithmic frequency axes and decades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnitude-ratios-in-decibels">Magnitude ratios in decibels</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-transfer-function-factors-add-in-a-bode-magnitude-plot">Why transfer-function factors add in a Bode magnitude plot</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

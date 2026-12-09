@@ -10,8 +10,11 @@ chapters:
 - file: 04-transfer-function
 - file: 05-system-properties
 - file: 06-modeling
-- file: 09-frequency-response
-- file: 07-state-space
-- file: 08-modal-decomposition
+- file: 07-frequency-response
+- file: 08-bode-plot-sketching
+- file: 09-system-identification
+- file: 10-state-space
+- file: 11-modal-decomposition
 - file: a03-complex-numbers
 - file: a04-laplace-transforms
+- file: a05-logarithm-rules
