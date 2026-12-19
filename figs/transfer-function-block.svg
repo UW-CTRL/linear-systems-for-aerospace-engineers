@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-labelledby="title desc">
+  <title id="title">Transfer-function input–output block diagram</title>
+  <desc id="desc">The input transform U(s) enters a block labeled G(s), the transfer function. The output transform X(s) = G(s)U(s) leaves the block. The relation assumes zero initial state.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <!-- An opaque background keeps the diagram readable in either book theme. -->
+  <rect width="900" height="230" rx="12" fill="#f8fafc"/>
+  <g stroke="#1d4ed8" stroke-width="3" fill="none">
+    <path d="M 50 120 H 330" marker-end="url(#arrow)"/>
+    <path d="M 550 120 H 850" marker-end="url(#arrow)"/>
+    <rect x="330" y="55" width="220" height="130" rx="8" fill="#dbeafe"/>
+  </g>
+  <g fill="#1e3a5f" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic">
+    <text x="190" y="95" font-size="30">U(s)</text>
+    <text x="440" y="120" font-size="38">G(s)</text>
+    <text x="700" y="95" font-size="28">X(s) = G(s)U(s)</text>
+  </g>
+  <g fill="#334155" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20">
+    <text x="190" y="160">Input transform</text>
+    <text x="440" y="156">Transfer function</text>
+    <text x="700" y="160">Output transform</text>
+  </g>
+</svg>
