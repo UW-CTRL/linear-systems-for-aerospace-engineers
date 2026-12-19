@@ -1,0 +1,1084 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Modal decomposition &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea486ef3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '11-modal-decomposition';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Complex Numbers" href="a03-complex-numbers.html" />
+    <link rel="prev" title="Multiple degrees of freedom systems" href="10-multiple-degrees-of-freedom-systems.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/book-logo-light.png" class="logo__image only-light" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>
+    <script>document.write(`<img src="_static/book-logo-dark.png" class="logo__image only-dark" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: LTI Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Frequency Response</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Coupled Systems</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html">Multiple degrees of freedom systems</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Modal decomposition</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a06-linear-algebra.html">Linear algebra refresher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/11-modal-decomposition.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Modal decomposition</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-change-of-coordinates-eigendecomposition">A change of coordinates: Eigendecomposition</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#express-the-dynamics-in-the-eigenvector-basis">Express the dynamics in the eigenvector basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-for-the-response-and-transform-back">Solve for the response and transform back</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#application-to-an-undamped-mechanical-system">Application to an undamped mechanical system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-block-structure-to-simplify-the-eigenvalue-problem">Use the block structure to simplify the eigenvalue problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#combine-conjugate-contributions-to-obtain-real-motion">Combine conjugate contributions to obtain real motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-approach">Practical approach</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-interpretation-of-the-modal-response">Physical interpretation of the modal response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="modal-decomposition">
+<h1>Modal decomposition<a class="headerlink" href="#modal-decomposition" title="Link to this heading">#</a></h1>
+<p>In the previous chapter, we represented MDOF systems using vectors and matrices and derived their time responses in state-space form. Here we use <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> for the displacement coordinates and <span class="math notranslate nohighlight">\(\mathbf{q}(t)=[\mathbf{x}(t)^T,\dot{\mathbf{x}}(t)^T]^T\)</span> for the full state, containing both positions and velocities. When the input is zero, the state dynamics and their solution are</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}=A\mathbf{q},
+\qquad
+\mathbf{q}(t)=e^{At}\mathbf{q}(0).\]</div>
+<p>This expression gives the complete initial-state response. To interpret that response physically, we want to understand which parts of the system move together, which frequencies appear, and how the initial displacement and velocity determine the resulting motion. <strong>Modal decomposition</strong> addresses these questions by expressing the response as a combination of simpler, characteristic patterns of motion called <strong>modes</strong>. The eigenvectors describe how the state variables participate in these patterns, while the eigenvalues determine their time dependence. When <span class="math notranslate nohighlight">\(A\)</span> has a complete set of independent eigenvectors, a change of coordinates based on those vectors separates the coupled dynamics into independent equations.</p>
+<p>We begin directly with the state-space dynamics and a specified initial state. By expressing the state in an eigenvector basis, we will see how the initial condition determines the contribution of each mode and how those contributions combine to produce the full response.</p>
+<section id="a-change-of-coordinates-eigendecomposition">
+<h2>A change of coordinates: Eigendecomposition<a class="headerlink" href="#a-change-of-coordinates-eigendecomposition" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="a06-linear-algebra.html"><span class="std std-doc">linear algebra refresher</span></a> reviews bases, eigendecomposition, and matrix exponential properties used in the derivation below.</p>
+<p>Consider the LTI system with no applied input,</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}=A\mathbf{q},
+\qquad
+\mathbf{q}(0)=\mathbf{q}_0,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{q}\in\mathbb{R}^{N}\)</span> and <span class="math notranslate nohighlight">\(A\in\mathbb{R}^{N\times N}\)</span>. Here <span class="math notranslate nohighlight">\(N\)</span> is the number of state variables; for the augmented position-and-velocity state introduced above, <span class="math notranslate nohighlight">\(N=2n\)</span>. We already know that <span class="math notranslate nohighlight">\(\mathbf{q}(t)=e^{At}\mathbf{q}_0\)</span>, but the matrix exponential does not immediately reveal how the individual modes contribute to this motion. Can a change of coordinates make that structure easier to see?</p>
+<p>Assume that <span class="math notranslate nohighlight">\(A\)</span> has <span class="math notranslate nohighlight">\(N\)</span> linearly independent eigenvectors <span class="math notranslate nohighlight">\(\mathbf{v}_1,\ldots,\mathbf{v}_N\)</span>, with corresponding eigenvalues <span class="math notranslate nohighlight">\(\lambda_1,\ldots,\lambda_N\)</span>. We can then write its <strong>eigendecomposition</strong> as</p>
+<div class="math notranslate nohighlight">
+\[A=VDV^{-1},
+\qquad
+V=\begin{bmatrix}\mathbf{v}_1&amp;\cdots&amp;\mathbf{v}_N\end{bmatrix},
+\qquad
+D=\operatorname{diag}(\lambda_1,\ldots,\lambda_N).\]</div>
+<p>The columns of <span class="math notranslate nohighlight">\(V\)</span> form a basis for the state. Although <span class="math notranslate nohighlight">\(A\)</span> is real, its eigenvalues and eigenvectors may be complex. The assumption of independent eigenvectors is essential: it makes <span class="math notranslate nohighlight">\(V\)</span> invertible and allows us to use this basis to separate the dynamics.</p>
+<section id="express-the-dynamics-in-the-eigenvector-basis">
+<h3>Express the dynamics in the eigenvector basis<a class="headerlink" href="#express-the-dynamics-in-the-eigenvector-basis" title="Link to this heading">#</a></h3>
+<p>Define a new coordinate vector</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{z}=V^{-1}\mathbf{q},
+\qquad
+\mathbf{q}=V\mathbf{z}.\]</div>
+<p>The entries of <span class="math notranslate nohighlight">\(\mathbf{z}\)</span> describe how much of each eigenvector is needed to reconstruct the state. Because <span class="math notranslate nohighlight">\(V\)</span> is constant, differentiating this change of coordinates gives</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{z}}
+=V^{-1}\dot{\mathbf{q}}
+=V^{-1}A\mathbf{q}
+=V^{-1}(VDV^{-1})V\mathbf{z}
+=D\mathbf{z}, \quad \Rightarrow \quad \dot{\mathbf{z}} = D\mathbf{z}\]</div>
+<p>This final expression reveals the benefit of using the eigenvector basis. The vector <span class="math notranslate nohighlight">\(\mathbf{z}\)</span> contains the coordinates of the state in this basis. Because <span class="math notranslate nohighlight">\(D\)</span> is diagonal, each coordinate satisfies <span class="math notranslate nohighlight">\(\dot{z}_i=\lambda_i z_i\)</span>: its rate of change depends only on its own value and the corresponding eigenvalue. The transformed equations are therefore <strong>decoupled</strong>, so we can solve them independently. In the original coordinates, <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A\mathbf{q}\)</span>, off-diagonal entries of <span class="math notranslate nohighlight">\(A\)</span> can make the rate of change of one state variable depend on other state variables. The change of basis removes this coupling from the equations while describing the same underlying motion.</p>
+<p>Wait…are we solving the same problem still?
+Yes we are. We are simplying applying a clever change of variables. When replacing <span class="math notranslate nohighlight">\(A = VDV^{-1}\)</span>, we are essentially performing three operations. Reading the original dynamics from right to left,</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}
+=\underbrace{V}_{\text{(transform back to original basis)}}
+\underbrace{D}_{\text{(apply dynamics in eigenbasis)}}
+\underbrace{V^{-1}\mathbf{q}}_{\text{(express state in eigenbasis})}.\]</div>
+<p>This change of coordinates describes the same system in a different basis. Its advantage is that <span class="math notranslate nohighlight">\(D\)</span> is diagonal: the transformed equations are independent scalar equations,</p>
+<div class="math notranslate nohighlight">
+\[\dot{z}_i=\lambda_i z_i,
+\qquad i=1,\ldots,N.\]</div>
+<p>We have replaced one coupled system with <span class="math notranslate nohighlight">\(N\)</span> equations whose solutions we already know.
+Thus all we need to do is solve these <span class="math notranslate nohighlight">\(N\)</span> decoupled equations in the eigenbasis frame (very easy to do), and then convert it back to the original basis.</p>
+</section>
+<section id="solve-for-the-response-and-transform-back">
+<h3>Solve for the response and transform back<a class="headerlink" href="#solve-for-the-response-and-transform-back" title="Link to this heading">#</a></h3>
+<p>First express the initial state in the eigenvector basis (usually <span class="math notranslate nohighlight">\(\mathbf{q}_0\)</span> is known):</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{z}(0)=V^{-1}\mathbf{q}_0
+=\begin{bmatrix}\alpha_1&amp;\cdots&amp;\alpha_N\end{bmatrix}^{T}.\]</div>
+<p>Each coordinate then evolves according to its own eigenvalue,</p>
+<div class="math notranslate nohighlight">
+\[z_i(t)=\alpha_i e^{\lambda_i t},
+\qquad
+\mathbf{z}(t)=e^{Dt}\mathbf{z}(0),\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[e^{Dt}=\operatorname{diag}\!\left(e^{\lambda_1t},\ldots,e^{\lambda_Nt}\right).\]</div>
+<p>Finally, transform back to the original coordinates:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{q}(t)
+&amp;=V\mathbf{z}(t)\\
+&amp;=Ve^{Dt}V^{-1}\mathbf{q}_0\\
+&amp;=\sum_{i=1}^{N}\alpha_i e^{\lambda_i t}\mathbf{v}_i.
+\end{aligned}\end{split}\]</div>
+<p>The full response is a <strong>linear combination of eigenvectors</strong>, with time-dependent coefficients <span class="math notranslate nohighlight">\(\alpha_i e^{\lambda_i t}\)</span>. Each contribution <span class="math notranslate nohighlight">\(\alpha_i e^{\lambda_i t}\mathbf{v}_i\)</span> is a mode of the response. The eigenvector describes the relative participation of the state variables, the eigenvalue determines how that contribution evolves, and the coefficient <span class="math notranslate nohighlight">\(\alpha_i\)</span> is determined by the initial state. If <span class="math notranslate nohighlight">\(\alpha_i=0\)</span>, that mode is absent from this initial-state response.</p>
+<p>The interpretation of the eigenvalues remains the same as in the previous chapter: their real parts determine growth or decay, while their imaginary parts determine oscillation. For real <span class="math notranslate nohighlight">\(A\)</span> and a real initial state, complex modes occur in conjugate pairs whose contributions combine to give a real-valued response.</p>
+<p>We have now obtained the initial-state response of <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A\mathbf{q}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{q}(0)=\mathbf{q}_0\)</span>, for a diagonalizable matrix <span class="math notranslate nohighlight">\(A\)</span>. For mechanical systems, Newton’s second law typically gives second-order equations in the <span class="math notranslate nohighlight">\(n\)</span> displacement coordinates <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>. Converting these equations to first-order form introduces the augmented state <span class="math notranslate nohighlight">\(\mathbf{q}=[\mathbf{x}^T,\dot{\mathbf{x}}^T]^T\)</span>, so <span class="math notranslate nohighlight">\(A\)</span> is a <span class="math notranslate nohighlight">\(2n\times2n\)</span> matrix. We therefore solve an eigenvalue problem with twice as many variables as the displacement vector we ultimately want to determine.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: A two-state initial-value problem</p>
+<p>Find the response of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\dot{\mathbf{q}}=A\mathbf{q},
+\qquad
+A=\begin{bmatrix}-3&amp;1\\-2&amp;0\end{bmatrix},
+\qquad
+\mathbf{q}(0)=\begin{bmatrix}3\\4\end{bmatrix},\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{q}=[q_1,q_2]^T\)</span>. In scalar form, the equations are <span class="math notranslate nohighlight">\(\dot q_1=-3q_1+q_2\)</span> and <span class="math notranslate nohighlight">\(\dot q_2=-2q_1\)</span>, so the two state variables are coupled.</p>
+<ol class="arabic">
+<li><p><strong>Find the eigenvalues and eigenvectors.</strong> The characteristic equation is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\det(\lambda I-A)
+=\det\begin{bmatrix}\lambda+3&amp;-1\\2&amp;\lambda\end{bmatrix}
+=\lambda^2+3\lambda+2
+=(\lambda+1)(\lambda+2)=0.\end{split}\]</div>
+<p>The eigenvalues and a corresponding choice of eigenvectors are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\lambda_1=-1,\quad\mathbf{v}_1=\begin{bmatrix}1\\2\end{bmatrix},
+\qquad
+\lambda_2=-2,\quad\mathbf{v}_2=\begin{bmatrix}1\\1\end{bmatrix}.\end{split}\]</div>
+</li>
+<li><p><strong>Express the initial state in the eigenvector basis.</strong> Form</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}V=\begin{bmatrix}1&amp;1\\2&amp;1\end{bmatrix},
+\qquad
+D=\begin{bmatrix}-1&amp;0\\0&amp;-2\end{bmatrix},
+\qquad
+V^{-1}=\begin{bmatrix}-1&amp;1\\2&amp;-1\end{bmatrix}.\end{split}\]</div>
+<p>With <span class="math notranslate nohighlight">\(\mathbf{z}=V^{-1}\mathbf{q}\)</span>, the initial modal coordinates are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{z}(0)=V^{-1}\mathbf{q}_0
+=\begin{bmatrix}-1&amp;1\\2&amp;-1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}
+=\begin{bmatrix}1\\2\end{bmatrix}.\end{split}\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(\alpha_1=1\)</span> and <span class="math notranslate nohighlight">\(\alpha_2=2\)</span>: the initial state is <span class="math notranslate nohighlight">\(\mathbf{q}_0=\mathbf{v}_1+2\mathbf{v}_2\)</span>.</p>
+</li>
+<li><p><strong>Solve the decoupled equations.</strong> In the eigenvector basis, <span class="math notranslate nohighlight">\(\dot{\mathbf{z}}=D\mathbf{z}\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\dot z_1=-z_1,\quad z_1(0)=1,
+\qquad
+\dot z_2=-2z_2,\quad z_2(0)=2.\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[z_1(t)=e^{-t},
+\qquad
+z_2(t)=2e^{-2t}.\]</div>
+</li>
+<li><p><strong>Transform back to the original state variables.</strong> Using <span class="math notranslate nohighlight">\(\mathbf{q}=V\mathbf{z}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{q}(t)
+&amp;=e^{-t}\begin{bmatrix}1\\2\end{bmatrix}
++2e^{-2t}\begin{bmatrix}1\\1\end{bmatrix}\\
+&amp;=\begin{bmatrix}e^{-t}+2e^{-2t}\\2e^{-t}+2e^{-2t}\end{bmatrix}.
+\end{aligned}\end{split}\]</div>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, this gives <span class="math notranslate nohighlight">\(\mathbf{q}(0)=[3,4]^T\)</span>, as required. Differentiating also confirms that <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}(t)=A\mathbf{q}(t)\)</span>.</p>
+</li>
+</ol>
+<p>The solution is the sum of two modal contributions, each aligned with its eigenvector. Both decay because both eigenvalues are negative. The <span class="math notranslate nohighlight">\(e^{-2t}\)</span> contribution decays faster, so at sufficiently late times the response is approximately <span class="math notranslate nohighlight">\(\mathbf{q}(t)\approx e^{-t}\mathbf{v}_1\)</span>. The state approaches the origin with its direction tending toward <span class="math notranslate nohighlight">\(\mathbf{v}_1\)</span>, even though both modes contribute to the initial response.</p>
+</div>
+<p>In the mechanical application below, we will examine how the structure of the original second-order equations can simplify this calculation and allow us to find the displacement response using an <span class="math notranslate nohighlight">\(n\times n\)</span> eigenvalue problem.</p>
+</section>
+</section>
+<section id="application-to-an-undamped-mechanical-system">
+<h2>Application to an undamped mechanical system<a class="headerlink" href="#application-to-an-undamped-mechanical-system" title="Link to this heading">#</a></h2>
+<p>We now apply the state-space result to a mechanical system with no applied input and no damping. Its motion is determined by its initial displacement and velocity. Recall from <a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html#equation-eq-ch7-general-2nd-order-dynamics">(33)</a> that the general second-order equations are</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{\mathbf{x}}+C\dot{\mathbf{x}}+K\mathbf{x}=B\mathbf{u},
+\qquad
+\mathbf{x}\in\mathbb{R}^{n},
+\quad
+\mathbf{u}\in\mathbb{R}^{m}.\]</div>
+<p>Setting <span class="math notranslate nohighlight">\(C=0\)</span> and <span class="math notranslate nohighlight">\(\mathbf{u}=0\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{\mathbf{x}}+K\mathbf{x}=0,
+\qquad
+\mathbf{x}(0)=\mathbf{x}_0,
+\quad
+\dot{\mathbf{x}}(0)=\dot{\mathbf{x}}_0.\]</div>
+<p>For this discussion, assume that <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(K\)</span> are real, symmetric, and positive definite. These assumptions give positive mass and stiffness in every displacement direction and ensure that all natural frequencies are nonzero. The <a class="reference internal" href="a06-linear-algebra.html"><span class="std std-doc">linear algebra refresher</span></a> reviews these matrix properties.</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">What about rigid-body motion?</p>
+<p>A structure that can translate or rotate without deforming can have a zero natural frequency. Its stiffness matrix is then singular, so it requires additional care. Here we consider a system whose supports eliminate these rigid-body motions.</p>
+</aside>
+<p>With <span class="math notranslate nohighlight">\(M\)</span> invertible, the acceleration is <span class="math notranslate nohighlight">\(\ddot{\mathbf{x}}=-M^{-1}K\mathbf{x}\)</span>. Introducing the augmented state gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}=\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix},
+\qquad
+\mathbf{q}_0=\begin{bmatrix}\mathbf{x}_0\\\dot{\mathbf{x}}_0\end{bmatrix}
+\in\mathbb{R}^{2n},\end{split}\]</div>
+<p>and the first-order dynamics become</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch8-undamped-state-space-dynamics">
+<span class="eqno">(42)<a class="headerlink" href="#equation-eq-ch8-undamped-state-space-dynamics" title="Link to this equation">#</a></span>\[\begin{split}\dot{\mathbf{q}}
+=\begin{bmatrix}\dot{\mathbf{x}}\\\ddot{\mathbf{x}}\end{bmatrix}
+=\underbrace{\begin{bmatrix}0&amp;I\\-M^{-1}K&amp;0\end{bmatrix}}_{A}
+\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix}.\end{split}\]</div>
+<p>The eigendecomposition developed above gives <span class="math notranslate nohighlight">\(\mathbf{q}(t)=\sum_{i=1}^{2n}\alpha_i e^{\lambda_i t}\mathbf{v}_i\)</span>. The first <span class="math notranslate nohighlight">\(n\)</span> entries give the displacement, and the last <span class="math notranslate nohighlight">\(n\)</span> entries give the velocity. For this mechanical model, the block structure of <span class="math notranslate nohighlight">\(A\)</span> lets us obtain the modes from a smaller, <span class="math notranslate nohighlight">\(n\times n\)</span> eigenvalue problem.</p>
+<section id="use-the-block-structure-to-simplify-the-eigenvalue-problem">
+<h3>Use the block structure to simplify the eigenvalue problem<a class="headerlink" href="#use-the-block-structure-to-simplify-the-eigenvalue-problem" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\((\lambda,\mathbf{v})\)</span> be an eigenvalue–eigenvector pair of <span class="math notranslate nohighlight">\(A\)</span>. Split the eigenvector into its displacement and velocity components,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{v}=\begin{bmatrix}\boldsymbol{\phi}\\\boldsymbol{\psi}\end{bmatrix},
+\qquad
+\boldsymbol{\phi},\boldsymbol{\psi}\in\mathbb{C}^{n}.\end{split}\]</div>
+<p>Then <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span> becomes</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix}0&amp;I\\-M^{-1}K&amp;0\end{bmatrix}
+\begin{bmatrix}\boldsymbol{\phi}\\\boldsymbol{\psi}\end{bmatrix}
+=\lambda\begin{bmatrix}\boldsymbol{\phi}\\\boldsymbol{\psi}\end{bmatrix}.\end{split}\]</div>
+<p>Reading the two block rows separately gives</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol{\psi}=\lambda\boldsymbol{\phi},
+\qquad
+-M^{-1}K\boldsymbol{\phi}=\lambda\boldsymbol{\psi}
+=\lambda^2\boldsymbol{\phi}.\]</div>
+<p>Thus, the velocity component is determined by the displacement component. Substituting <span class="math notranslate nohighlight">\(\mu=-\lambda^2\)</span> into the second equation gives</p>
+<div class="math notranslate nohighlight">
+\[M^{-1}K\boldsymbol{\phi}=\mu\boldsymbol{\phi},\]</div>
+<p>an eigenvalue problem involving an <span class="math notranslate nohighlight">\(n\times n\)</span> matrix. For symmetric, positive-definite <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(K\)</span>, this problem has positive real eigenvalues <span class="math notranslate nohighlight">\(\mu_i\)</span> and a complete basis of real displacement eigenvectors <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span>.</p>
+<p>This reduces the eigenvalue calculation from a <span class="math notranslate nohighlight">\(2n\times2n\)</span> problem to an <span class="math notranslate nohighlight">\(n\times n\)</span> problem involving <span class="math notranslate nohighlight">\(M^{-1}K\)</span>. Each eigenpair <span class="math notranslate nohighlight">\((\mu,\boldsymbol{\phi})\)</span> of this smaller matrix lets us reconstruct two eigenpairs of the full state matrix <span class="math notranslate nohighlight">\(A\)</span>. First, use <span class="math notranslate nohighlight">\(\lambda^2=-\mu\)</span> to find the two corresponding state-space eigenvalues. For each value of <span class="math notranslate nohighlight">\(\lambda\)</span>, compute the velocity component <span class="math notranslate nohighlight">\(\boldsymbol{\psi}=\lambda\boldsymbol{\phi}\)</span> and stack it below the displacement component <span class="math notranslate nohighlight">\(\boldsymbol{\phi}\)</span> to form the full eigenvector. We therefore recover all <span class="math notranslate nohighlight">\(2n\)</span> state-space eigenpairs from the <span class="math notranslate nohighlight">\(n\)</span> displacement eigenpairs.</p>
+<p>Before we move one, let us define the following variable name, for reasons that will become apparent,</p>
+<div class="math notranslate nohighlight">
+\[\omega_i=\sqrt{\mu_i}.\]</div>
+<p>The eigenvalue relation can then be written in either of the equivalent forms</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-mechanical-eigenproblem">
+<span class="eqno">(43)<a class="headerlink" href="#equation-eq-ch11-mechanical-eigenproblem" title="Link to this equation">#</a></span>\[M^{-1}K\boldsymbol{\phi}_i=\omega_i^2\boldsymbol{\phi}_i,
+\qquad
+K\boldsymbol{\phi}_i=\omega_i^2M\boldsymbol{\phi}_i.\]</div>
+<p>The second form is a <strong>generalized eigenvalue problem</strong>. Each eigenvector <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> is a <strong>displacement mode shape</strong>: its entries describe the relative displacements of the coordinates in that mode. The corresponding <span class="math notranslate nohighlight">\(\omega_i\)</span> is its <strong>natural angular frequency</strong>, measured in rad/s. The eigenvalues of <span class="math notranslate nohighlight">\(M^{-1}K\)</span> are the <em>squares</em> of these frequencies.</p>
+<p>Since <span class="math notranslate nohighlight">\(\lambda^2=-\omega_i^2\)</span>, each displacement mode produces a pair of state-space eigenvalues and eigenvectors,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\lambda_i^{\pm}=\pm i\omega_i,
+\qquad
+\mathbf{v}_i^{\pm}
+=\begin{bmatrix}\boldsymbol{\phi}_i\\\pm i\omega_i\boldsymbol{\phi}_i\end{bmatrix}.\end{split}\]</div>
+<p>This accounts for all <span class="math notranslate nohighlight">\(2n\)</span> state-space eigenvalues using <span class="math notranslate nohighlight">\(n\)</span> displacement mode shapes. The purely imaginary eigenvalues describe oscillation without exponential growth or decay, consistent with the absence of damping in this model.</p>
+<p><strong>In summary:</strong> To construct the full state-space eigendecomposition, first solve <span class="math notranslate nohighlight">\(M^{-1}K\boldsymbol{\phi}=\omega^2\boldsymbol{\phi}\)</span> for the <span class="math notranslate nohighlight">\(n\)</span> displacement eigenpairs <span class="math notranslate nohighlight">\((\omega_i^2,\boldsymbol{\phi}_i)\)</span>. Each eigenvalue <span class="math notranslate nohighlight">\(\omega_i^2\)</span> gives two state-space eigenvalues, <span class="math notranslate nohighlight">\(\lambda_i^{\pm}=\pm i\omega_i\)</span>, through the relation <span class="math notranslate nohighlight">\(\lambda^2=-\omega_i^2\)</span>. For each choice of sign, form the corresponding state eigenvector by stacking the displacement component <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> above the velocity component <span class="math notranslate nohighlight">\(\lambda_i^{\pm}\boldsymbol{\phi}_i\)</span>. Thus, each displacement eigenpair generates a conjugate pair of state-space eigenpairs, giving all <span class="math notranslate nohighlight">\(2n\)</span> eigenpairs of <span class="math notranslate nohighlight">\(A\)</span> from the smaller <span class="math notranslate nohighlight">\(n\times n\)</span> problem.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align}
+M^{-1}K\boldsymbol{\phi}=\omega^2\boldsymbol{\phi} &amp; \quad \Rightarrow \quad (\omega_1^2, \boldsymbol{\phi}_1), \ldots, (\omega_n^2, \boldsymbol{\phi}_n)\\
+A\mathbf{v}=\lambda\mathbf{v} &amp; \quad \Rightarrow \quad (i\omega_1, \begin{bmatrix}\boldsymbol{\phi}_1\\ i\omega_1\boldsymbol{\phi}_1\end{bmatrix}), (-i\omega_1, \begin{bmatrix}\boldsymbol{\phi}_1\\ -i\omega_1\boldsymbol{\phi}_1\end{bmatrix}), \ldots, (i\omega_n, \begin{bmatrix}\boldsymbol{\phi}_n\\ i\omega_n\boldsymbol{\phi}_n\end{bmatrix}), (-i\omega_n, \begin{bmatrix}\boldsymbol{\phi}_n\\ -i\omega_n\boldsymbol{\phi}_n\end{bmatrix})\\
+&amp; \quad \Rightarrow \quad (i\omega_1, \mathbf{v}_i^+),  (-i\omega_1, \mathbf{v}_i^-), \ldots, (i\omega_n, \mathbf{v}_i^+),  (-i\omega_n, \mathbf{v}_i^-)
+\end{align}\end{split}\]</div>
+</section>
+<section id="combine-conjugate-contributions-to-obtain-real-motion">
+<h3>Combine conjugate contributions to obtain real motion<a class="headerlink" href="#combine-conjugate-contributions-to-obtain-real-motion" title="Link to this heading">#</a></h3>
+<p>We have recovered the <span class="math notranslate nohighlight">\(2n\)</span> state-space eigenpairs from the smaller mechanical eigenvalue problem. We can now use them to construct the response to the initial displacement and velocity. Recall that</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}=A\mathbf{q},
+\qquad
+\mathbf{q}(0)=\mathbf{q}_0
+\quad\Longrightarrow\quad
+\mathbf{q}(t)=Ve^{Dt}V^{-1}\mathbf{q}_0.\]</div>
+<p>The entries of <span class="math notranslate nohighlight">\(V^{-1}\mathbf{q}_0\)</span> are the scalar coefficients multiplying the state eigenvectors. Denote the coefficients associated with <span class="math notranslate nohighlight">\(\mathbf{v}_i^+\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}_i^-\)</span> by <span class="math notranslate nohighlight">\(\alpha_i^+\)</span> and <span class="math notranslate nohighlight">\(\alpha_i^-\)</span>, respectively. Grouping the response into conjugate eigenvalue pairs gives</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q}(t)=\sum_{i=1}^{n}
+\left(\alpha_i^+e^{i\omega_i t}\mathbf{v}_i^+
++\alpha_i^-e^{-i\omega_i t}\mathbf{v}_i^-\right).\]</div>
+<aside class="margin sidebar">
+<p class="sidebar-title">Try proving the cancellation</p>
+<p>Before reading on, try proving that the imaginary contributions from each conjugate pair cancel, leaving a real-valued response. Start from the real initial state and show that the paired modal coefficients must be complex conjugates.</p>
+</aside>
+<p>This expression contains complex exponentials and complex eigenvectors, even though the original equations and initial conditions are real. The complex terms provide a convenient way to represent oscillation; their paired contributions combine to give real motion.</p>
+<p>To see why, recall that our choice of real displacement mode shapes gives <span class="math notranslate nohighlight">\(\mathbf{v}_i^-=\overline{\mathbf{v}_i^+}\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span>, conjugating the eigenvector expansion of the real initial state and regrouping the terms gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{q}_0
+&amp;=\sum_{i=1}^{n}\left(\alpha_i^+\mathbf{v}_i^+
++\alpha_i^-\mathbf{v}_i^-\right)\\
+&amp;=\overline{\mathbf{q}_0}
+=\sum_{i=1}^{n}\left(\overline{\alpha_i^-}\mathbf{v}_i^+
++\overline{\alpha_i^+}\mathbf{v}_i^-\right).
+\end{aligned}\end{split}\]</div>
+<p>These are two expansions of the same vector in the same eigenvector basis. Because the eigenvectors are independent, the expansion coefficients are unique. Matching the coefficients therefore gives</p>
+<div class="math notranslate nohighlight">
+\[\alpha_i^-=\overline{\alpha_i^+}.\]</div>
+<p>Now take the first <span class="math notranslate nohighlight">\(n\)</span> entries of the state response to obtain the displacement. Both <span class="math notranslate nohighlight">\(\mathbf{v}_i^+\)</span> and <span class="math notranslate nohighlight">\(\mathbf{v}_i^-\)</span> have <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> as their displacement component, so</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{x}(t)
+&amp;=\sum_{i=1}^{n}\left(\alpha_i^+e^{i\omega_i t}
++\overline{\alpha_i^+}e^{-i\omega_i t}\right)\boldsymbol{\phi}_i\\
+&amp;=\sum_{i=1}^{n}2\operatorname{Re}\!\left(\alpha_i^+e^{i\omega_i t}\right)\boldsymbol{\phi}_i.
+\end{aligned}\end{split}\]</div>
+<p>Using Euler’s formula, <span class="math notranslate nohighlight">\(e^{i\omega_i t}=\cos(\omega_i t)+i\sin(\omega_i t)\)</span>, each paired coefficient becomes</p>
+<div class="math notranslate nohighlight">
+\[2\operatorname{Re}\!\left(\alpha_i^+e^{i\omega_i t}\right)
+=2\operatorname{Re}(\alpha_i^+)\cos(\omega_i t)
+-2\operatorname{Im}(\alpha_i^+)\sin(\omega_i t).\]</div>
+<p>Defining the real coefficients <span class="math notranslate nohighlight">\(a_i=2\operatorname{Re}(\alpha_i^+)\)</span> and <span class="math notranslate nohighlight">\(b_i=-2\operatorname{Im}(\alpha_i^+)\)</span> gives the displacement response entirely in terms of real quantities:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch11-undamped-modal-response">
+<span class="eqno">(44)<a class="headerlink" href="#equation-eq-ch11-undamped-modal-response" title="Link to this equation">#</a></span>\[\mathbf{x}(t)=\sum_{i=1}^{n}
+\left(a_i\cos(\omega_i t)+b_i\sin(\omega_i t)\right)\boldsymbol{\phi}_i.\]</div>
+<p>Differentiating gives the velocity,</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{x}}(t)=\sum_{i=1}^{n}
+\omega_i\left(-a_i\sin(\omega_i t)+b_i\cos(\omega_i t)\right)\boldsymbol{\phi}_i.\]</div>
+<p>This is also the result obtained by combining the last <span class="math notranslate nohighlight">\(n\)</span> entries of the paired state-space contributions. The displacement and velocity expressions together reconstruct the full state <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span>.</p>
+<p>The initial conditions determine the <span class="math notranslate nohighlight">\(2n\)</span> real coefficients. Evaluating the expressions at <span class="math notranslate nohighlight">\(t=0\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}_0=\sum_{i=1}^{n}a_i\boldsymbol{\phi}_i,
+\qquad
+\dot{\mathbf{x}}_0=\sum_{i=1}^{n}\omega_i b_i\boldsymbol{\phi}_i.\]</div>
+<p>Collecting the mode shapes, frequencies, and coefficients into</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\Phi=\begin{bmatrix}\boldsymbol{\phi}_1&amp;\cdots&amp;\boldsymbol{\phi}_n\end{bmatrix},
+\qquad
+\Omega=\operatorname{diag}(\omega_1,\ldots,\omega_n),
+\qquad
+\mathbf{a}=\begin{bmatrix}a_1\\\vdots\\a_n\end{bmatrix},
+\quad
+\mathbf{b}=\begin{bmatrix}b_1\\\vdots\\b_n\end{bmatrix},\end{split}\]</div>
+<p>we obtain two <span class="math notranslate nohighlight">\(n\)</span>-dimensional linear systems,</p>
+<div class="math notranslate nohighlight">
+\[\Phi\mathbf{a}=\mathbf{x}_0,
+\qquad
+\Phi\Omega\mathbf{b}=\dot{\mathbf{x}}_0.\]</div>
+<p>Solving these systems specifies the contribution of every mode. Each mode has a fixed displacement pattern <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> and oscillates at its natural frequency <span class="math notranslate nohighlight">\(\omega_i\)</span>; the coefficients <span class="math notranslate nohighlight">\(a_i\)</span> and <span class="math notranslate nohighlight">\(b_i\)</span> determine its amplitude and phase. The motion of one mass can therefore contain several natural frequencies when the initial conditions excite several modes.</p>
+<p>The response now has <span class="math notranslate nohighlight">\(n\)</span> modal terms, with two real coefficients per term. Grouping the <span class="math notranslate nohighlight">\(2n\)</span> complex state-space contributions into conjugate pairs has preserved the full response while making its real, oscillatory structure explicit.</p>
+</section>
+<section id="practical-approach">
+<h3>Practical approach<a class="headerlink" href="#practical-approach" title="Link to this heading">#</a></h3>
+<p>The summarize the above. To find the displacement response of</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{\mathbf{x}}+K\mathbf{x}=0,
+\qquad
+\mathbf{x}(0)=\mathbf{x}_0,
+\quad
+\dot{\mathbf{x}}(0)=\dot{\mathbf{x}}_0,\]</div>
+<p>use the following steps. As above, assume that <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(K\)</span> are real, symmetric, and positive definite.</p>
+<ol class="arabic">
+<li><p><strong>Find the natural frequencies.</strong> Solve</p>
+<div class="math notranslate nohighlight">
+\[\det(K-\mu M)=0\]</div>
+<p>for the <span class="math notranslate nohighlight">\(n\)</span> eigenvalues <span class="math notranslate nohighlight">\(\mu_i\)</span>, counting repeated roots. The natural angular frequencies are</p>
+<div class="math notranslate nohighlight">
+\[\omega_i=\sqrt{\mu_i},
+\qquad i=1,\ldots,n.\]</div>
+</li>
+<li><p><strong>Find the displacement mode shapes.</strong> For each eigenvalue, solve</p>
+<div class="math notranslate nohighlight">
+\[(K-\mu_iM)\boldsymbol{\phi}_i=0\]</div>
+<p>for a nonzero vector <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span>. Use <span class="math notranslate nohighlight">\(n\)</span> independent real mode shapes and collect them into</p>
+<div class="math notranslate nohighlight">
+\[\Phi=\begin{bmatrix}\boldsymbol{\phi}_1&amp;\cdots&amp;\boldsymbol{\phi}_n\end{bmatrix},
+\qquad
+\Omega=\operatorname{diag}(\omega_1,\ldots,\omega_n).\]</div>
+<p>Keep the mode shapes and frequencies in the same order, and keep each mode shape’s scaling consistent throughout the calculation.</p>
+</li>
+<li><p><strong>Determine the coefficients from the initial conditions.</strong> Solve the two linear systems</p>
+<div class="math notranslate nohighlight">
+\[\Phi\mathbf{a}=\mathbf{x}_0,
+\qquad
+\Phi\Omega\mathbf{b}=\dot{\mathbf{x}}_0,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mathbf{a}=[a_1,\ldots,a_n]^T\)</span> and <span class="math notranslate nohighlight">\(\mathbf{b}=[b_1,\ldots,b_n]^T\)</span>. Equivalently,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a}=\Phi^{-1}\mathbf{x}_0,
+\qquad
+\mathbf{b}=\Omega^{-1}\Phi^{-1}\dot{\mathbf{x}}_0.\]</div>
+</li>
+<li><p><strong>Write the displacement response.</strong> Substitute the frequencies, mode shapes, and coefficients into</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\mathbf{x}(t)=\sum_{i=1}^{n}
+\left(a_i\cos(\omega_i t)+b_i\sin(\omega_i t)\right)\boldsymbol{\phi}_i.}\]</div>
+<p>As a final check, evaluate <span class="math notranslate nohighlight">\(\mathbf{x}(0)\)</span> and <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}(0)\)</span> to confirm that they match the given initial displacement and velocity.</p>
+</li>
+</ol>
+</section>
+</section>
+<section id="physical-interpretation-of-the-modal-response">
+<h2>Physical interpretation of the modal response<a class="headerlink" href="#physical-interpretation-of-the-modal-response" title="Link to this heading">#</a></h2>
+<p>The modal solution describes the motion as a sum of characteristic displacement patterns:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=\sum_{i=1}^{n}\eta_i(t)\boldsymbol{\phi}_i,
+\qquad
+\eta_i(t)=a_i\cos(\omega_i t)+b_i\sin(\omega_i t).\]</div>
+<p>The scalar <span class="math notranslate nohighlight">\(\eta_i(t)\)</span> is the <strong>modal coordinate</strong>. It tells us how much of mode shape <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> is present at time <span class="math notranslate nohighlight">\(t\)</span>. The vector <span class="math notranslate nohighlight">\(\eta_i(t)\boldsymbol{\phi}_i\)</span> is that mode’s contribution to the displacements of <strong>all</strong> the masses.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Term</p></th>
+<th class="head text-left"><p>Physical interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span></p></td>
+<td class="text-left"><p>The relative displacement pattern of mode <span class="math notranslate nohighlight">\(i\)</span>. Entries with the same sign move in the same direction; entries with opposite signs move in opposite directions. Their magnitudes specify the relative amounts of displacement.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\omega_i\)</span></p></td>
+<td class="text-left"><p>The natural angular frequency of this mode. Its period is <span class="math notranslate nohighlight">\(T_i=2\pi/\omega_i\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a_i\)</span></p></td>
+<td class="text-left"><p>The initial modal displacement, since <span class="math notranslate nohighlight">\(\eta_i(0)=a_i\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(b_i\)</span></p></td>
+<td class="text-left"><p>The initial modal velocity divided by the natural frequency, since <span class="math notranslate nohighlight">\(\dot{\eta}_i(0)=\omega_i b_i\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\eta_i(t)\)</span></p></td>
+<td class="text-left"><p>A sinusoid with amplitude <span class="math notranslate nohighlight">\(\sqrt{a_i^2+b_i^2}\)</span> and phase determined by <span class="math notranslate nohighlight">\(a_i\)</span> and <span class="math notranslate nohighlight">\(b_i\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Within a single mode, all nonzero displacement components share the same frequency and maintain the ratios specified by the mode shape. In the full response, several such patterns can be present at once. In particular, the displacement of coordinate <span class="math notranslate nohighlight">\(j\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[x_j(t)=\sum_{i=1}^{n}\phi_{ji}\eta_i(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\phi_{ji}\)</span> is entry <span class="math notranslate nohighlight">\(j\)</span> of mode shape <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span>. A mode therefore describes a coordinated pattern of motion across the system. One mass can participate in several modes, and its resulting motion need not be a single sinusoid.</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">Mode-shape scaling</p>
+<p>Multiplying a mode shape by a nonzero constant and dividing its modal coordinate by the same constant leaves the physical displacement unchanged. Interpret the product <span class="math notranslate nohighlight">\(\eta_i(t)\boldsymbol{\phi}_i\)</span>, using a consistent normalization.</p>
+</aside>
+<div class="example admonition">
+<p class="admonition-title">Example: Two masses and the sum of two modes</p>
+<p>Consider two masses between fixed supports, joined by three springs as shown in <a class="reference internal" href="#fig-ch11-two-mass-mode-shapes"><span class="std std-numref">Fig. 50</span></a>. Each mass is <span class="math notranslate nohighlight">\(1\)</span> kg, and each spring has stiffness <span class="math notranslate nohighlight">\(1\)</span> N/m. There is no damping or applied input, and <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(x_2\)</span> measure displacement from equilibrium in the indicated positive direction. The equations are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\underbrace{\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}}_{M}
+\begin{bmatrix}\ddot{x}_1\\\ddot{x}_2\end{bmatrix}
++\underbrace{\begin{bmatrix}2&amp;-1\\-1&amp;2\end{bmatrix}}_{K}
+\begin{bmatrix}x_1\\x_2\end{bmatrix}=0,\end{split}\]</div>
+<p>with matrix entries expressed in SI units. Solving the mechanical eigenvalue problem gives</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Mode</p></th>
+<th class="head text-left"><p>Natural angular frequency</p></th>
+<th class="head text-left"><p>Displacement mode shape</p></th>
+<th class="head text-left"><p>Motion within this mode</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>1</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\omega_1=1\)</span> rad/s</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_1=[1,1]^T\)</span></p></td>
+<td class="text-left"><p>The masses move together with equal displacements.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>2</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\omega_2=\sqrt{3}\)</span> rad/s</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_2=[1,-1]^T\)</span></p></td>
+<td class="text-left"><p>The masses have equal and opposite displacements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In mode 1, the connecting spring does not change length because <span class="math notranslate nohighlight">\(x_2-x_1=0\)</span>. In mode 2, that spring stretches or compresses as the masses move in opposite directions. The additional restoring effect gives mode 2 its higher natural frequency.</p>
+<figure class="align-center" id="fig-ch11-two-mass-mode-shapes">
+<a class="reference internal image-reference" href="_images/modal-two-mass-mode-shapes.svg"><img alt="Two equal masses are connected in a chain by three equal springs between fixed walls. Positive displacement arrows point right. Mode one has both masses moving together; mode two has the masses moving in opposite directions." src="_images/modal-two-mass-mode-shapes.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 50 </span><span class="caption-text">The two-mass system and its displacement mode shapes. The mode arrows show relative displacements when the modal coordinate is positive. When that coordinate changes sign, both arrows reverse.</span><a class="headerlink" href="#fig-ch11-two-mass-mode-shapes" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Pull the first mass <span class="math notranslate nohighlight">\(0.1\)</span> m to the right, leave the second at equilibrium, and release both from rest:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}_0=\begin{bmatrix}0.1\\0\end{bmatrix}\ \mathrm{m},
+\qquad
+\dot{\mathbf{x}}_0=\begin{bmatrix}0\\0\end{bmatrix}\ \mathrm{m/s}.\end{split}\]</div>
+<p>The initial displacement is a combination of both mode shapes,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{bmatrix}0.1\\0\end{bmatrix}
+=0.05\begin{bmatrix}1\\1\end{bmatrix}
++0.05\begin{bmatrix}1\\-1\end{bmatrix}.\end{split}\]</div>
+<p>Thus <span class="math notranslate nohighlight">\(a_1=a_2=0.05\)</span> m for these dimensionless mode shapes. The zero initial velocity gives <span class="math notranslate nohighlight">\(b_1=b_2=0\)</span>. The response is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}(t)
+=\underbrace{0.05\cos(\omega_1t)\begin{bmatrix}1\\1\end{bmatrix}}_{\text{Mode 1 contribution}}
++\underbrace{0.05\cos(\omega_2t)\begin{bmatrix}1\\-1\end{bmatrix}}_{\text{Mode 2 contribution}},\end{split}\]</div>
+<p>where the displacements are in meters. Reading the two components separately gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+x_1(t)&amp;=0.05\cos(\omega_1t)+0.05\cos(\omega_2t),\\
+x_2(t)&amp;=0.05\cos(\omega_1t)-0.05\cos(\omega_2t).
+\end{aligned}\end{split}\]</div>
+<p>In <a class="reference internal" href="#fig-ch11-modal-superposition"><span class="std std-numref">Fig. 51</span></a>, each blue curve is the sum of the two modal contributions at that same time. Mode 1 contributes equally to the two masses; mode 2 contributes with opposite signs. At <span class="math notranslate nohighlight">\(t=0\)</span>, the contributions add to <span class="math notranslate nohighlight">\(0.1\)</span> m for mass 1 and cancel for mass 2. As the modes evolve at different frequencies, their contributions no longer cancel at mass 2, so that mass begins to move even though it started at equilibrium.</p>
+<figure class="align-center" id="fig-ch11-modal-superposition">
+<a class="reference internal image-reference" href="_images/modal-two-mass-superposition.svg"><img alt="Two displacement plots show the contributions of mode one and mode two and their pointwise sum for each mass. At time zero the modal contributions add for mass one and cancel for mass two. The two modes oscillate at different frequencies." src="_images/modal-two-mass-superposition.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 51 </span><span class="caption-text">Modal contributions and total displacement for each mass. The dashed and dash-dot curves show the individual modal contributions; the solid blue curve shows their sum. Both modes persist because the system is undamped.</span><a class="headerlink" href="#fig-ch11-modal-superposition" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The initial displacement of mass 2 is zero, but <strong>both modes are excited</strong>. Mode participation is determined by the decomposition of the entire initial state into modal coordinates.</p>
+<p>We can also visualize the displacement vector directly by plotting <span class="math notranslate nohighlight">\(x_2(t)\)</span> against <span class="math notranslate nohighlight">\(x_1(t)\)</span>. Each point in this <strong>displacement plane</strong> represents the positions of both masses at the same instant. As time increases, the point traces out a trajectory, with arrows indicating the direction of travel.</p>
+<p>The mode shapes define two directions in this plane:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_1=[1,1]^T\)</span> lies along <span class="math notranslate nohighlight">\(x_2=x_1\)</span>, where the masses have equal displacements.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\phi}_2=[1,-1]^T\)</span> lies along <span class="math notranslate nohighlight">\(x_2=-x_1\)</span>, where the masses have equal and opposite displacements.</p></li>
+</ul>
+<p>If only one mode were excited, the displacement vector would move back and forth along that mode-shape direction. With both modes present, it is the sum of two vectors that oscillate along their respective directions:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=\eta_1(t)\boldsymbol{\phi}_1+\eta_2(t)\boldsymbol{\phi}_2,
+\qquad
+\eta_1(t)=0.05\cos(t),
+\quad
+\eta_2(t)=0.05\cos(\sqrt{3}\,t),\]</div>
+<p>where time is in seconds and the modal coordinates are in meters. The left panel of <a class="reference internal" href="#fig-ch11-modal-phase-portraits"><span class="std std-numref">Fig. 52</span></a> shows the resulting trajectory relative to the two eigenvector directions. The right panel shows the vector addition at <span class="math notranslate nohighlight">\(t=2\)</span> s, when</p>
+<div class="math notranslate nohighlight">
+\[\eta_1(2)\approx-0.02081\ \mathrm{m},
+\qquad
+\eta_2(2)\approx-0.04742\ \mathrm{m}.\]</div>
+<p>Thus,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}(2)
+\approx-0.02081\begin{bmatrix}1\\1\end{bmatrix}
+-0.04742\begin{bmatrix}1\\-1\end{bmatrix}
+=\begin{bmatrix}-0.06823\\0.02661\end{bmatrix}\ \mathrm{m}.\end{split}\]</div>
+<p>Both modal coordinates are negative at this instant, so each contribution points opposite to its positive eigenvector direction. Their vector sum gives the displacement of the two masses.</p>
+<figure class="align-center" id="fig-ch11-modal-phase-portraits">
+<a class="reference internal image-reference" href="_images/modal-two-mass-phase-portraits.svg"><img alt="The left panel shows the displacement trajectory in the x1-x2 plane, with arrows showing increasing time and the two eigenvector directions. The right panel shows two modal displacement vectors and their parallelogram sum at two seconds." src="_images/modal-two-mass-phase-portraits.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 52 </span><span class="caption-text">Displacement trajectory relative to the mode shapes. Left: the blue curve traces <span class="math notranslate nohighlight">\(\mathbf{x}(t)\)</span> for <span class="math notranslate nohighlight">\(0\le t\le16\)</span> s; colored arrows mark the positive eigenvector directions. The filled dot marks <span class="math notranslate nohighlight">\(t=0\)</span>, and the open dot marks <span class="math notranslate nohighlight">\(t=16\)</span> s. Right: the modal contributions at <span class="math notranslate nohighlight">\(t=2\)</span> s add to give the blue displacement vector; dotted segments complete the parallelogram.</span><a class="headerlink" href="#fig-ch11-modal-phase-portraits" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Although the total motion in the left panel of <a class="reference internal" href="#fig-ch11-modal-phase-portraits"><span class="std std-numref">Fig. 52</span></a> looks complicated, its individual modal contributions are simple. Each contribution <span class="math notranslate nohighlight">\(\eta_i(t)\boldsymbol{\phi}_i\)</span> oscillates back and forth along a fixed mode-shape direction <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> at a single natural frequency <span class="math notranslate nohighlight">\(\omega_i\)</span>. The intricate trajectory results from adding these simple oscillations. Modal decomposition lets us understand the coupled motion by examining each of these independent contributions separately.</p>
+<p>A useful analogy is learning to dance. You might first practice a side step, a shoulder movement, and an arm movement separately. Each move is simple on its own, but performing them together can produce a dance that looks much more complicated. Modal decomposition offers a similar perspective: it helps us recognize the simple patterns of motion that combine to produce the full response.</p>
+<p>At <span class="math notranslate nohighlight">\(t=0\)</span>, the two modal contributions add to give <span class="math notranslate nohighlight">\(\mathbf{x}(0)=[0.1,0]^T\)</span> m. As they change at different frequencies, the total displacement vector changes both length and direction, producing a curved trajectory. Because <span class="math notranslate nohighlight">\(\omega_2/\omega_1=\sqrt{3}\)</span> is irrational, the modes have no common period, so the full response does not repeat exactly. Nevertheless, the trajectory remains bounded because both modal coordinates have fixed amplitudes.</p>
+<p>The displacement plane shows only part of the full state <span class="math notranslate nohighlight">\([x_1,x_2,\dot{x}_1,\dot{x}_2]^T\)</span>. A crossing of the trajectory can correspond to the same displacements with different velocities; it need not mean that the full state has repeated.</p>
+<p>If the same system were instead released from <span class="math notranslate nohighlight">\(\mathbf{x}_0=0.1[1,1]^T\)</span> m with zero initial velocity, only mode 1 would be excited, and both masses would move together at <span class="math notranslate nohighlight">\(\omega_1\)</span>. Releasing it from <span class="math notranslate nohighlight">\(\mathbf{x}_0=0.1[1,-1]^T\)</span> m would excite only mode 2. These cases illustrate how the initial displacement pattern selects the modes that appear in the response.</p>
+</div>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch11-modal-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 20 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic">
+<li><p>What condition on the eigenvectors of an <span class="math notranslate nohighlight">\(N\times N\)</span> matrix <span class="math notranslate nohighlight">\(A\)</span> allows us to write <span class="math notranslate nohighlight">\(A=VDV^{-1}\)</span>? Explain why the change of coordinates <span class="math notranslate nohighlight">\(\mathbf{z}=V^{-1}\mathbf{q}\)</span> turns <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A\mathbf{q}\)</span> into independent scalar equations. Does this change the underlying system?</p></li>
+<li><p>In the two-state initial-value example, the eigenpairs are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\lambda_1=-1,\quad\mathbf{v}_1=\begin{bmatrix}1\\2\end{bmatrix},
+\qquad
+\lambda_2=-2,\quad\mathbf{v}_2=\begin{bmatrix}1\\1\end{bmatrix}.\end{split}\]</div>
+<p>If the initial state is instead <span class="math notranslate nohighlight">\(\mathbf{q}_0=[2,1]^T\)</span>, find <span class="math notranslate nohighlight">\(\alpha_1\)</span> and <span class="math notranslate nohighlight">\(\alpha_2\)</span> and write <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span>. Which contribution decays more slowly? What would <span class="math notranslate nohighlight">\(\alpha_i=0\)</span> tell us about mode <span class="math notranslate nohighlight">\(i\)</span>?</p>
+</li>
+<li><p>An undamped mechanical system has <span class="math notranslate nohighlight">\(n\)</span> degrees of freedom. What are the sizes of the augmented state matrix <span class="math notranslate nohighlight">\(A\)</span> and the matrix <span class="math notranslate nohighlight">\(M^{-1}K\)</span>? How does the relation <span class="math notranslate nohighlight">\(\boldsymbol{\psi}=\lambda\boldsymbol{\phi}\)</span> allow us to reconstruct a full state eigenvector from its displacement component? Explain how <span class="math notranslate nohighlight">\(n\)</span> displacement eigenpairs give <span class="math notranslate nohighlight">\(2n\)</span> state-space eigenpairs under the assumptions used in this chapter.</p></li>
+<li><p>An eigenvalue of <span class="math notranslate nohighlight">\(M^{-1}K\)</span> is <span class="math notranslate nohighlight">\(\mu=9\ \mathrm{s}^{-2}\)</span>. Find the corresponding natural angular frequency, oscillation period, and pair of state-space eigenvalues. Why is <span class="math notranslate nohighlight">\(\mu\)</span> itself not the natural angular frequency?</p></li>
+<li><p>Suppose <span class="math notranslate nohighlight">\(\mathbf{q}_0\)</span> is real and the state eigenvectors are paired so that <span class="math notranslate nohighlight">\(\mathbf{v}_i^-=\overline{\mathbf{v}_i^+}\)</span>. Explain why their coefficients must satisfy <span class="math notranslate nohighlight">\(\alpha_i^-=\overline{\alpha_i^+}\)</span>. How does this ensure that their combined contribution to <span class="math notranslate nohighlight">\(\mathbf{q}(t)\)</span> is real? Use uniqueness of the eigenvector expansion in your argument.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(\eta_i(t)=a_i\cos(\omega_it)+b_i\sin(\omega_it)\)</span>, what are <span class="math notranslate nohighlight">\(\eta_i(0)\)</span> and <span class="math notranslate nohighlight">\(\dot{\eta}_i(0)\)</span>? Write the two matrix equations that determine all <span class="math notranslate nohighlight">\(a_i\)</span> and <span class="math notranslate nohighlight">\(b_i\)</span> from the initial displacement and velocity. Does <span class="math notranslate nohighlight">\(a_i=0\)</span> alone mean that mode <span class="math notranslate nohighlight">\(i\)</span> is absent?</p></li>
+<li><p>A displacement mode shape is <span class="math notranslate nohighlight">\(\boldsymbol{\phi}=[-1,2,0]^T\)</span>. Describe the relative motion of the three coordinates within this mode. If we replace this mode shape with <span class="math notranslate nohighlight">\(2\boldsymbol{\phi}\)</span>, how must its coefficients <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> change to preserve the physical response?</p></li>
+<li><p>For the two-mass example, <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_1=[1,1]^T\)</span>, <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_2=[1,-1]^T\)</span>, <span class="math notranslate nohighlight">\(\omega_1=1\)</span> rad/s, and <span class="math notranslate nohighlight">\(\omega_2=\sqrt{3}\)</span> rad/s. Suppose</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}_0=\begin{bmatrix}0\\0\end{bmatrix}\ \mathrm{m},
+\qquad
+\dot{\mathbf{x}}_0=0.1\begin{bmatrix}1\\-1\end{bmatrix}\ \mathrm{m/s}.\end{split}\]</div>
+<p>Which mode is excited? Find the displacement response and identify the line along which it moves in the <span class="math notranslate nohighlight">\(x_1\)</span>–<span class="math notranslate nohighlight">\(x_2\)</span> plane.</p>
+</li>
+<li><p>Return to the release from <span class="math notranslate nohighlight">\(\mathbf{x}_0=[0.1,0]^T\)</span> m with zero initial velocity. Which modes are excited, and what are their coefficients? Explain why mass 2 moves even though both its initial displacement and velocity are zero. Why does the combined displacement trajectory curve rather than remain on one mode-shape line?</p></li>
+<li><p>Does a crossing of the trajectory in the <span class="math notranslate nohighlight">\(x_1\)</span>–<span class="math notranslate nohighlight">\(x_2\)</span> plane mean that the full state has repeated? In the same example, why does the total response not repeat exactly even though each modal contribution is periodic?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic">
+<li><p><strong><span class="math notranslate nohighlight">\(A\)</span> must have <span class="math notranslate nohighlight">\(N\)</span> independent eigenvectors.</strong> Their columns form the invertible matrix <span class="math notranslate nohighlight">\(V\)</span>. The transformed dynamics are <span class="math notranslate nohighlight">\(\dot{\mathbf{z}}=V^{-1}AV\mathbf{z}=D\mathbf{z}\)</span>. Because <span class="math notranslate nohighlight">\(D\)</span> is diagonal, each equation is <span class="math notranslate nohighlight">\(\dot z_i=\lambda_i z_i\)</span>. This describes the same system in a different basis.</p></li>
+<li><p><strong>The coefficients are <span class="math notranslate nohighlight">\(\alpha_1=-1\)</span> and <span class="math notranslate nohighlight">\(\alpha_2=3\)</span>.</strong> Solving <span class="math notranslate nohighlight">\(\mathbf{q}_0=\alpha_1\mathbf{v}_1+\alpha_2\mathbf{v}_2\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}(t)=-e^{-t}\begin{bmatrix}1\\2\end{bmatrix}
++3e^{-2t}\begin{bmatrix}1\\1\end{bmatrix}.\end{split}\]</div>
+<p>The contribution associated with <span class="math notranslate nohighlight">\(\lambda_1=-1\)</span> decays more slowly. A negative coefficient reverses its direction relative to the chosen eigenvector. A zero coefficient means that the corresponding mode is absent from this initial-state response.</p>
+</li>
+<li><p><strong><span class="math notranslate nohighlight">\(A\)</span> is <span class="math notranslate nohighlight">\(2n\times2n\)</span>, while <span class="math notranslate nohighlight">\(M^{-1}K\)</span> is <span class="math notranslate nohighlight">\(n\times n\)</span>.</strong> The displacement eigenvalue problem gives <span class="math notranslate nohighlight">\((\omega_i^2,\boldsymbol{\phi}_i)\)</span>. Each such pair yields</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\lambda_i^{\pm}=\pm i\omega_i,
+\qquad
+\mathbf{v}_i^{\pm}=\begin{bmatrix}\boldsymbol{\phi}_i\\\lambda_i^{\pm}\boldsymbol{\phi}_i\end{bmatrix}.\end{split}\]</div>
+<p>The velocity block follows from <span class="math notranslate nohighlight">\(\boldsymbol{\psi}=\lambda\boldsymbol{\phi}\)</span>. Thus, the <span class="math notranslate nohighlight">\(n\)</span> independent displacement modes yield <span class="math notranslate nohighlight">\(2n\)</span> independent state eigenvectors, including pairs for any repeated natural frequencies.</p>
+</li>
+<li><p><strong><span class="math notranslate nohighlight">\(\omega=\sqrt{\mu}=3\)</span> rad/s, <span class="math notranslate nohighlight">\(T=2\pi/3\)</span> s, and <span class="math notranslate nohighlight">\(\lambda^{\pm}=\pm3i\ \mathrm{s}^{-1}\)</span>.</strong> The mechanical eigenvalue is <span class="math notranslate nohighlight">\(\mu=\omega^2\)</span>, so its positive square root is the natural angular frequency.</p></li>
+<li><p><strong>Conjugating the real initial state gives a second expansion in the same basis.</strong> The original expansion has coefficients <span class="math notranslate nohighlight">\(\alpha_i^+\)</span> on <span class="math notranslate nohighlight">\(\mathbf{v}_i^+\)</span> and <span class="math notranslate nohighlight">\(\alpha_i^-\)</span> on <span class="math notranslate nohighlight">\(\mathbf{v}_i^-\)</span>. After conjugating and regrouping, these coefficients become <span class="math notranslate nohighlight">\(\overline{\alpha_i^-}\)</span> and <span class="math notranslate nohighlight">\(\overline{\alpha_i^+}\)</span>. Independence of the eigenvectors makes the coefficients unique, so <span class="math notranslate nohighlight">\(\alpha_i^-=\overline{\alpha_i^+}\)</span>. Their time-dependent contributions then satisfy</p>
+<div class="math notranslate nohighlight">
+\[\alpha_i^+e^{i\omega_it}\mathbf{v}_i^+
++\alpha_i^-e^{-i\omega_it}\mathbf{v}_i^-
+=2\operatorname{Re}\!\left(\alpha_i^+e^{i\omega_it}\mathbf{v}_i^+\right),\]</div>
+<p>which is real.</p>
+</li>
+<li><p><strong><span class="math notranslate nohighlight">\(\eta_i(0)=a_i\)</span> and <span class="math notranslate nohighlight">\(\dot{\eta}_i(0)=\omega_i b_i\)</span>.</strong> With mode-shape matrix <span class="math notranslate nohighlight">\(\Phi\)</span> and frequency matrix <span class="math notranslate nohighlight">\(\Omega\)</span>, the initial conditions give</p>
+<div class="math notranslate nohighlight">
+\[\Phi\mathbf{a}=\mathbf{x}_0,
+\qquad
+\Phi\Omega\mathbf{b}=\dot{\mathbf{x}}_0.\]</div>
+<p>A mode is absent only when both <span class="math notranslate nohighlight">\(a_i=0\)</span> and <span class="math notranslate nohighlight">\(b_i=0\)</span>. Zero initial modal displacement can still be accompanied by nonzero initial modal velocity.</p>
+</li>
+<li><p><strong>Coordinates 1 and 2 move in opposite directions, with coordinate 2 having twice the displacement magnitude of coordinate 1.</strong> Coordinate 3 has no displacement contribution from this mode, although other modes may move it. Replacing <span class="math notranslate nohighlight">\(\boldsymbol{\phi}\)</span> with <span class="math notranslate nohighlight">\(2\boldsymbol{\phi}\)</span> requires replacing <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> with <span class="math notranslate nohighlight">\(a/2\)</span> and <span class="math notranslate nohighlight">\(b/2\)</span>.</p></li>
+<li><p><strong>Only mode 2 is excited.</strong> The coefficients are <span class="math notranslate nohighlight">\(a_1=a_2=b_1=0\)</span> and <span class="math notranslate nohighlight">\(b_2=0.1/\sqrt{3}\)</span> m. Hence,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}(t)=\frac{0.1\ \mathrm{m/s}}{\omega_2}
+\sin(\omega_2t)\begin{bmatrix}1\\-1\end{bmatrix}.\end{split}\]</div>
+<p>The displacement moves back and forth along <span class="math notranslate nohighlight">\(x_2=-x_1\)</span>, the direction of <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_2\)</span>.</p>
+</li>
+<li><p><strong>Both modes are excited, with <span class="math notranslate nohighlight">\(a_1=a_2=0.05\)</span> m and <span class="math notranslate nohighlight">\(b_1=b_2=0\)</span>.</strong> At <span class="math notranslate nohighlight">\(t=0\)</span>, their displacement contributions cancel at mass 2 and add at mass 1. The contributions subsequently change at different frequencies, so the cancellation does not persist. Physically, the connecting spring transmits a force from the displaced first mass to the second. The total displacement vector changes direction as the two modal coordinates vary, producing the curved trajectory.</p></li>
+<li><p><strong>A displacement-plane crossing does not establish repetition of the full state.</strong> The two velocities may differ at the crossing. Each modal contribution in this example is periodic, but their frequency ratio is <span class="math notranslate nohighlight">\(\sqrt{3}\)</span>, so they have no common period. With both modes excited, their sum does not repeat exactly.</p></li>
+</ol>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="10-multiple-degrees-of-freedom-systems.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Multiple degrees of freedom systems</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="a03-complex-numbers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Complex Numbers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-change-of-coordinates-eigendecomposition">A change of coordinates: Eigendecomposition</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#express-the-dynamics-in-the-eigenvector-basis">Express the dynamics in the eigenvector basis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-for-the-response-and-transform-back">Solve for the response and transform back</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#application-to-an-undamped-mechanical-system">Application to an undamped mechanical system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-block-structure-to-simplify-the-eigenvalue-problem">Use the block structure to simplify the eigenvalue problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#combine-conjugate-contributions-to-obtain-real-motion">Combine conjugate contributions to obtain real motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-approach">Practical approach</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-interpretation-of-the-modal-response">Physical interpretation of the modal response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

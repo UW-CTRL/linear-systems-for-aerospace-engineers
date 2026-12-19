@@ -1,5 +1,13 @@
 # Introduction to Linear Systems for Aerospace Engineers
 
+```{image} figs/wing-vibration-cover.png
+:alt: Conceptual illustration of flexible aircraft wings showing bending and twisting vibrations, with ghosted positions suggesting oscillation.
+:width: 100%
+:align: center
+```
+
+
+# Table of contents
 
 ```{tableofcontents}
 ```

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-labelledby="title desc">
+  <title id="title">Horizontal mass–spring–damper system</title>
+  <desc id="desc">A mass m on a frictionless surface is attached to a fixed wall by a spring of stiffness k and a viscous damper with coefficient b, connected in parallel. Displacement x(t) is measured to the right from the unforced equilibrium position. An applied force u(t) acts to the right on the mass.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#1e3a5f"/>
+    </marker>
+    <marker id="force-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <!-- An opaque light background preserves label contrast in either book theme. -->
+  <rect width="900" height="390" rx="12" fill="#f8fafc"/>
+  <g stroke="#1e3a5f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fixed wall and hatching. -->
+    <path d="M 80 95 V 300 M 60 110 L 80 95 M 60 135 L 80 120 M 60 160 L 80 145 M 60 185 L 80 170 M 60 210 L 80 195 M 60 235 L 80 220 M 60 260 L 80 245 M 60 285 L 80 270 M 60 310 L 80 295"/>
+    <!-- Spring and damper connect independently to the mass. -->
+    <path d="M 80 145 H 150 L 165 125 L 185 165 L 205 125 L 225 165 L 245 125 L 265 165 L 285 125 L 305 165 L 325 125 L 340 145 H 520"/>
+    <path d="M 80 235 H 230 M 320 210 H 230 V 260 H 320 M 290 213 V 257 M 290 235 H 520"/>
+    <!-- Rollers and horizontal guide. -->
+    <circle cx="550" cy="310" r="10" fill="#f8fafc"/>
+    <circle cx="630" cy="310" r="10" fill="#f8fafc"/>
+    <path d="M 385 320 H 710"/>
+    <rect x="520" y="95" width="140" height="205" rx="5" fill="#ffedd5"/>
+    <!-- Unforced equilibrium reference and displacement. -->
+    <path d="M 440 85 V 340" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M 520 55 V 87" stroke="#64748b" stroke-width="2"/>
+    <path d="M 440 55 V 77" stroke="#64748b" stroke-width="2"/>
+    <path d="M 442 65 H 518" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M 730 65 H 815" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 660 190 H 810" stroke="#1d4ed8" marker-end="url(#force-arrow)"/>
+  </g>
+  <g fill="#1e3a5f" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic" text-anchor="middle">
+    <text x="245" y="105">k</text>
+    <text x="275" y="291">b</text>
+    <text x="590" y="205" font-size="36">m</text>
+    <text x="480" y="42">x(t)</text>
+    <text x="773" y="42">+x</text>
+    <text x="745" y="171" fill="#1d4ed8">u(t)</text>
+  </g>
+  <g fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle">
+    <text x="440" y="369">x = 0 (equilibrium)</text>
+    <text x="640" y="348">Frictionless surface</text>
+  </g>
+</svg>

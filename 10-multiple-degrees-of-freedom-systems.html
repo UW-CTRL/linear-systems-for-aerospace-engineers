@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multiple degrees of freedom systems &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea486ef3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '10-multiple-degrees-of-freedom-systems';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Modal decomposition" href="11-modal-decomposition.html" />
+    <link rel="prev" title="System identification" href="09-system-identification.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/book-logo-light.png" class="logo__image only-light" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>
+    <script>document.write(`<img src="_static/book-logo-dark.png" class="logo__image only-dark" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: LTI Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Frequency Response</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Coupled Systems</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Multiple degrees of freedom systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a06-linear-algebra.html">Linear algebra refresher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/10-multiple-degrees-of-freedom-systems.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Multiple degrees of freedom systems</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-two-mass-approximation-of-a-flexible-beam">A two-mass approximation of a flexible beam</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-the-coupled-equations-of-motion">Write the coupled equations of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-eliminating-one-coordinate">Try eliminating one coordinate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-when-we-add-more-masses">What changes when we add more masses?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-the-equations-in-matrices">Collect the equations in matrices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-space-dynamics">State-space dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-n-order-systems-into-a-first-order-system">Converting n-order systems into a first-order system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtain-the-acceleration-equation">Obtain the acceleration equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assemble-the-block-matrices">Assemble the block matrices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-representation-to-system-properties-and-responses">From representation to system properties and responses</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-characteristic-equation-and-eigenvalues">The characteristic equation and eigenvalues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analyzing-the-time-response">Analyzing the time response</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-the-matrix-exponential-do">What does the matrix exponential do?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-does-the-input-build-the-forced-response">How does the input build the forced response?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-inputs-and-the-approach-to-equilibrium">Constant inputs and the approach to equilibrium</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="multiple-degrees-of-freedom-systems">
+<h1>Multiple degrees of freedom systems<a class="headerlink" href="#multiple-degrees-of-freedom-systems" title="Link to this heading">#</a></h1>
+<p>Few real engineering systems are as simple as a single mass attached to a spring and damper. Many have several components that can translate, rotate, or deform, so describing their motion requires more than one independent coordinate. We call these <strong>multiple degrees of freedom (MDOF) systems</strong>, where the number of degrees of freedom is the number of independent coordinates needed to specify the system’s configuration. We have already encountered two examples in the modeling chapter: the flywheel–mass system requires both a rotation angle and a mass displacement, while the quarter-car suspension requires separate displacements for the wheel and chassis.</p>
+<p>Larger engineering systems can have many more degrees of freedom:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Engineering system</p></th>
+<th class="head"><p>Motion represented by its degrees of freedom</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>An aircraft treated as a rigid body</p></td>
+<td><p>Three position coordinates and three orientation angles describe its translation and rotation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A flexible aircraft wing</p></td>
+<td><p>Several coordinates describe bending and twisting along the span.</p></td>
+</tr>
+<tr class="row-even"><td><p>A spacecraft with flexible solar panels or booms</p></td>
+<td><p>Coordinates describe the spacecraft’s orientation and the deformation of its appendages.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A vehicle suspension</p></td>
+<td><p>Coordinates describe chassis heave, pitch, and roll, together with the motion of the wheels.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The analysis becomes more challenging because these degrees of freedom can be <strong>coupled</strong>: motion in one coordinate can affect the forces and motion associated with another. In the quarter-car model, for example, the suspension force depends on the relative displacement and velocity of the wheel and chassis. Moving either mass therefore affects both equations of motion. Adding more degrees of freedom can introduce more of these interactions, making separate scalar equations and repeated algebraic elimination increasingly cumbersome.</p>
+<p>We therefore need a compact and mathematically convenient way to represent the coordinates, their interactions, and the applied inputs. By collecting coordinates into vectors and writing the equations of motion using matrices, we can describe a large coupled system in a form that is easier to organize, analyze, and simulate. This chapter develops that representation and then introduces <strong>state-space form</strong>, which expresses the dynamics as a system of first-order equations. For the mechanical models considered here, the state includes both the coordinates and their velocities.</p>
+<p>For a review of matrix operations, block matrices, eigenvalues, and the matrix exponential used in this chapter, see the <a class="reference internal" href="a06-linear-algebra.html"><span class="std std-doc">linear algebra refresher</span></a>.</p>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<section id="a-two-mass-approximation-of-a-flexible-beam">
+<h3>A two-mass approximation of a flexible beam<a class="headerlink" href="#a-two-mass-approximation-of-a-flexible-beam" title="Link to this heading">#</a></h3>
+<p>Consider a flexible beam fixed at one end and subjected to a transverse force. Different locations along the beam can move by different amounts, so one displacement does not describe its entire shape. A coarse lumped model represents portions of the beam’s inertia by effective masses and uses springs and dampers to represent elastic restoring forces and energy dissipation.</p>
+<p>As a starting point, retain two displacement coordinates and use the connected two-mass model in <a class="reference internal" href="#fig-ch10-beam-two-mass"><span class="std std-numref">Fig. 47</span></a>. The first mass is connected to a fixed support by a spring and damper in parallel; a second spring–damper pair connects the two masses. The input force <span class="math notranslate nohighlight">\(u(t)\)</span> acts on <span class="math notranslate nohighlight">\(m_2\)</span>.</p>
+<figure class="align-center" id="fig-ch10-beam-two-mass">
+<a class="reference internal image-reference" href="_images/mdof-beam-two-mass-model.svg"><img alt="A flexible cantilever beam with two transverse displacement coordinates is represented schematically by two effective masses. A spring and damper connect the first mass to a fixed support, and another spring and damper connect the two masses. An input force acts on the second mass." src="_images/mdof-beam-two-mass-model.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">A coarse two-coordinate model of a flexible beam. The chain is drawn horizontally; its coordinates represent transverse beam displacements. The masses, stiffnesses, and damping coefficients are effective model parameters.</span><a class="headerlink" href="#fig-ch10-beam-two-mass" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Let <span class="math notranslate nohighlight">\(x_1(t)\)</span> and <span class="math notranslate nohighlight">\(x_2(t)\)</span> denote the displacements from static equilibrium, measured in the indicated positive directions. Assume small motions, linear springs, and viscous damping. Constant forces balanced at equilibrium have already been subtracted. The model has <strong>two degrees of freedom</strong>, because specifying one mass’s position does not determine the other’s.</p>
+</section>
+<section id="write-the-coupled-equations-of-motion">
+<h3>Write the coupled equations of motion<a class="headerlink" href="#write-the-coupled-equations-of-motion" title="Link to this heading">#</a></h3>
+<p>The first spring and damper depend on <span class="math notranslate nohighlight">\(x_1\)</span> and <span class="math notranslate nohighlight">\(\dot{x}_1\)</span>, while the connecting pair depends on the relative displacement <span class="math notranslate nohighlight">\(x_2-x_1\)</span> and relative velocity <span class="math notranslate nohighlight">\(\dot{x}_2-\dot{x}_1\)</span>. Define the signed force contributions by</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+F_{k1}&amp;=k_1x_1, &amp; F_{b1}&amp;=b_1\dot{x}_1,\\
+F_{k2}&amp;=k_2(x_2-x_1), &amp; F_{b2}&amp;=b_2(\dot{x}_2-\dot{x}_1).
+\end{aligned}\end{split}\]</div>
+<p>The connecting forces act with opposite signs on the two masses, as shown in <a class="reference internal" href="#fig-ch10-two-mass-forces"><span class="std std-numref">Fig. 48</span></a>.</p>
+<figure class="align-center" id="fig-ch10-two-mass-forces">
+<a class="reference internal image-reference" href="_images/mdof-two-mass-force-diagrams.svg"><img alt="Signed force diagrams for two connected masses. The support spring and damper act to the left on mass one, while the connecting forces act to its right and to the left on mass two. The applied input force acts to the right on mass two." src="_images/mdof-two-mass-force-diagrams.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 48 </span><span class="caption-text">Positive directions for the signed spring, damping, and input forces. A negative force value reverses its indicated direction.</span><a class="headerlink" href="#fig-ch10-two-mass-forces" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Applying Newton’s second law to each mass gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-two-mass-force-balances">
+<span class="eqno">(30)<a class="headerlink" href="#equation-eq-ch10-two-mass-force-balances" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+m_1\ddot{x}_1
+&amp;=-k_1x_1-b_1\dot{x}_1
++k_2(x_2-x_1)+b_2(\dot{x}_2-\dot{x}_1),\\
+m_2\ddot{x}_2
+&amp;=-k_2(x_2-x_1)-b_2(\dot{x}_2-\dot{x}_1)+u.
+\end{aligned}\end{split}\]</div>
+<p>Collecting the terms associated with each coordinate,</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-two-mass-collected">
+<span class="eqno">(31)<a class="headerlink" href="#equation-eq-ch10-two-mass-collected" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+m_1\ddot{x}_1+(b_1+b_2)\dot{x}_1+(k_1+k_2)x_1
+-b_2\dot{x}_2-k_2x_2&amp;=0,\\
+m_2\ddot{x}_2+b_2\dot{x}_2+k_2x_2
+-b_2\dot{x}_1-k_2x_1&amp;=u.
+\end{aligned}\end{split}\]</div>
+<p>Each equation contains both coordinates. The input acts directly on <span class="math notranslate nohighlight">\(m_2\)</span>, but it also moves <span class="math notranslate nohighlight">\(m_1\)</span> through the connecting spring and damper. This is the coupling that makes the model more involved than two independent single-mass systems.</p>
+</section>
+<section id="try-eliminating-one-coordinate">
+<h3>Try eliminating one coordinate<a class="headerlink" href="#try-eliminating-one-coordinate" title="Link to this heading">#</a></h3>
+<p>We can still use the scalar transfer-function approach developed earlier. Taking Laplace transforms with <strong>zero initial state</strong> gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\bigl[m_1s^2+(b_1+b_2)s+k_1+k_2\bigr]X_1
+-(b_2s+k_2)X_2&amp;=0,\\
+-(b_2s+k_2)X_1+\bigl[m_2s^2+b_2s+k_2\bigr]X_2&amp;=U.
+\end{aligned}\end{split}\]</div>
+<p>To keep the elimination readable, introduce the temporary abbreviations</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+D_1(s)&amp;=m_1s^2+(b_1+b_2)s+k_1+k_2,\\
+D_2(s)&amp;=m_2s^2+b_2s+k_2,\\
+H(s)&amp;=b_2s+k_2.
+\end{aligned}\end{split}\]</div>
+<p>The first equation gives <span class="math notranslate nohighlight">\(X_1=(H/D_1)X_2\)</span>. Substituting this into the second gives</p>
+<div class="math notranslate nohighlight">
+\[\left(D_2-\frac{H^2}{D_1}\right)X_2=U.\]</div>
+<p>After rearranging, the two displacement transfer functions are</p>
+<div class="math notranslate nohighlight">
+\[\frac{X_1(s)}{U(s)}=\frac{H(s)}{\Delta(s)},
+\qquad
+\frac{X_2(s)}{U(s)}=\frac{D_1(s)}{\Delta(s)},\]</div>
+<p>where</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\Delta(s)={}&amp;D_1(s)D_2(s)-H(s)^2\\
+={}&amp;\bigl[m_1s^2+(b_1+b_2)s+k_1+k_2\bigr]\\
+&amp;\quad{}\times\bigl[m_2s^2+b_2s+k_2\bigr]-(b_2s+k_2)^2.
+\end{aligned}\end{split}\]</div>
+<p>Even with only two masses, eliminating one coordinate produces nested fractions and a fourth-order common denominator containing products of the model parameters. We can carry out the calculation, but the scalar expressions grow quickly as more coordinates are added. They also make the simple pattern of connections between neighboring masses harder to see.</p>
+</section>
+<section id="what-changes-when-we-add-more-masses">
+<h3>What changes when we add more masses?<a class="headerlink" href="#what-changes-when-we-add-more-masses" title="Link to this heading">#</a></h3>
+<p>A more detailed lumped model can retain three, four, or many more displacement coordinates along the beam. Each new mass adds an equation of motion and couples it to the equations for its neighbors. Before proceeding, use the two-mass equations to predict how that pattern extends.</p>
+<div class="exercise admonition" id="ch7-n-chain-msd">
+
+<p class="admonition-title"><span class="caption-number">Exercise 18 </span> (Extend the chain)</p>
+<section id="exercise-content">
+<p>Extend the model to a chain of <span class="math notranslate nohighlight">\(n\)</span> masses. The first mass is connected to the fixed support by <span class="math notranslate nohighlight">\(k_1,b_1\)</span>; for <span class="math notranslate nohighlight">\(i\geq2\)</span>, the pair <span class="math notranslate nohighlight">\(k_i,b_i\)</span> connects masses <span class="math notranslate nohighlight">\(i-1\)</span> and <span class="math notranslate nohighlight">\(i\)</span>. The last mass has no connection beyond it, and the input <span class="math notranslate nohighlight">\(u(t)\)</span> acts on that last mass.</p>
+<ol class="arabic simple">
+<li><p>Write the equations of motion for chains of three and four masses.</p></li>
+<li><p>In the equation for an interior mass <span class="math notranslate nohighlight">\(m_i\)</span>, which displacement and velocity coordinates appear? What determines the coefficients of its own coordinate and those of its neighbors?</p></li>
+<li><p>Extrapolate to <span class="math notranslate nohighlight">\(100\)</span> masses. How many scalar equations are needed? Would you want to eliminate <span class="math notranslate nohighlight">\(99\)</span> coordinates by successive substitution to obtain one transfer function?</p></li>
+<li><p>What repeating arrangement of coefficients would let you organize all these equations without writing each one separately?</p></li>
+</ol>
+</section>
+</div>
+</section>
+<section id="collect-the-equations-in-matrices">
+<h3>Collect the equations in matrices<a class="headerlink" href="#collect-the-equations-in-matrices" title="Link to this heading">#</a></h3>
+<p>For the two-mass model, collect the displacement coordinates into the vector</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}(t)=
+\begin{bmatrix}x_1(t)\\x_2(t)\end{bmatrix}.\end{split}\]</div>
+<p>Its derivatives collect the corresponding velocities and accelerations. This is a <strong>displacement-coordinate vector</strong>; a first-order state representation will also include the velocities.</p>
+<p>The coefficients in <a class="reference internal" href="#equation-eq-ch10-two-mass-collected">(31)</a> can now be arranged into matrices so that the two equations become one matrix-vector equation:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-two-msd-state-equation">
+<span class="eqno">(32)<a class="headerlink" href="#equation-eq-ch7-two-msd-state-equation" title="Link to this equation">#</a></span>\[M\ddot{\mathbf{x}}+C\dot{\mathbf{x}}+K\mathbf{x}=Bu,\]</div>
+<p>with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+M&amp;=\begin{bmatrix}m_1&amp;0\\0&amp;m_2\end{bmatrix},
+&amp;
+C&amp;=\begin{bmatrix}b_1+b_2&amp;-b_2\\-b_2&amp;b_2\end{bmatrix},\\
+K&amp;=\begin{bmatrix}k_1+k_2&amp;-k_2\\-k_2&amp;k_2\end{bmatrix},
+&amp;
+B&amp;=\begin{bmatrix}0\\1\end{bmatrix}.
+\end{aligned}\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(M\)</span> is the <strong>mass matrix</strong>, <span class="math notranslate nohighlight">\(C\)</span> the <strong>damping matrix</strong>, <span class="math notranslate nohighlight">\(K\)</span> the <strong>stiffness matrix</strong>, and <span class="math notranslate nohighlight">\(B\)</span> describes where the input force acts. Multiplying out the first and second rows recovers the two scalar equations.</p>
+<p>The matrix entries make the connection pattern visible. Each diagonal stiffness or damping entry collects the elements attached to that mass, while the off-diagonal entries contain the negative coefficients of the elements shared by two masses. For a chain, only neighboring masses are directly connected, so the stiffness and damping matrices have nonzero entries only on the main diagonal and the diagonals immediately beside it. Adding masses extends this pattern.</p>
+<p>The same notation accommodates <span class="math notranslate nohighlight">\(n\)</span> displacement coordinates and multiple inputs:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-general-2nd-order-dynamics">
+<span class="eqno">(33)<a class="headerlink" href="#equation-eq-ch7-general-2nd-order-dynamics" title="Link to this equation">#</a></span>\[M\ddot{\mathbf{x}}+C\dot{\mathbf{x}}+K\mathbf{x}=B\mathbf{u}.\]</div>
+<p>Now <span class="math notranslate nohighlight">\(M,C,K\in\mathbb{R}^{n\times n}\)</span>, and <span class="math notranslate nohighlight">\(B\in\mathbb{R}^{n\times m}\)</span> for <span class="math notranslate nohighlight">\(m\)</span> inputs. The number of scalar equations has not changed, but the vector and matrix representation organizes them in a compact form that preserves the coupling structure and supports systematic analysis.</p>
+<p>We now have an <strong>equation of motion</strong> with the same form as those studied earlier, expressed using vectors and matrices to capture multiple degrees of freedom and their interactions. Our approach to analyzing the response and understanding the system’s behavior will follow familiar ideas, but the algebra must account for these vector and matrix quantities. Dimensions must be compatible, the order of matrix multiplication matters, and operations that previously involved scalar division may now require solving a system of linear equations. Keeping these differences in mind will let us extend our earlier methods to systems with many variables.</p>
+</section>
+</section>
+<section id="state-space-dynamics">
+<h2>State-space dynamics<a class="headerlink" href="#state-space-dynamics" title="Link to this heading">#</a></h2>
+<p>Recall from Chapter 1 when we introduced the notion of <em>state</em> as a minimal list of quantities that fully describes a dynamical system. How the state changes over time is described by a <strong>first-order ordinary differential equation</strong> <span class="math notranslate nohighlight">\(\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})\)</span> where <span class="math notranslate nohighlight">\(f\)</span> is vector-valued function which takes in state and control as inputs, and the control <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> is an external input into the system whose value can be chosen by, for example, a human or algorithm.
+While the dynamics function <span class="math notranslate nohighlight">\(f\)</span> can be generally complex and nonlinear, in this course, we are restricting our analysis to LTI systems as this class of system exhibits nice properties that make analysis and control synthesis tractable.
+Thus we define LTI state space dynamics, which can be viewed as a generalized representation to many of the MSD systems we have seen so far.</p>
+<div class="definition admonition">
+<p class="admonition-title">Definition (LTI state space dynamics)</p>
+<p>The state-space representation for a linear time-invariant dynamical system is given by</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-state-space-dynamics">
+<span class="eqno">(34)<a class="headerlink" href="#equation-eq-ch7-state-space-dynamics" title="Link to this equation">#</a></span>\[\begin{split}    \dot{\mathbf{x}} &amp;= A\mathbf{x} + B\mathbf{u} \\
+    \mathbf{y} &amp;= C\mathbf{x} + D\mathbf{u}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(x \in \mathbb{R}^{n}\)</span> is the <strong>state</strong> of the system, <span class="math notranslate nohighlight">\(u \in \mathbb{R}^{m}\)</span> is the system <strong>input</strong>, and <span class="math notranslate nohighlight">\(y \in \mathbb{R}^{p}\)</span> is the system <strong>output</strong>.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A \in \mathbb{R}^{n \times n}\)</span> is known as the <strong>system matrix</strong> (which governs the system’s passive dynamics)</p></li>
+<li><p><span class="math notranslate nohighlight">\(B \in \mathbb{R}^{n \times m}\)</span> is known as the <strong>control matrix</strong> (which governs the system dynamics with respect to the control input)</p></li>
+<li><p><span class="math notranslate nohighlight">\(C \in \mathbb{R}^{p \times n}\)</span> is known as the <strong>output matrix</strong> (which governs the relationship between the state and the measured output)</p></li>
+<li><p><span class="math notranslate nohighlight">\(D \in \mathbb{R}^{p \times m}\)</span> is known as the <strong>feedthrough matrix</strong> (which governs the relationship between the input and output; often this is 0)</p></li>
+</ul>
+</div>
+<p>We will now show how to obtain the solution for the state <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> from a first-principles approach. Once you understand how this solution is obtained, you can use it moving forward. We will use many of the operations introduced earlier, taking care to respect the dimensions of the vectors and matrices involved.</p>
+<p>Taking the Laplace transform of both sides, we obtain:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+s X(s) - x_0 &amp;= A X(s) + B U(s)\\
+Y(s) &amp;= C X(s) + D U(s)
+\end{split}\]</div>
+<p>Rearrange the first equation:</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">Matrix inverse, not scalar division</p>
+<p>The quantity <span class="math notranslate nohighlight">\(sI-A\)</span> is an <span class="math notranslate nohighlight">\(n\times n\)</span> matrix, so we cannot divide by it as we would a scalar. Instead, multiply both sides <strong>on the left</strong> by <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span>, wherever the inverse exists. The order matters because matrix multiplication is generally not commutative.</p>
+</aside>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+(sI - A) X(s) = x_0 + B U(s)\\
+\implies X(s) = (sI - A)^{-1} B U(s) + (sI - A)^{-1} x_0
+\end{split}\]</div>
+<p>In the above, the first term is the response due to input and the second term is the response due to initial conditions.</p>
+<p>Substituting <span class="math notranslate nohighlight">\(X(s)\)</span> into the output equation:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+Y(s) = C X(s) + D U(s)\\
+Y(s) = C \left[ (sI - A)^{-1} B U(s) + (sI - A)^{-1} x_0 \right] + D U(s)
+\end{split}\]</div>
+<div class="math notranslate nohighlight">
+\[
+\implies Y(s) = C (sI - A)^{-1} B U(s) + C (sI - A)^{-1} x_0 + D U(s)
+\]</div>
+<div class="definition admonition">
+<p class="admonition-title">Definition (Inverse Laplace of <span class="math notranslate nohighlight">\((sI - A)^{-1}\)</span>)</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}    (sI-A)^{-1} &amp;= \frac{1}{s} \left(I - \frac{A}{s}\right)^{-1}\\
+                &amp;= \frac{I}{s} + \frac{A}{s^2} + \frac{A^2}{s^3} + \ldots\\
+    \mathcal{L}^{-1}\lbrace (sI-A)^{-1} \rbrace &amp;= I + tA + \frac{(tA)^2}{2!} + \ldots\\
+    &amp;= e^{At} \quad \text{(Matrix exponential)}\end{split}\]</div>
+</div>
+<p>To take the inverse Laplace transform of the input-dependent term, we use the <strong>convolution property</strong>. Since <span class="math notranslate nohighlight">\(\mathcal{L}^{-1}\{(sI-A)^{-1}\}=e^{At}\)</span>, the product <span class="math notranslate nohighlight">\((sI-A)^{-1}BU(s)\)</span> becomes the convolution of <span class="math notranslate nohighlight">\(e^{At}\)</span> with <span class="math notranslate nohighlight">\(B\mathbf{u}(t)\)</span>. Inverting the remaining terms gives the initial-state contribution and direct feedthrough:</p>
+<aside class="margin sidebar">
+<p class="sidebar-title">Recall the convolution property</p>
+<p>For causal signals with Laplace transforms <span class="math notranslate nohighlight">\(F(s)\)</span> and <span class="math notranslate nohighlight">\(G(s)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+&amp;\mathcal{L}^{-1}\{F(s)G(s)\}\\
+&amp;\quad=\int_0^t f(t-\tau)g(\tau)\,d\tau.
+\end{aligned}\end{split}\]</div>
+<p>The same rule applies to compatible matrix and vector factors, preserving their multiplication order. Here the kernel is <span class="math notranslate nohighlight">\(e^{A(t-\tau)}\)</span>, and the input factor is <span class="math notranslate nohighlight">\(B\mathbf{u}(\tau)\)</span>.</p>
+</aside>
+<div class="math notranslate nohighlight" id="equation-eq-ch7-state-space-solution">
+<span class="eqno">(35)<a class="headerlink" href="#equation-eq-ch7-state-space-solution" title="Link to this equation">#</a></span>\[\begin{split}\mathbf{x}(t) = \int_0^t e^{A(t-\tau)} B \mathbf{u}(\tau) d \tau + e^{A t} \mathbf{x}(0)\\
+\mathbf{y}(t)=\int_0^t Ce^{A(t-\tau)} B \mathbf{u}(\tau) d \tau + Ce^{A t} \mathbf{x}(0) + D\mathbf{u}(t)\\\end{split}\]</div>
+<p>What have we shown? For any state space dynamics, the state (and output) at any time can be determined by the above equations which require knowledge of the system matrices, initial state, and control signal.</p>
+</section>
+<section id="converting-n-order-systems-into-a-first-order-system">
+<h2>Converting n-order systems into a first-order system<a class="headerlink" href="#converting-n-order-systems-into-a-first-order-system" title="Link to this heading">#</a></h2>
+<p>State-space dynamics use first-order derivatives, while the mechanical equations derived above contain second-order derivatives. We connect these representations through <strong>state augmentation</strong>: include additional variables in the state so that its derivative can be expressed using only the state and the input. For a higher-order scalar ODE, this means including the variable and its derivatives up to one order below the highest derivative.</p>
+<p>For a mechanical model with <span class="math notranslate nohighlight">\(n\)</span> displacement coordinates, include both the coordinates and their velocities:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}=\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix}
+\in\mathbb{R}^{2n},
+\qquad
+\dot{\mathbf{q}}=\begin{bmatrix}\dot{\mathbf{x}}\\\ddot{\mathbf{x}}\end{bmatrix}.\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(n\)</span> counts the displacement coordinates, so the augmented state has <span class="math notranslate nohighlight">\(2n\)</span> entries. For the two-mass system, <span class="math notranslate nohighlight">\(n=2\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}=\begin{bmatrix}x_1\\x_2\\\dot{x}_1\\\dot{x}_2\end{bmatrix},
+\qquad
+\dot{\mathbf{q}}=\begin{bmatrix}\dot{x}_1\\\dot{x}_2\\\ddot{x}_1\\\ddot{x}_2\end{bmatrix}.\end{split}\]</div>
+<section id="obtain-the-acceleration-equation">
+<h3>Obtain the acceleration equation<a class="headerlink" href="#obtain-the-acceleration-equation" title="Link to this heading">#</a></h3>
+<p>Start with the second-order equation of motion in <a class="reference internal" href="#equation-eq-ch7-general-2nd-order-dynamics">(33)</a>:</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{\mathbf{x}}+C\dot{\mathbf{x}}+K\mathbf{x}=B\mathbf{u}.\]</div>
+<p>Move the damping and stiffness terms to the right-hand side, then multiply <strong>on the left</strong> by <span class="math notranslate nohighlight">\(M^{-1}\)</span>, assuming the mass matrix is invertible:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+M\ddot{\mathbf{x}}&amp;=-K\mathbf{x}-C\dot{\mathbf{x}}+B\mathbf{u},\\
+\ddot{\mathbf{x}}&amp;=-M^{-1}K\mathbf{x}-M^{-1}C\dot{\mathbf{x}}+M^{-1}B\mathbf{u}.
+\end{aligned}\end{split}\]</div>
+<p>This is the <strong>bottom block row</strong> of the first-order dynamics: it determines the derivatives of the velocity entries in <span class="math notranslate nohighlight">\(\mathbf{q}\)</span>. The stiffness and damping terms have negative signs because they were moved across the equality; the input term retains its positive sign. Keep the matrix products in the indicated order.</p>
+<p>The <strong>top block row</strong> simply states that the derivative of displacement is velocity:</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{x}}=0_{n\times n}\mathbf{x}+I_n\dot{\mathbf{x}}+0_{n\times m}\mathbf{u}.\]</div>
+</section>
+<section id="assemble-the-block-matrices">
+<h3>Assemble the block matrices<a class="headerlink" href="#assemble-the-block-matrices" title="Link to this heading">#</a></h3>
+<p>Stacking these two relations gives</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-block-first-order">
+<span class="eqno">(36)<a class="headerlink" href="#equation-eq-ch10-block-first-order" title="Link to this equation">#</a></span>\[\begin{split}\dot{\mathbf{q}}=
+\underbrace{\begin{bmatrix}
+0_{n\times n}&amp;I_n\\
+-M^{-1}K&amp;-M^{-1}C
+\end{bmatrix}}_{A_q\,\in\,\mathbb{R}^{2n\times2n}}
+\underbrace{\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix}}_{\mathbf{q}}
++\underbrace{\begin{bmatrix}0_{n\times m}\\M^{-1}B\end{bmatrix}}_{B_q\,\in\,\mathbb{R}^{2n\times m}}
+\mathbf{u}.\end{split}\]</div>
+<p>These are <strong>block matrices</strong>: each displayed entry is itself a matrix. In <span class="math notranslate nohighlight">\(A_q\)</span>, the zero block, identity block, and the products <span class="math notranslate nohighlight">\(-M^{-1}K\)</span> and <span class="math notranslate nohighlight">\(-M^{-1}C\)</span> are all <span class="math notranslate nohighlight">\(n\times n\)</span>. Thus, two block rows and two block columns give an ordinary matrix with <span class="math notranslate nohighlight">\(2n\)</span> rows and <span class="math notranslate nohighlight">\(2n\)</span> columns. In <span class="math notranslate nohighlight">\(B_q\)</span>, both blocks are <span class="math notranslate nohighlight">\(n\times m\)</span>, so stacking them gives <span class="math notranslate nohighlight">\(2n\)</span> rows and <span class="math notranslate nohighlight">\(m\)</span> columns. We use the subscript <span class="math notranslate nohighlight">\(q\)</span> to distinguish the augmented input matrix <span class="math notranslate nohighlight">\(B_q\)</span> from the original force-distribution matrix <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\times1\)</span> each</p></td>
+<td><p>Displacement and velocity vectors</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\mathbf{q}\)</span>, <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2n\times1\)</span> each</p></td>
+<td><p>Augmented state and its derivative</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathbf{u}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(m\times1\)</span></p></td>
+<td><p>Input vector</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(M,C,K,M^{-1}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\times n\)</span> each</p></td>
+<td><p>Mechanical coefficient matrices and inverse mass matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n\times m\)</span></p></td>
+<td><p>Input forces in the second-order equations</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(A_q\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2n\times2n\)</span></p></td>
+<td><p>First-order system matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(B_q\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2n\times m\)</span></p></td>
+<td><p>First-order input matrix</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Multiplying out the top and bottom block rows of <a class="reference internal" href="#equation-eq-ch10-block-first-order">(36)</a> recovers <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}\)</span> and the acceleration equation, respectively. The full expression therefore has the standard form <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A_q\mathbf{q}+B_q\mathbf{u}\)</span>, with both terms on the right having size <span class="math notranslate nohighlight">\(2n\times1\)</span>.</p>
+<p>For the two-mass model with one applied force, <span class="math notranslate nohighlight">\(n=2\)</span> and <span class="math notranslate nohighlight">\(m=1\)</span>. Substituting the matrices from <a class="reference internal" href="#equation-eq-ch7-two-msd-state-equation">(32)</a> makes the individual scalar entries explicit:</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-two-mass-first-order">
+<span class="eqno">(37)<a class="headerlink" href="#equation-eq-ch10-two-mass-first-order" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+A_q&amp;=\begin{bmatrix}
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1\\
+-\dfrac{k_1+k_2}{m_1}&amp;\dfrac{k_2}{m_1}&amp;-\dfrac{b_1+b_2}{m_1}&amp;\dfrac{b_2}{m_1}\\
+\dfrac{k_2}{m_2}&amp;-\dfrac{k_2}{m_2}&amp;\dfrac{b_2}{m_2}&amp;-\dfrac{b_2}{m_2}
+\end{bmatrix},\\[6pt]
+B_q&amp;=\begin{bmatrix}0\\0\\0\\1/m_2\end{bmatrix}.
+\end{aligned}\end{split}\]</div>
+<p>The system matrix is <span class="math notranslate nohighlight">\(4\times4\)</span> and the input matrix is <span class="math notranslate nohighlight">\(4\times1\)</span>. The last two rows reproduce the force balances divided by their respective masses. Only the last entry of <span class="math notranslate nohighlight">\(B_q\)</span> is nonzero because the input force acts directly on <span class="math notranslate nohighlight">\(m_2\)</span>; its effect on <span class="math notranslate nohighlight">\(m_1\)</span> is transmitted through the coupled dynamics.</p>
+</section>
+</section>
+<section id="from-representation-to-system-properties-and-responses">
+<h2>From representation to system properties and responses<a class="headerlink" href="#from-representation-to-system-properties-and-responses" title="Link to this heading">#</a></h2>
+<p>We have established a compact way to represent an MDOF system. We can now use that representation to examine its properties and predict its response: how the coordinates move over time, whether the motion decays or grows, and how the mass, damping, and stiffness affect that behavior. These are familiar questions from our earlier analysis of single-degree-of-freedom systems, but coupling means that the coordinates must now be considered together.</p>
+<p>In this section, we use <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> to denote the <strong>full state</strong>. This is a choice of naming convention: <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> now represents the augmented state called <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> above, containing both the position and velocity variables for a second-order MDOF system. With <span class="math notranslate nohighlight">\(n\)</span> degrees of freedom, this state has <span class="math notranslate nohighlight">\(2n\)</span> entries. We also write <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> for the augmented state-space matrices previously denoted <span class="math notranslate nohighlight">\(A_q\)</span> and <span class="math notranslate nohighlight">\(B_q\)</span>.</p>
+<p>For the dynamics <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}=A\mathbf{x}+B\mathbf{u}\)</span>, the solution derived in <a class="reference internal" href="#equation-eq-ch7-state-space-solution">(35)</a> becomes</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=e^{At}\mathbf{x}(0)
++\int_0^t e^{A(t-\tau)}B\mathbf{u}(\tau)\,d\tau.\]</div>
+<p>The first term describes the initial-state response, while the integral describes the forced response. This expression gives us a way to calculate the motion, but understanding the motion requires a closer look at the system matrix <span class="math notranslate nohighlight">\(A\)</span>. In particular, a coupled system can exhibit several characteristic patterns of motion, each with its own time dependence. An initial displacement or an applied force can excite more than one of these patterns, so the response of an individual coordinate may contain several contributions.</p>
+<p>Our next step is to relate these patterns and their time dependence to the eigenvectors and eigenvalues of the system matrix. This will connect the vector and matrix representation to physical properties such as natural frequencies, decay rates, and stability, and help us interpret the response of the complete MDOF system.</p>
+<section id="the-characteristic-equation-and-eigenvalues">
+<h3>The characteristic equation and eigenvalues<a class="headerlink" href="#the-characteristic-equation-and-eigenvalues" title="Link to this heading">#</a></h3>
+<p>Recall that a <strong>transfer function</strong> describes the relationship between an input and an output in the Laplace domain, assuming <strong>zero initial state</strong>. For a single input <span class="math notranslate nohighlight">\(u(t)\)</span> and output <span class="math notranslate nohighlight">\(x(t)\)</span>, we previously wrote</p>
+<div class="math notranslate nohighlight">
+\[X(s)=G(s)U(s),
+\qquad G(s)=\frac{X(s)}{U(s)}.\]</div>
+<p>In our state-space notation, <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> denotes the full state and <span class="math notranslate nohighlight">\(\mathbf{y}\)</span> denotes the selected output. Set <span class="math notranslate nohighlight">\(\mathbf{x}(0)=0\)</span> and assume <strong><span class="math notranslate nohighlight">\(D=0\)</span></strong>, so that the output has no direct feedthrough from the input. The transformed equations then give</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-state-space-transfer">
+<span class="eqno">(38)<a class="headerlink" href="#equation-eq-ch10-state-space-transfer" title="Link to this equation">#</a></span>\[\begin{split}\begin{aligned}
+X(s)&amp;=\underbrace{(sI-A)^{-1}B}_{G_x(s)}U(s),\\
+Y(s)&amp;=\underbrace{C(sI-A)^{-1}B}_{G(s)}U(s).
+\end{aligned}\end{split}\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(G_x(s)\)</span> maps the input to the state, while <span class="math notranslate nohighlight">\(G(s)\)</span> maps the input to the selected output. With multiple inputs and outputs, these are <strong>transfer matrices</strong>: each entry describes an output-to-input relationship with the other inputs set to zero. We use matrix multiplication to express these relationships.</p>
+<p>Both expressions contain <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span>. From linear algebra, the inverse of a square matrix can be written using its determinant and adjugate:</p>
+<div class="math notranslate nohighlight">
+\[(sI-A)^{-1}=\frac{\operatorname{adj}(sI-A)}{\det(sI-A)},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\operatorname{adj}\)</span> denotes the adjugate, the transpose of the cofactor matrix. Consequently,</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{C\operatorname{adj}(sI-A)B}{\det(sI-A)}.\]</div>
+<p>The denominator here is a scalar polynomial, even though the numerator may be a matrix. If the state has <span class="math notranslate nohighlight">\(N\)</span> entries, then <span class="math notranslate nohighlight">\(A\in\mathbb{R}^{N\times N}\)</span> and <span class="math notranslate nohighlight">\(\det(sI-A)\)</span> is a polynomial of degree <span class="math notranslate nohighlight">\(N\)</span>. For the augmented mechanical model, <span class="math notranslate nohighlight">\(N=2n\)</span>.</p>
+<p>As in our earlier transfer-function analysis, the denominator identifies the values of <span class="math notranslate nohighlight">\(s\)</span> at which poles can occur. The <strong>characteristic polynomial of <span class="math notranslate nohighlight">\(A\)</span></strong> is <span class="math notranslate nohighlight">\(p_A(s)=\det(sI-A)\)</span>, and the state-space <strong>characteristic equation</strong> is</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-characteristic-equation">
+<span class="eqno">(39)<a class="headerlink" href="#equation-eq-ch10-characteristic-equation" title="Link to this equation">#</a></span>\[\boxed{\det(sI-A)=0.}\]</div>
+<p>This equation should look familiar from linear algebra. A value <span class="math notranslate nohighlight">\(s=\lambda\)</span> satisfies <span class="math notranslate nohighlight">\(\det(\lambda I-A)=0\)</span> precisely when <span class="math notranslate nohighlight">\(\lambda I-A\)</span> is singular. There is then a nonzero vector <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> such that</p>
+<div class="math notranslate nohighlight">
+\[(\lambda I-A)\mathbf{v}=0
+\quad\Longleftrightarrow\quad
+A\mathbf{v}=\lambda\mathbf{v}.\]</div>
+<p>This is the defining relationship for an <strong>eigenvalue</strong> <span class="math notranslate nohighlight">\(\lambda\)</span> and its <strong>eigenvector</strong> <span class="math notranslate nohighlight">\(\mathbf{v}\)</span>. Therefore, <strong>the characteristic roots, and the poles of <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span>, are the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span></strong>. When all state modes appear in the input–output transfer function, this gives the direct connection</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\text{transfer-function poles}=\text{eigenvalues of }A.}\]</div>
+<aside class="margin sidebar">
+<p class="sidebar-title">What if a mode does not appear in the transfer function?</p>
+<p>As noted in Chapter 4, pole–zero cancellations can hide internal dynamics from an input–output description. An eigenvalue may be absent from a reduced transfer function if the input cannot excite its mode or the selected output cannot reveal it. The characteristic equation <span class="math notranslate nohighlight">\(\det(sI-A)=0\)</span> still includes that state mode.</p>
+</aside>
+<p>Computing the eigenvalues of the system matrix therefore connects our MDOF state-space model to the pole-based analysis developed earlier. The eigenvectors provide additional information about how the state variables participate in each mode.</p>
+<div class="example admonition" id="ch10-example-characteristic-equation">
+<p class="admonition-title">Example: Recovering the mass–spring–damper characteristic equation</p>
+<p>For <span class="math notranslate nohighlight">\(m\ddot{y}+b\dot{y}+ky=u\)</span>, take the state <span class="math notranslate nohighlight">\(\mathbf{x}=[y,\dot{y}]^T\)</span>. With <span class="math notranslate nohighlight">\(m&gt;0\)</span>, its system matrix is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{bmatrix}0&amp;1\\-k/m&amp;-b/m\end{bmatrix}.\end{split}\]</div>
+<p>The characteristic polynomial is</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\det(sI-A)
+=\det\begin{bmatrix}s&amp;-1\\k/m&amp;s+b/m\end{bmatrix}
+=s^2+\frac{b}{m}s+\frac{k}{m}.\end{split}\]</div>
+<p>Setting this equal to zero and multiplying by <span class="math notranslate nohighlight">\(m\)</span> gives <span class="math notranslate nohighlight">\(ms^2+bs+k=0\)</span>. This is the same characteristic equation obtained from the force-to-displacement transfer function</p>
+<div class="math notranslate nohighlight">
+\[G(s)=\frac{Y(s)}{U(s)}=\frac{1}{ms^2+bs+k}.\]</div>
+<p>Here no factors cancel, so the transfer-function poles are exactly the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span>.</p>
+</div>
+<p>The <strong>interpretation of the poles and eigenvalues remains the same as before</strong>. A negative real part gives a decaying exponential contribution, a positive real part gives a growing contribution, and the magnitude of the imaginary part sets the angular frequency of an oscillatory contribution. The eigenvalues therefore tell us about the time behavior of the motion, just as poles did in the scalar models.</p>
+<p>The main difference is that an MDOF response can combine several <strong>modes</strong>, or characteristic patterns of motion involving multiple coordinates. An eigenvalue determines the time dependence of its associated mode, while the corresponding eigenvector describes how the state variables participate in that pattern. A complex-conjugate eigenvalue pair together describes a real oscillatory mode. Consequently, the motion of one coordinate can contain contributions from several modes, each with its own decay rate and frequency. The next chapter on <strong>modal decomposition</strong> develops this connection and shows how to analyze these contributions separately.</p>
+</section>
+<section id="analyzing-the-time-response">
+<h3>Analyzing the time response<a class="headerlink" href="#analyzing-the-time-response" title="Link to this heading">#</a></h3>
+<p>The eigenvalues describe the time dependence that the system can exhibit. The actual response also depends on <strong>how the system is initialized and how it is forced</strong>. To understand those roles, return to the solution</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-time-response-components">
+<span class="eqno">(40)<a class="headerlink" href="#equation-eq-ch10-time-response-components" title="Link to this equation">#</a></span>\[\mathbf{x}(t)=
+\underbrace{e^{At}\mathbf{x}_0}_{\text{initial-state response}}
++\underbrace{\int_0^t e^{A(t-\tau)}B\mathbf{u}(\tau)\,d\tau}_{\text{forced response}},
+\qquad \mathbf{x}_0=\mathbf{x}(0).\]</div>
+<p>We continue to use <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> for the full state, including positions and velocities in the augmented mechanical model. Also retain <span class="math notranslate nohighlight">\(D=0\)</span>, so the measured output is <span class="math notranslate nohighlight">\(\mathbf{y}(t)=C\mathbf{x}(t)\)</span>.</p>
+<section id="what-does-the-matrix-exponential-do">
+<h4>What does the matrix exponential do?<a class="headerlink" href="#what-does-the-matrix-exponential-do" title="Link to this heading">#</a></h4>
+<p>The matrix <span class="math notranslate nohighlight">\(\Phi(t)=e^{At}\)</span> is called the <strong>state-transition matrix</strong>. It propagates an initial state forward in time when the input is zero:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}_{\mathrm{initial}}(t)=\Phi(t)\mathbf{x}_0.\]</div>
+<p>If the state has <span class="math notranslate nohighlight">\(N\)</span> entries, <span class="math notranslate nohighlight">\(\Phi(t)\)</span> is <span class="math notranslate nohighlight">\(N\times N\)</span>. Its exponential is defined by matrix products,</p>
+<div class="math notranslate nohighlight">
+\[\Phi(t)=I+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots.\]</div>
+<p>We do not exponentiate the individual entries of <span class="math notranslate nohighlight">\(A\)</span> separately. For example, when <span class="math notranslate nohighlight">\(A=0\)</span>, this definition gives <span class="math notranslate nohighlight">\(\Phi(t)=I\)</span>, so every initial-state component remains unchanged. The identities <span class="math notranslate nohighlight">\(\Phi(0)=I\)</span> and <span class="math notranslate nohighlight">\(\dot{\Phi}(t)=A\Phi(t)\)</span> ensure that <span class="math notranslate nohighlight">\(\Phi(t)\mathbf{x}_0\)</span> satisfies both the differential equation and the initial condition.</p>
+<p>The entries of <span class="math notranslate nohighlight">\(\Phi(t)\)</span> describe how the initial-state components affect one another. In particular,</p>
+<div class="math notranslate nohighlight">
+\[x_{\mathrm{initial},i}(t)=\sum_{j=1}^{N}\Phi_{ij}(t)x_{0,j}.\]</div>
+<p>Column <span class="math notranslate nohighlight">\(j\)</span> is therefore the response to an initial state with a unit value in component <span class="math notranslate nohighlight">\(j\)</span> and zeros elsewhere. Off-diagonal entries allow an initial displacement or velocity in one part of the system to produce motion in another. Thus, releasing one mass from an initial displacement can move both masses, even with no applied input.</p>
+<p>The eigenvalues retain their earlier interpretation within this matrix solution. If <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span>, the series above gives <span class="math notranslate nohighlight">\(e^{At}\mathbf{v}=e^{\lambda t}\mathbf{v}\)</span>. An initial state aligned with a real eigenvector therefore keeps that pattern while its amplitude changes as <span class="math notranslate nohighlight">\(e^{\lambda t}\)</span>. Complex-conjugate contributions combine to give real oscillatory motion. The next chapter will show how to resolve a general initial state into modal contributions.</p>
+</section>
+<section id="how-does-the-input-build-the-forced-response">
+<h4>How does the input build the forced response?<a class="headerlink" href="#how-does-the-input-build-the-forced-response" title="Link to this heading">#</a></h4>
+<p>At an earlier time <span class="math notranslate nohighlight">\(\tau\)</span>, the input contributes an incremental state change <span class="math notranslate nohighlight">\(B\mathbf{u}(\tau)\,d\tau\)</span>. The matrix <span class="math notranslate nohighlight">\(e^{A(t-\tau)}\)</span> propagates that contribution over the remaining time from <span class="math notranslate nohighlight">\(\tau\)</span> to <span class="math notranslate nohighlight">\(t\)</span>. The convolution integral in <a class="reference internal" href="#equation-eq-ch10-time-response-components">(40)</a> adds all these propagated contributions. The matrix <span class="math notranslate nohighlight">\(B\)</span> determines where the input enters the state dynamics, and the system matrix <span class="math notranslate nohighlight">\(A\)</span> determines how its effects spread through the coupled system.</p>
+<p>The initial-state and forced contributions are added <strong>component by component</strong>. To obtain a particular measured output, apply <span class="math notranslate nohighlight">\(C\)</span> to their sum. For the two-mass state <span class="math notranslate nohighlight">\([x_1,x_2,\dot{x}_1,\dot{x}_2]^T\)</span>, for example, the first two entries give the displacement histories, while the last two give the velocity histories.</p>
+<p>Removing the input does not generally stop the motion immediately. If the input becomes zero after time <span class="math notranslate nohighlight">\(T\)</span>, the subsequent response is</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=e^{A(t-T)}\mathbf{x}(T),\qquad t\geq T.\]</div>
+<p>The state at <span class="math notranslate nohighlight">\(T\)</span> retains the effect of the earlier forcing and becomes the initial state for the remaining motion.</p>
+</section>
+<section id="constant-inputs-and-the-approach-to-equilibrium">
+<h4>Constant inputs and the approach to equilibrium<a class="headerlink" href="#constant-inputs-and-the-approach-to-equilibrium" title="Link to this heading">#</a></h4>
+<p>For a constant input <span class="math notranslate nohighlight">\(\mathbf{u}_0\)</span>, an equilibrium state <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathrm{eq}}\)</span> satisfies</p>
+<div class="math notranslate nohighlight">
+\[0=A\mathbf{x}_{\mathrm{eq}}+B\mathbf{u}_0.\]</div>
+<p>Subtract this balance from the state equation. The deviation <span class="math notranslate nohighlight">\(\mathbf{z}=\mathbf{x}-\mathbf{x}_{\mathrm{eq}}\)</span> satisfies <span class="math notranslate nohighlight">\(\dot{\mathbf{z}}=A\mathbf{z}\)</span>, giving</p>
+<div class="math notranslate nohighlight" id="equation-eq-ch10-constant-input-response">
+<span class="eqno">(41)<a class="headerlink" href="#equation-eq-ch10-constant-input-response" title="Link to this equation">#</a></span>\[\mathbf{x}(t)=\mathbf{x}_{\mathrm{eq}}
++e^{At}\bigl(\mathbf{x}_0-\mathbf{x}_{\mathrm{eq}}\bigr).\]</div>
+<p>Thus, the motion about equilibrium follows the same initial-state dynamics. If every eigenvalue of <span class="math notranslate nohighlight">\(A\)</span> has a negative real part, <span class="math notranslate nohighlight">\(e^{At}\to0\)</span>, and the response approaches <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathrm{eq}}\)</span>. Its path to equilibrium can contain several decay rates and oscillation frequencies. An undamped system can instead continue oscillating about an equilibrium without settling there, just as in our earlier scalar models.</p>
+<p>The two terms in <a class="reference internal" href="#equation-eq-ch10-time-response-components">(40)</a> have distinct limits in the stable case: the initial-state response tends to zero, while the forced response to the constant input tends to <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathrm{eq}}\)</span>. The initial state affects the transient motion but not the final equilibrium for that input.</p>
+<div class="example admonition" id="ch10-example-time-response">
+<p class="admonition-title">Example: Separating the two-mass response</p>
+<p>Use the connected two-mass model with</p>
+<div class="math notranslate nohighlight">
+\[m_1=m_2=1\text{ kg},\qquad
+k_1=k_2=1\text{ N/m},\qquad
+b_1=b_2=0.4\text{ N}\!\cdot\!\text{s/m}.\]</div>
+<p>Initially, displace mass 1 by <span class="math notranslate nohighlight">\(0.1\)</span> m, leave mass 2 at its reference position, and set both velocities to zero. At <span class="math notranslate nohighlight">\(t=0\)</span>, apply a constant force of <span class="math notranslate nohighlight">\(0.1\)</span> N to mass 2. With <span class="math notranslate nohighlight">\(\mathbf{x}=[x_1,x_2,\dot{x}_1,\dot{x}_2]^T\)</span>, the state-space matrices and initial state are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{bmatrix}
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1\\
+-2&amp;1&amp;-0.8&amp;0.4\\
+1&amp;-1&amp;0.4&amp;-0.4
+\end{bmatrix},
+\qquad
+B=\begin{bmatrix}0\\0\\0\\1\end{bmatrix},
+\qquad
+\mathbf{x}_0=\begin{bmatrix}0.1\\0\\0\\0\end{bmatrix}.\end{split}\]</div>
+<p>These numerical entries use SI units, with the first two state components measured in metres and the last two in metres per second. Solving <span class="math notranslate nohighlight">\(A\mathbf{x}_{\mathrm{eq}}+B(0.1)=0\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{x}_{\mathrm{eq}}=\begin{bmatrix}0.1\\0.2\\0\\0\end{bmatrix}.\end{split}\]</div>
+<p>The displacement equilibrium can also be checked from the static spring balance <span class="math notranslate nohighlight">\(K[x_{1,\mathrm{eq}},x_{2,\mathrm{eq}}]^T=[0,0.1]^T\)</span>. The two response contributions are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\mathbf{x}_{\mathrm{initial}}(t)&amp;=e^{At}\mathbf{x}_0,\\
+\mathbf{x}_{\mathrm{forced}}(t)&amp;=\mathbf{x}_{\mathrm{eq}}-e^{At}\mathbf{x}_{\mathrm{eq}}.
+\end{aligned}\end{split}\]</div>
+<p>Their sum is exactly <a class="reference internal" href="#equation-eq-ch10-constant-input-response">(41)</a>. In <a class="reference internal" href="#fig-ch10-time-response-components"><span class="std std-numref">Fig. 49</span></a>, the initial-state displacement curves start at <span class="math notranslate nohighlight">\(0.1\)</span> m and <span class="math notranslate nohighlight">\(0\)</span> m, while both forced-response curves start at zero. The solid curves show their sum. Coupling makes both masses move, and the displacement histories contain more than one oscillatory contribution. All eigenvalues have negative real parts, so the initial-state contribution decays and the total response approaches the equilibrium displacements of <span class="math notranslate nohighlight">\(0.1\)</span> m and <span class="math notranslate nohighlight">\(0.2\)</span> m.</p>
+<figure class="align-center" id="fig-ch10-time-response-components">
+<a class="reference internal image-reference" href="_images/mdof-time-response-components.svg"><img alt="Two displacement histories for the connected two-mass system. Each panel separates the decaying initial-state response and the forced response to a constant force, with a solid curve showing their sum. Mass one approaches 0.1 metre and mass two approaches 0.2 metre." src="_images/mdof-time-response-components.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 49 </span><span class="caption-text">Initial-state, forced, and total displacement responses. The matrix exponential propagates both the initial condition and the accumulated input effects; the total response is their componentwise sum.</span><a class="headerlink" href="#fig-ch10-time-response-components" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch10-mdof-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 19 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic">
+<li><p>Consider the expression for the output in the Laplace domain:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+Y(s)={}&amp;C(sI-A)^{-1}BU(s)\\
+&amp;+C(sI-A)^{-1}x_0+DU(s).
+\end{aligned}\end{split}\]</div>
+<p>Explain where each of the three terms comes from, relating it to the state equation <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}=A\mathbf{x}+B\mathbf{u}\)</span> and the output equation <span class="math notranslate nohighlight">\(\mathbf{y}=C\mathbf{x}+D\mathbf{u}\)</span>. Which terms make up the forced response, and which term is the initial-state response? Which terms vanish when <span class="math notranslate nohighlight">\(x_0=0\)</span>, when <span class="math notranslate nohighlight">\(U(s)=0\)</span>, or when <span class="math notranslate nohighlight">\(D=0\)</span>?</p>
+</li>
+<li><p>A mechanical model has three independent displacement coordinates. How many degrees of freedom does it have, and how many entries are needed in its augmented state? Why are the three positions alone generally insufficient to determine its future motion?</p></li>
+<li><p>In the connected two-mass model, why do the stiffness and damping matrices contain off-diagonal terms? Explain the signs of those terms and the sums on the main diagonal. What pattern would you expect for a longer chain with connections only between neighbors?</p></li>
+<li><p>Consider a three-DOF mechanical system with two inputs and two measured outputs. Give the sizes of <span class="math notranslate nohighlight">\(M\)</span>, the damping matrix <span class="math notranslate nohighlight">\(C\)</span>, <span class="math notranslate nohighlight">\(K\)</span>, the mechanical input matrix <span class="math notranslate nohighlight">\(B\)</span>, the augmented matrices <span class="math notranslate nohighlight">\(A_q\)</span> and <span class="math notranslate nohighlight">\(B_q\)</span>, the output matrix <span class="math notranslate nohighlight">\(C_{\mathrm{out}}\)</span>, and the feedthrough matrix <span class="math notranslate nohighlight">\(D\)</span>. Here <span class="math notranslate nohighlight">\(C_{\mathrm{out}}\)</span> denotes the output matrix to distinguish it from the damping matrix.</p></li>
+<li><p>For an augmented state that stacks positions above velocities, explain why the top block row of the system matrix is <span class="math notranslate nohighlight">\([0\;I]\)</span>. Derive the bottom blocks <span class="math notranslate nohighlight">\(-M^{-1}K\)</span> and <span class="math notranslate nohighlight">\(-M^{-1}C\)</span> from the second-order equation of motion. Why is the bottom input block <span class="math notranslate nohighlight">\(+M^{-1}B\)</span>?</p></li>
+<li><p>When solving <span class="math notranslate nohighlight">\((sI-A)X(s)=BU(s)\)</span>, why do we multiply by <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span> instead of using scalar division? On which side must the inverse be applied, and for which values of <span class="math notranslate nohighlight">\(s\)</span> does it exist?</p></li>
+<li><p>Why is <span class="math notranslate nohighlight">\(\det(sI-A)=0\)</span> the characteristic equation of the state dynamics? Show how a nonzero vector satisfying <span class="math notranslate nohighlight">\((\lambda I-A)\mathbf{v}=0\)</span> connects a characteristic root to an eigenvalue and eigenvector of <span class="math notranslate nohighlight">\(A\)</span>.</p></li>
+<li><p>Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{bmatrix}-1&amp;0\\0&amp;-3\end{bmatrix},
+\quad B=\begin{bmatrix}1\\0\end{bmatrix},
+\quad C=\begin{bmatrix}1&amp;0\end{bmatrix},
+\quad D=0.\end{split}\]</div>
+<p>Find the eigenvalues of <span class="math notranslate nohighlight">\(A\)</span> and the transfer function <span class="math notranslate nohighlight">\(G(s)=C(sI-A)^{-1}B\)</span>. Does every eigenvalue appear as a pole of this transfer function? Explain how the input and output matrices affect the answer.</p>
+</li>
+<li><p>A four-state system has eigenvalues <span class="math notranslate nohighlight">\(-0.5\pm3i\)</span> and <span class="math notranslate nohighlight">\(-2\pm5i\)</span>. What decay rates and oscillation frequencies do these pairs imply? Which contribution decays more slowly? Can the eigenvalues alone determine the amplitude of each mass’s displacement response?</p></li>
+<li><p>What does column <span class="math notranslate nohighlight">\(j\)</span> of the state-transition matrix <span class="math notranslate nohighlight">\(\Phi(t)=e^{At}\)</span> represent? Why does <span class="math notranslate nohighlight">\(A=0\)</span> give <span class="math notranslate nohighlight">\(\Phi(t)=I\)</span>, rather than a matrix whose entries are all one? Explain why an initial displacement of one mass can produce motion in another.</p></li>
+<li><p>In the forced-response integral, what do <span class="math notranslate nohighlight">\(B\mathbf{u}(\tau)\,d\tau\)</span> and <span class="math notranslate nohighlight">\(e^{A(t-\tau)}\)</span> represent? If the input is removed at time <span class="math notranslate nohighlight">\(T\)</span>, must the state become zero? Write the expression for the subsequent motion in terms of <span class="math notranslate nohighlight">\(\mathbf{x}(T)\)</span>.</p></li>
+<li><p>For a constant input <span class="math notranslate nohighlight">\(\mathbf{u}_0\)</span>, how do you find an equilibrium <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathrm{eq}}\)</span>? By introducing <span class="math notranslate nohighlight">\(\mathbf{z}=\mathbf{x}-\mathbf{x}_{\mathrm{eq}}\)</span>, derive <a class="reference internal" href="#equation-eq-ch10-constant-input-response">(41)</a>. What condition guarantees convergence to that equilibrium? What happens if the system starts exactly at <span class="math notranslate nohighlight">\(\mathbf{x}_{\mathrm{eq}}\)</span>, and is that initial condition sufficient to guarantee stability?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic">
+<li><p><strong>The output contains an input-driven contribution through the state, an initial-state contribution, and direct feedthrough from the input.</strong></p>
+<p>The term <span class="math notranslate nohighlight">\(C(sI-A)^{-1}BU(s)\)</span> comes from the input’s effect on the state through <span class="math notranslate nohighlight">\(B\mathbf{u}\)</span>. The factor <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span> accounts for the state dynamics governed by <span class="math notranslate nohighlight">\(A\)</span>, and <span class="math notranslate nohighlight">\(C\)</span> maps the resulting state to the output.</p>
+<p>The term <span class="math notranslate nohighlight">\(C(sI-A)^{-1}x_0\)</span> comes from the initial state <span class="math notranslate nohighlight">\(x_0=\mathbf{x}(0)\)</span>. It describes how that initial state evolves under <span class="math notranslate nohighlight">\(A\)</span> and contributes to the output through <span class="math notranslate nohighlight">\(C\)</span>, even when the input is zero.</p>
+<p>The term <span class="math notranslate nohighlight">\(DU(s)\)</span> comes directly from the output equation. It is the input’s direct contribution to the output, without passing through the state dynamics.</p>
+<p>The <strong>forced response</strong> is <span class="math notranslate nohighlight">\([C(sI-A)^{-1}B+D]U(s)\)</span>, combining the first and third terms. The <strong>initial-state response</strong> is the second term. Setting <span class="math notranslate nohighlight">\(x_0=0\)</span> removes the second term; setting <span class="math notranslate nohighlight">\(U(s)=0\)</span> removes the first and third; setting <span class="math notranslate nohighlight">\(D=0\)</span> removes only the direct-feedthrough term.</p>
+</li>
+<li><p><strong>Three degrees of freedom and six state entries.</strong> The augmented state contains three positions and three velocities. Two systems at the same positions but with different velocities generally evolve differently, so positions alone do not specify the initial state.</p></li>
+<li><p><strong>The shared spring and damper exert forces that depend on relative motion.</strong> Collecting terms gives negative off-diagonal coefficients for the neighboring coordinate, while each diagonal entry sums the coefficients of the elements attached to that mass. For a chain, the stiffness and damping matrices are tridiagonal: only the main diagonal and its two neighboring diagonals can be nonzero.</p></li>
+<li><p><strong>The augmented state has six entries.</strong> The dimensions are</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Matrix</p></th>
+<th class="head"><p>Size</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(M,C,K\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3\times3\)</span> each</p></td>
+</tr>
+<tr class="row-odd"><td><p>Mechanical input matrix <span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(3\times2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A_q\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6\times6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(B_q\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(6\times2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(C_{\mathrm{out}}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\times6\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2\times2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><p><strong>The top row states that the derivative of position is velocity.</strong> Multiplying the mechanical equation on the left by <span class="math notranslate nohighlight">\(M^{-1}\)</span> and moving the stiffness and damping terms to the right produces the acceleration coefficients <span class="math notranslate nohighlight">\(-M^{-1}K\)</span> and <span class="math notranslate nohighlight">\(-M^{-1}C\)</span>. The force term stays on the right with a positive sign, giving <span class="math notranslate nohighlight">\(+M^{-1}B\)</span>. Each block in the system matrix is <span class="math notranslate nohighlight">\(n\times n\)</span>, while each block in the augmented input matrix is <span class="math notranslate nohighlight">\(n\times m\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(sI-A\)</span> is a matrix, so solving the equation requires a matrix inverse.</strong> Apply the inverse on the left, giving <span class="math notranslate nohighlight">\(X(s)=(sI-A)^{-1}BU(s)\)</span>. The inverse exists when <span class="math notranslate nohighlight">\(\det(sI-A)\ne0\)</span>, so <span class="math notranslate nohighlight">\(s\)</span> must not be an eigenvalue of <span class="math notranslate nohighlight">\(A\)</span>. Matrix factors cannot generally be reordered.</p></li>
+<li><p><strong>The inverse <span class="math notranslate nohighlight">\((sI-A)^{-1}\)</span> has the characteristic polynomial <span class="math notranslate nohighlight">\(\det(sI-A)\)</span> in its denominator.</strong> A characteristic root <span class="math notranslate nohighlight">\(\lambda\)</span> makes <span class="math notranslate nohighlight">\(\lambda I-A\)</span> singular, so there is a nonzero vector <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> satisfying <span class="math notranslate nohighlight">\((\lambda I-A)\mathbf{v}=0\)</span>. Rearranging gives <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span>, the eigenvalue–eigenvector relation.</p></li>
+<li><p><strong>The eigenvalues are <span class="math notranslate nohighlight">\(-1\)</span> and <span class="math notranslate nohighlight">\(-3\)</span>, but <span class="math notranslate nohighlight">\(G(s)=1/(s+1)\)</span>.</strong> Here <span class="math notranslate nohighlight">\((sI-A)^{-1}=\operatorname{diag}(1/(s+1),1/(s+3))\)</span>. The input acts only on the first state, and the output measures only that state. The second mode is therefore absent from the input–output transfer function, even though it remains part of the state dynamics and can have an initial-state response.</p></li>
+<li><p><strong>The contributions have exponential envelopes <span class="math notranslate nohighlight">\(e^{-0.5t}\)</span> and <span class="math notranslate nohighlight">\(e^{-2t}\)</span>, with angular frequencies <span class="math notranslate nohighlight">\(3\)</span> and <span class="math notranslate nohighlight">\(5\)</span> rad/s.</strong> The first pair decays more slowly. Each conjugate pair describes a real oscillatory mode. Amplitudes depend on the eigenvectors, initial state, applied input, and how that input enters through <span class="math notranslate nohighlight">\(B\)</span>; a selected output also depends on <span class="math notranslate nohighlight">\(C\)</span>.</p></li>
+<li><p><strong>Column <span class="math notranslate nohighlight">\(j\)</span> is the zero-input response to a unit initial value in state component <span class="math notranslate nohighlight">\(j\)</span>, with all other components initially zero.</strong> The matrix-exponential series uses matrix powers, so <span class="math notranslate nohighlight">\(A=0\)</span> gives <span class="math notranslate nohighlight">\(e^{At}=I\)</span>. Off-diagonal entries of <span class="math notranslate nohighlight">\(e^{At}\)</span> allow one initial-state component to affect others through coupling.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(B\mathbf{u}(\tau)\,d\tau\)</span> is an incremental input contribution to the state, and <span class="math notranslate nohighlight">\(e^{A(t-\tau)}\)</span> propagates it to time <span class="math notranslate nohighlight">\(t\)</span>.</strong> Removing the input leaves the state accumulated up to <span class="math notranslate nohighlight">\(T\)</span>. For <span class="math notranslate nohighlight">\(t\geq T\)</span>, the motion is <span class="math notranslate nohighlight">\(\mathbf{x}(t)=e^{A(t-T)}\mathbf{x}(T)\)</span>, which is generally nonzero.</p></li>
+<li><p><strong>Solve <span class="math notranslate nohighlight">\(A\mathbf{x}_{\mathrm{eq}}+B\mathbf{u}_0=0\)</span> for an equilibrium.</strong> Subtracting this balance from the state equation gives <span class="math notranslate nohighlight">\(\dot{\mathbf{z}}=A\mathbf{z}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{z}(0)=\mathbf{x}_0-\mathbf{x}_{\mathrm{eq}}\)</span>. Therefore,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{x}(t)=\mathbf{x}_{\mathrm{eq}}
++e^{At}\bigl(\mathbf{x}_0-\mathbf{x}_{\mathrm{eq}}\bigr).\]</div>
+<p>If all eigenvalues have negative real parts, every initial deviation decays and the state converges to the equilibrium. Starting exactly at the equilibrium gives a constant state while the input remains <span class="math notranslate nohighlight">\(\mathbf{u}_0\)</span>, even for an unstable system. That one trajectory does not establish stability: stability concerns how deviations behave.</p>
+</li>
+</ol>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="09-system-identification.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">System identification</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="11-modal-decomposition.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modal decomposition</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-two-mass-approximation-of-a-flexible-beam">A two-mass approximation of a flexible beam</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#write-the-coupled-equations-of-motion">Write the coupled equations of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#try-eliminating-one-coordinate">Try eliminating one coordinate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-changes-when-we-add-more-masses">What changes when we add more masses?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-the-equations-in-matrices">Collect the equations in matrices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state-space-dynamics">State-space dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-n-order-systems-into-a-first-order-system">Converting n-order systems into a first-order system</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obtain-the-acceleration-equation">Obtain the acceleration equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assemble-the-block-matrices">Assemble the block matrices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-representation-to-system-properties-and-responses">From representation to system properties and responses</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-characteristic-equation-and-eigenvalues">The characteristic equation and eigenvalues</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analyzing-the-time-response">Analyzing the time response</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-the-matrix-exponential-do">What does the matrix exponential do?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#how-does-the-input-build-the-forced-response">How does the input build the forced response?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constant-inputs-and-the-approach-to-equilibrium">Constant inputs and the approach to equilibrium</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

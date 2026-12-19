@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>System identification &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea486ef3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '09-system-identification';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Multiple degrees of freedom systems" href="10-multiple-degrees-of-freedom-systems.html" />
+    <link rel="prev" title="Bode plot sketching" href="08-bode-plot-sketching.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/book-logo-light.png" class="logo__image only-light" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>
+    <script>document.write(`<img src="_static/book-logo-dark.png" class="logo__image only-dark" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: LTI Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Frequency Response</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">System identification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Coupled Systems</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html">Multiple degrees of freedom systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a06-linear-algebra.html">Linear algebra refresher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/09-system-identification.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>System identification</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inferring-a-transfer-function-from-a-bode-plot">Inferring a transfer function from a Bode plot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-and-linear-least-squares">Machine learning and linear least squares</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-predictions-and-model-choice">Data, predictions, and model choice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-the-prediction-error">Measure the prediction error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-straight-line">Start with a straight line</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-flexible-models-linear-in-the-parameters">More flexible models: linear in the parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-the-measurements-in-matrices">Collect the measurements in matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derive-the-normal-equations">Derive the normal equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-pseudoinverse-and-when-is-the-fit-unique">Why a pseudoinverse, and when is the fit unique?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-the-fit-in-matlab">Compute the fit in MATLAB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-the-fit-to-an-equation-of-motion">Connect the fit to an equation of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-descent-and-more-complicated-models">Gradient descent and more complicated models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-whether-the-learned-model-is-useful">Check whether the learned model is useful</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="system-identification">
+<h1>System identification<a class="headerlink" href="#system-identification" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before starting this chapter, make sure you have a solid understanding of <a class="reference internal" href="08-bode-plot-sketching.html"><span class="std std-doc">Bode plots</span></a>, particularly how gains, poles, and zeros contribute to the magnitude and phase plots. Here we will work backward from those plots to infer a transfer function, which will be challenging without a firm grasp of the sketching rules.</p>
+</div>
+<p>In many real-world engineering problems, the parameters needed to describe a system are unknown or known only approximately. An aircraft’s lift and drag coefficients may need to be determined experimentally, a vehicle’s mass may change with its payload, or the friction and damping parameters of a mechanism may be difficult to calculate. Even when we know the form of the governing equations, we often need to perform experiments and collect data to estimate the values that belong in those equations. <strong>System identification</strong> is the process of using measured system behavior to estimate a model and its parameters.</p>
+<p>These estimates rely on physical principles that tell us how we expect the measurements to behave. For example, Newton’s laws relate applied forces to motion, while spring and damping models describe how forces depend on displacement and velocity. Such relationships provide a model structure: they describe how the unknown parameters affect the response. Experimental measurements then help us determine parameter values that make the model agree with the observed behavior.</p>
+<p>We begin by using what we know about the frequency response of LTI systems to guide that estimation. For a stable LTI system, a sinusoidal input produces a sinusoidal steady-state output at the same frequency. By measuring the output-to-input amplitude ratio and the phase shift after transients have decayed, we can estimate <span class="math notranslate nohighlight">\(G(i\omega)\)</span> at the input frequency. Repeating this experiment over a range of frequencies lets us construct a <strong>Bode plot from experimental data</strong>. We then use its gain, slopes, corner frequencies, and phase transitions to infer a candidate transfer function and estimate its parameters. Instead of starting with a transfer function and predicting the response, we start with the measured response and work toward a transfer function, checking the resulting model against additional measurements.</p>
+<p>We then consider a broader approach: choosing a model and using data to fit its parameters by minimizing prediction error. This connects system identification to <strong>machine learning</strong>. Our focus will be linear least squares, which gives a direct way to fit many useful engineering models and helps us understand what it means to learn a model from measurements.</p>
+<section id="inferring-a-transfer-function-from-a-bode-plot">
+<h2>Inferring a transfer function from a Bode plot<a class="headerlink" href="#inferring-a-transfer-function-from-a-bode-plot" title="Link to this heading">#</a></h2>
+<p>There is no additional theory to develop in this section. The task depends on your familiarity with the Bode plot sketching rules: we now apply those rules in reverse. We will work through three examples, reading each plot from left to right and identifying the features that help us choose a transfer function.</p>
+<p>Begin with the starting magnitude, magnitude slope, and phase. Then look for changes in slope and the corresponding phase transitions. A downward magnitude-slope change suggests a pole, while an upward change suggests a zero. The phase helps determine whether that root belongs in the LHP or RHP, once we account for the gain’s sign and the other blocks already identified. For example, the LHP pole contributes a phase decrease, whereas the RHP-pole block used in Chapter 8 contributes an increase. A magnitude plot alone cannot distinguish them.</p>
+<p>The plots below are idealized so that the features are easy to read. The dashed lines show the asymptotic magnitude and rough phase sketches used to interpret the smooth response curves. Our goal is a simple transfer function that agrees with <strong>both</strong> plots. After identifying its blocks, use a magnitude value to determine the gain, then check the complete model against the remaining features.</p>
+<!-- Adapted from module_02.pdf, PDF page 79 (slide 83). -->
+<div class="example admonition" id="ch9-example-pole-zero">
+<p class="admonition-title">Example 1: A pole followed by a zero</p>
+<p>Consider the magnitude and phase curves in <a class="reference internal" href="#fig-ch9-sysid-pole-zero"><span class="std std-numref">Fig. 43</span></a>.</p>
+<figure class="align-center" id="fig-ch9-sysid-pole-zero">
+<a class="reference internal image-reference" href="_images/sysid-pole-zero.svg"><img alt="Bode response starting near one hundred decibels and zero degrees. Magnitude changes from flat to minus twenty decibels per decade at 0.01 radians per second, then becomes flat near forty decibels above ten radians per second. Phase decreases near the first corner and increases near the second." src="_images/sysid-pole-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">An idealized response with corners at <span class="math notranslate nohighlight">\(0.01\)</span> and <span class="math notranslate nohighlight">\(10\)</span> rad/s. Read the starting values and the changes in magnitude slope and phase together.</span><a class="headerlink" href="#fig-ch9-sysid-pole-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low frequencies</p></td>
+<td><p>The magnitude is flat near <span class="math notranslate nohighlight">\(100\)</span> dB and the phase is near <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>A finite positive low-frequency gain, with no net integrator or differentiator contribution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(0.01\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, accompanied by a phase decrease.</p></td>
+<td><p>An LHP pole at <span class="math notranslate nohighlight">\(s=-0.01\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Between the corners</p></td>
+<td><p>The magnitude falls at approximately <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, and the phase approaches <span class="math notranslate nohighlight">\(-90^\circ\)</span> before the next transition becomes important.</p></td>
+<td><p>The pole dominates this part of the response.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(10\)</span> rad/s</p></td>
+<td><p>The magnitude slope increases by <span class="math notranslate nohighlight">\(20\)</span> dB per decade, becoming flat, while the phase rises.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-10\)</span>. A RHP zero would contribute a phase decrease instead.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The magnitude approaches <span class="math notranslate nohighlight">\(40\)</span> dB and the phase returns toward <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>One pole and one zero give equal numerator and denominator degrees, consistent with a flat final magnitude.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Build the model.</strong> The corner locations suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+10}{s+0.01},\]</div>
+<p>with <span class="math notranslate nohighlight">\(K&gt;0\)</span> to give the observed low-frequency phase. To find <span class="math notranslate nohighlight">\(K\)</span>, convert the starting magnitude from decibels to a linear ratio:</p>
+<div class="math notranslate nohighlight">
+\[100=20\log_{10}|G(0)|
+\quad\Longrightarrow\quad |G(0)|=10^5.\]</div>
+<p>For frequencies well below <span class="math notranslate nohighlight">\(0.01\)</span> rad/s, the model gives <span class="math notranslate nohighlight">\(G(i\omega)\approx K(10/0.01)=1000K\)</span>. Therefore <span class="math notranslate nohighlight">\(1000K=10^5\)</span>, so <span class="math notranslate nohighlight">\(K=100\)</span>. The identified transfer function, in unnormalized and normalized forms, is</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=100\frac{s+10}{s+0.01}
+=10^5\frac{1+s/10}{1+s/0.01}.}\]</div>
+<p>The coefficient <span class="math notranslate nohighlight">\(100\)</span> in the unnormalized form is different from the normalized gain <span class="math notranslate nohighlight">\(10^5\)</span>. Extracting the constants from the pole and zero factors accounts for that difference.</p>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx100\)</span>, giving <span class="math notranslate nohighlight">\(20\log_{10}100=40\)</span> dB and phase <span class="math notranslate nohighlight">\(0^\circ\)</span>. Both match the right-hand end of the plot.</p>
+</div>
+<!-- Adapted from module_02.pdf, PDF page 80 (slide 84). -->
+<div class="example admonition" id="ch9-example-integrator-pole-zero">
+<p class="admonition-title">Example 2: An integrator changes the starting behavior</p>
+<p>Now consider <a class="reference internal" href="#fig-ch9-sysid-integrator-pole-zero"><span class="std std-numref">Fig. 44</span></a>. The nonzero corners resemble those in the first example, but the starting slope and phase are different.</p>
+<figure class="align-center" id="fig-ch9-sysid-integrator-pole-zero">
+<a class="reference internal image-reference" href="_images/sysid-integrator-pole-zero.svg"><img alt="Bode response starting at about one hundred eighty decibels at one ten-thousandth radian per second, with phase near minus ninety degrees. Magnitude initially falls at twenty decibels per decade, steepens to forty at 0.01 radians per second, and returns to twenty above ten. Phase falls toward minus one hundred eighty degrees and then returns toward minus ninety." src="_images/sysid-integrator-pole-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">The initial magnitude slope and phase reveal a pole at the origin before either nonzero corner is reached.</span><a class="headerlink" href="#fig-ch9-sysid-integrator-pole-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Left edge, <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span> rad/s</p></td>
+<td><p>The magnitude is approximately <span class="math notranslate nohighlight">\(180\)</span> dB, is already falling at <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, and the phase is near <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>An integrator and a positive gain. The <span class="math notranslate nohighlight">\(180\)</span> dB value is measured at a specified positive frequency, rather than being a finite static gain.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(0.01\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(-20\)</span> to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, and the phase decreases further.</p></td>
+<td><p>An additional LHP pole at <span class="math notranslate nohighlight">\(s=-0.01\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Between the corners</p></td>
+<td><p>The slope is approximately <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, and the phase approaches <span class="math notranslate nohighlight">\(-180^\circ\)</span>.</p></td>
+<td><p>Two pole contributions are active: the integrator and the nonzero pole.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(10\)</span> rad/s</p></td>
+<td><p>The slope increases from <span class="math notranslate nohighlight">\(-40\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, accompanied by a phase increase.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-10\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The magnitude keeps falling at <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and the phase returns toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>Two poles and one zero, consistent with one net pole at high frequency.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Build the model.</strong> These features suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+10}{s(s+0.01)},
+\qquad K&gt;0.\]</div>
+<p>There is a pole at the origin, so we cannot use <span class="math notranslate nohighlight">\(G(0)\)</span> to find a finite starting level. Instead, use the magnitude at <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span> rad/s. Since this frequency is well below <span class="math notranslate nohighlight">\(0.01\)</span> rad/s,</p>
+<div class="math notranslate nohighlight">
+\[|G(i\omega)|\approx\frac{10K}{0.01\omega}
+=\frac{1000K}{\omega}.\]</div>
+<p>At <span class="math notranslate nohighlight">\(\omega=10^{-4}\)</span>, this becomes <span class="math notranslate nohighlight">\(10^7K\)</span>. Reading approximately <span class="math notranslate nohighlight">\(180\)</span> dB from the plot gives</p>
+<div class="math notranslate nohighlight">
+\[10^7K\approx10^{180/20}=10^9,
+\qquad K\approx100.\]</div>
+<p>Thus, the inferred model is</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=100\frac{s+10}{s(s+0.01)}
+=10^5\frac{1+s/10}{s(1+s/0.01)}.}\]</div>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx100/(i\omega)\)</span>. Its magnitude slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and its phase is <span class="math notranslate nohighlight">\(-90^\circ\)</span>, matching the plot. The starting phase is also consistent: the normalized nonzero factors approach one, leaving the integrator’s <span class="math notranslate nohighlight">\(-90^\circ\)</span> contribution.</p>
+<p>The integrator makes this model non-BIBO-stable. As discussed in Chapter 7, its algebraic frequency response still describes a sinusoidal particular response, although the complete response need not approach that sinusoid.</p>
+</div>
+<!-- Adapted from module_02.pdf, PDF page 81 (slide 85). -->
+<div class="example admonition" id="ch9-example-two-poles-zero">
+<p class="admonition-title">Example 3: Two poles followed by a zero</p>
+<p>The response in <a class="reference internal" href="#fig-ch9-sysid-two-poles-zero"><span class="std std-numref">Fig. 45</span></a> has three nonzero corners. Follow the <strong>change</strong> in slope at each one, rather than interpreting the total slope as a new block’s contribution.</p>
+<figure class="align-center" id="fig-ch9-sysid-two-poles-zero">
+<a class="reference internal image-reference" href="_images/sysid-two-poles-zero.svg"><img alt="Bode response starting near twenty decibels and zero degrees. Corners at two and two hundred radians per second change the magnitude slope to minus twenty and then minus forty decibels per decade. A corner at five thousand changes it back to minus twenty. Phase decreases across the two pole transitions, then rises toward minus ninety degrees." src="_images/sysid-two-poles-zero.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Two downward slope changes and one upward change suggest two poles and a zero. The phase transitions determine their LHP or RHP interpretation.</span><a class="headerlink" href="#fig-ch9-sysid-two-poles-zero" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Interesting features, from left to right:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>What we notice</p></th>
+<th class="head"><p>What it suggests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low frequencies</p></td>
+<td><p>The magnitude is flat near <span class="math notranslate nohighlight">\(20\)</span> dB and the phase is near <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p></td>
+<td><p>A finite positive low-frequency gain of approximately <span class="math notranslate nohighlight">\(10\)</span>, with no net origin contribution.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(2\)</span> rad/s</p></td>
+<td><p>The magnitude slope changes from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, while the phase decreases.</p></td>
+<td><p>An LHP pole at <span class="math notranslate nohighlight">\(s=-2\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Near <span class="math notranslate nohighlight">\(200\)</span> rad/s</p></td>
+<td><p>The slope changes from <span class="math notranslate nohighlight">\(-20\)</span> to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade, with another phase decrease.</p></td>
+<td><p>A second LHP pole at <span class="math notranslate nohighlight">\(s=-200\)</span>. Its added slope is <span class="math notranslate nohighlight">\(-20\)</span>, not <span class="math notranslate nohighlight">\(-40\)</span> dB per decade.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Near <span class="math notranslate nohighlight">\(5000\)</span> rad/s</p></td>
+<td><p>The slope increases from <span class="math notranslate nohighlight">\(-40\)</span> to <span class="math notranslate nohighlight">\(-20\)</span> dB per decade, while the phase is recovering toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>An LHP zero at <span class="math notranslate nohighlight">\(s=-5000\)</span>. Its phase contribution is positive, even though the total phase remains negative.</p></td>
+</tr>
+<tr class="row-even"><td><p>High frequencies</p></td>
+<td><p>The final slope is <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and the phase tends toward <span class="math notranslate nohighlight">\(-90^\circ\)</span>.</p></td>
+<td><p>Two poles and one zero, consistent with the three identified corners.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The phase transitions overlap: the second pole’s transition spans approximately <span class="math notranslate nohighlight">\(20\)</span> to <span class="math notranslate nohighlight">\(2000\)</span> rad/s, while the zero’s spans <span class="math notranslate nohighlight">\(500\)</span> to <span class="math notranslate nohighlight">\(50{,}000\)</span> rad/s. Thus, the combined phase need not turn upward exactly at the zero’s corner. Look for its positive contribution within the overall trend, and check the sum of the proposed block phases.</p>
+<p><strong>Build the model.</strong> The corner frequencies and phase directions suggest</p>
+<div class="math notranslate nohighlight">
+\[G(s)=K\frac{s+5000}{(s+2)(s+200)},
+\qquad K&gt;0.\]</div>
+<p>The starting magnitude gives <span class="math notranslate nohighlight">\(|G(0)|\approx10^{20/20}=10\)</span>. At frequencies well below <span class="math notranslate nohighlight">\(2\)</span> rad/s,</p>
+<div class="math notranslate nohighlight">
+\[G(i\omega)\approx K\frac{5000}{2(200)}=12.5K.\]</div>
+<p>Therefore <span class="math notranslate nohighlight">\(12.5K\approx10\)</span>, giving <span class="math notranslate nohighlight">\(K\approx0.8\)</span>. In unnormalized and normalized forms,</p>
+<div class="math notranslate nohighlight">
+\[\boxed{G(s)=0.8\frac{s+5000}{(s+2)(s+200)}
+=10\frac{1+s/5000}{(1+s/2)(1+s/200)}.}\]</div>
+<p><strong>Check the other end.</strong> At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\approx0.8/(i\omega)\)</span>, giving the observed <span class="math notranslate nohighlight">\(-20\)</span> dB-per-decade slope and <span class="math notranslate nohighlight">\(-90^\circ\)</span> phase limit. Adding the two LHP-pole phase changes and the LHP-zero phase change gives <span class="math notranslate nohighlight">\(-90^\circ-90^\circ+90^\circ=-90^\circ\)</span>, so the root locations agree with the phase as well as the magnitude.</p>
+</div>
+<!-- Based on module_02.pdf, slides 100-123 (PDF pages 95-118). The machine-learning material begins on slide 105. -->
+</section>
+<section id="machine-learning-and-linear-least-squares">
+<span id="ch9-machine-learning"></span><h2>Machine learning and linear least squares<a class="headerlink" href="#machine-learning-and-linear-least-squares" title="Link to this heading">#</a></h2>
+<p>The Bode-plot approach uses a particular kind of experiment and a particular model description: we measure sinusoidal responses and infer a transfer function. More generally, we can collect measurements and ask: <strong>what model best explains the relationship between the measured variables?</strong> For example, we might estimate a sensor’s calibration curve, an aerodynamic coefficient, or the coefficients in an equation of motion.</p>
+<p>In machine learning, we choose a family of models and adjust its parameters using data. When each measured input is paired with a target output, this is called <strong>supervised learning</strong>. For a continuous-valued target, such as a displacement, force, or acceleration, the fitting task is called <strong>regression</strong>. Linear least squares is one of the simplest examples of this process.</p>
+<section id="data-predictions-and-model-choice">
+<h3>Data, predictions, and model choice<a class="headerlink" href="#data-predictions-and-model-choice" title="Link to this heading">#</a></h3>
+<p>Suppose we have <span class="math notranslate nohighlight">\(N\)</span> measured pairs</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{D}=\{(x_1,y_1),\ldots,(x_N,y_N)\}.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(x_i\)</span> is a measured predictor and <span class="math notranslate nohighlight">\(y_i\)</span> is its corresponding target, also called a <strong>label</strong>. These variables depend on the experiment. For a scalar first-order model <span class="math notranslate nohighlight">\(\dot{x}=f(x)\)</span>, for instance, the data could consist of samples <span class="math notranslate nohighlight">\((x_i,\dot{x}_i)\)</span> with <span class="math notranslate nohighlight">\(y_i=\dot{x}_i\)</span>. We then learn to predict the rate of change from the current position. A second-order mechanical model will also require velocity and any applied input, as we will see below.</p>
+<p>Let <span class="math notranslate nohighlight">\(f_{\boldsymbol{\theta}}\)</span> be a model with unknown parameters collected in <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span>. Its prediction for sample <span class="math notranslate nohighlight">\(i\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\widehat y_i=f_{\boldsymbol{\theta}}(x_i).\]</div>
+<p>There are two decisions to make. First, choose the <strong>model class</strong>: a straight line, a polynomial, or another family of functions. Second, choose the parameter values within that class. A flexible model can describe more complicated relationships, but it can also fit measurement noise. A restrictive model may miss important behavior even after its parameters have been fitted as well as possible.</p>
+<p>This is the <strong>bias-variance tradeoff</strong>. An overly restrictive model can have systematic prediction errors, or high bias. A model that changes substantially when the training data change has high variance. Our aim is a model that predicts reliably on additional measurements, not simply one that passes through every training point.</p>
+</section>
+<section id="measure-the-prediction-error">
+<h3>Measure the prediction error<a class="headerlink" href="#measure-the-prediction-error" title="Link to this heading">#</a></h3>
+<p>Define the residual for sample <span class="math notranslate nohighlight">\(i\)</span> as the measured value minus the prediction:</p>
+<div class="math notranslate nohighlight">
+\[r_i=y_i-f_{\boldsymbol{\theta}}(x_i).\]</div>
+<p>Adding the residuals directly would allow positive and negative errors to cancel. Instead, we square each residual and add the results. This gives the <strong>least-squares loss</strong></p>
+<div class="math notranslate nohighlight">
+\[\ell(\boldsymbol{\theta};\mathcal{D})
+=\sum_{i=1}^{N}\left[y_i-f_{\boldsymbol{\theta}}(x_i)\right]^2.\]</div>
+<p>The data are fixed; the parameters are what we vary. Fitting, or <strong>training</strong>, the model means finding parameters that minimize this loss:</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol{\theta}^{\star}
+=\operatorname*{arg\,min}_{\boldsymbol{\theta}}
+\ell(\boldsymbol{\theta};\mathcal{D}).\]</div>
+<p>Squaring also gives larger residuals more influence on the fit. A single large measurement error can therefore have a substantial effect. Dividing the loss by <span class="math notranslate nohighlight">\(N\)</span> gives the mean squared error and produces the same minimizing parameters for a fixed dataset.</p>
+</section>
+<section id="start-with-a-straight-line">
+<h3>Start with a straight line<a class="headerlink" href="#start-with-a-straight-line" title="Link to this heading">#</a></h3>
+<p>Consider the one-parameter model</p>
+<div class="math notranslate nohighlight">
+\[f_\theta(x)=\theta x.\]</div>
+<p>This model assumes that the relationship passes through the origin. We choose the slope <span class="math notranslate nohighlight">\(\theta\)</span> to minimize</p>
+<div class="math notranslate nohighlight">
+\[\ell(\theta)=\sum_{i=1}^{N}(y_i-\theta x_i)^2.\]</div>
+<p>Differentiate with respect to <span class="math notranslate nohighlight">\(\theta\)</span> and set the result to zero:</p>
+<div class="math notranslate nohighlight">
+\[\frac{d\ell}{d\theta}
+=-2\sum_{i=1}^{N}x_i(y_i-\theta x_i)=0.\]</div>
+<p>Provided at least one <span class="math notranslate nohighlight">\(x_i\)</span> is nonzero, we obtain</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\theta^{\star}
+=\frac{\sum_{i=1}^{N}x_i y_i}{\sum_{i=1}^{N}x_i^2}.}\]</div>
+<p>The second derivative is <span class="math notranslate nohighlight">\(2\sum_i x_i^2&gt;0\)</span>, so this is the unique minimum. If all the predictors are zero, changing the slope does not change any prediction, and the data cannot determine the slope.</p>
+<!-- Numerical example from module_02.pdf, slide 121 (PDF page 116). -->
+<div class="example admonition" id="ch9-example-least-squares">
+<p class="admonition-title">Example 4: Fit a slope to four measurements</p>
+<p>Fit <span class="math notranslate nohighlight">\(\widehat y=\theta x\)</span> to the following data:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(x_i\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(y_i\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(2.10\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(3.95\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(6.05\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(7.98\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The required sums are</p>
+<div class="math notranslate nohighlight">
+\[\sum_i x_i^2=1^2+2^2+3^2+4^2=30,\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[\sum_i x_i y_i
+=1(2.10)+2(3.95)+3(6.05)+4(7.98)=60.07.\]</div>
+<p>Thus,</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\theta^{\star}=\frac{60.07}{30}\approx2.00233.}\]</div>
+<p>The fitted line does not pass through every measurement. It minimizes the sum of squared residuals among all lines constrained to pass through the origin, as illustrated in <a class="reference internal" href="#fig-ch9-least-squares"><span class="std std-numref">Fig. 46</span></a>. The minimum loss is approximately <span class="math notranslate nohighlight">\(0.01524\)</span> in squared output units.</p>
+<figure class="align-center" id="fig-ch9-least-squares">
+<a class="reference internal image-reference" href="_images/sysid-least-squares.svg"><img alt="Four measurements close to a straight line through the origin. The left plot shows the least-squares fit with slope 2.00233; the right plot shows the positive and negative residuals for the four samples about a zero reference line." src="_images/sysid-least-squares.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 46 </span><span class="caption-text">A fitted model and its residuals. The residual plot makes the small differences between measurements and predictions easier to see.</span><a class="headerlink" href="#fig-ch9-least-squares" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="more-flexible-models-linear-in-the-parameters">
+<h3>More flexible models: linear in the parameters<a class="headerlink" href="#more-flexible-models-linear-in-the-parameters" title="Link to this heading">#</a></h3>
+<p>A straight line through the origin is only one possible model. We can include an offset, curvature, or other known functional forms by writing</p>
+<div class="math notranslate nohighlight">
+\[f_{\boldsymbol{\theta}}(x)
+=\sum_{j=0}^{p-1}\theta_j b_j(x),\]</div>
+<p>where the <span class="math notranslate nohighlight">\(b_j\)</span> are chosen <strong>basis functions</strong>, or features, and <span class="math notranslate nohighlight">\(p\)</span> is the number of unknown coefficients. Once we choose the basis functions, their values at each measured <span class="math notranslate nohighlight">\(x_i\)</span> are known.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Model</p></th>
+<th class="head"><p>Basis functions</p></th>
+<th class="head text-right"><p>Number of parameters</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta_1x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(x\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta_0+\theta_1x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1,x\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta_0+\theta_1x+\theta_2x^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1,x,x^2\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\theta_0+\theta_1\sin x+\theta_2\cos x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1,\sin x,\cos x\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The important requirement is <strong>linearity in the unknown parameters</strong>. A quadratic function of <span class="math notranslate nohighlight">\(x\)</span> is still linear in its coefficients <span class="math notranslate nohighlight">\(\theta_0,\theta_1,\theta_2\)</span>. By contrast, <span class="math notranslate nohighlight">\(\sin(\theta_1x)\)</span> is nonlinear in the unknown parameter <span class="math notranslate nohighlight">\(\theta_1\)</span> and does not have this form.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Linearity in the fitted parameters and linearity of a dynamical system are different properties. For example, <span class="math notranslate nohighlight">\(\dot{x}=\theta_1x+\theta_2x^2\)</span> describes nonlinear dynamics, but fitting <span class="math notranslate nohighlight">\(\theta_1\)</span> and <span class="math notranslate nohighlight">\(\theta_2\)</span> from measured <span class="math notranslate nohighlight">\((x,\dot{x})\)</span> can still be a linear least-squares problem.</p>
+</div>
+</section>
+<section id="collect-the-measurements-in-matrices">
+<h3>Collect the measurements in matrices<a class="headerlink" href="#collect-the-measurements-in-matrices" title="Link to this heading">#</a></h3>
+<p>Stack the target values into <span class="math notranslate nohighlight">\(Y\)</span> and evaluate the basis functions to form the <strong>design matrix</strong> <span class="math notranslate nohighlight">\(X\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Y=\begin{bmatrix}y_1\\y_2\\\vdots\\y_N\end{bmatrix},
+\qquad
+X=\begin{bmatrix}
+b_0(x_1)&amp;\cdots&amp;b_{p-1}(x_1)\\
+b_0(x_2)&amp;\cdots&amp;b_{p-1}(x_2)\\
+\vdots&amp;&amp;\vdots\\
+b_0(x_N)&amp;\cdots&amp;b_{p-1}(x_N)
+\end{bmatrix},\end{split}\]</div>
+<p>with parameter vector <span class="math notranslate nohighlight">\(\boldsymbol{\theta}=[\theta_0,\ldots,\theta_{p-1}]^T\)</span>. Each <strong>row</strong> of <span class="math notranslate nohighlight">\(X\)</span> represents one measurement, and each <strong>column</strong> represents one basis function. The dimensions are</p>
+<div class="math notranslate nohighlight">
+\[\underbrace{Y}_{N\times1}
+\approx
+\underbrace{X}_{N\times p}
+\underbrace{\boldsymbol{\theta}}_{p\times1}.\]</div>
+<p>For a quadratic model, for example,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}X=\begin{bmatrix}
+1&amp;x_1&amp;x_1^2\\
+1&amp;x_2&amp;x_2^2\\
+\vdots&amp;\vdots&amp;\vdots\\
+1&amp;x_N&amp;x_N^2
+\end{bmatrix}.\end{split}\]</div>
+<p>Usually, measurements contain noise and model error, so a single parameter vector will not satisfy every equation exactly. The residual vector is <span class="math notranslate nohighlight">\(\mathbf{r}=Y-X\boldsymbol{\theta}\)</span>. Its squared length is the sum of the squared residuals:</p>
+<div class="math notranslate nohighlight">
+\[\ell(\boldsymbol{\theta})
+=\|Y-X\boldsymbol{\theta}\|_2^2
+=(Y-X\boldsymbol{\theta})^T(Y-X\boldsymbol{\theta}).\]</div>
+<div class="definition admonition" id="ch9-linear-least-squares">
+<p class="admonition-title">Definition (Linear least squares)</p>
+<p>Given a design matrix <span class="math notranslate nohighlight">\(X\in\mathbb{R}^{N\times p}\)</span> and target vector <span class="math notranslate nohighlight">\(Y\in\mathbb{R}^{N}\)</span>, the <strong>linear least-squares problem</strong> is</p>
+<div class="math notranslate nohighlight">
+\[\min_{\boldsymbol{\theta}\in\mathbb{R}^{p}}
+\|Y-X\boldsymbol{\theta}\|_2^2.\]</div>
+<p>It selects coefficients for a model that is linear in those coefficients by minimizing the sum of squared prediction errors.</p>
+</div>
+</section>
+<section id="derive-the-normal-equations">
+<h3>Derive the normal equations<a class="headerlink" href="#derive-the-normal-equations" title="Link to this heading">#</a></h3>
+<p>Expanding the loss gives</p>
+<div class="math notranslate nohighlight">
+\[\ell(\boldsymbol{\theta})
+=Y^TY-2\boldsymbol{\theta}^TX^TY
++\boldsymbol{\theta}^TX^TX\boldsymbol{\theta}.\]</div>
+<p>The two cross terms combine because each is a scalar and they are transposes of one another. Taking the gradient with respect to the parameter vector yields</p>
+<div class="math notranslate nohighlight">
+\[\nabla_{\boldsymbol{\theta}}\ell
+=-2X^TY+2X^TX\boldsymbol{\theta}.\]</div>
+<p>Setting the gradient to zero gives the <strong>normal equations</strong>:</p>
+<div class="math notranslate nohighlight">
+\[\boxed{X^TX\boldsymbol{\theta}^{\star}=X^TY.}\]</div>
+<p>The loss is a convex quadratic: for any vector <span class="math notranslate nohighlight">\(\mathbf{v}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{v}^TX^TX\mathbf{v}=\|X\mathbf{v}\|_2^2\ge0\)</span>. Thus, a solution of the normal equations is a global minimum. If the columns of <span class="math notranslate nohighlight">\(X\)</span> are linearly independent, then <span class="math notranslate nohighlight">\(X^TX\)</span> is invertible and the minimizing parameter vector is unique:</p>
+<div class="math notranslate nohighlight">
+\[\boxed{\boldsymbol{\theta}^{\star}=(X^TX)^{-1}X^TY.}\]</div>
+<p>For the one-parameter model, <span class="math notranslate nohighlight">\(X=[x_1,\ldots,x_N]^T\)</span>, so <span class="math notranslate nohighlight">\(X^TX=\sum_i x_i^2\)</span> and <span class="math notranslate nohighlight">\(X^TY=\sum_i x_i y_i\)</span>. The matrix formula therefore recovers the slope formula derived above. For a reminder about transposes, dimensions, and inverses, see the <a class="reference internal" href="a06-linear-algebra.html"><span class="std std-doc">linear algebra appendix</span></a>.</p>
+<p>The normal equations can also be written <span class="math notranslate nohighlight">\(X^T\mathbf{r}=0\)</span>. At the optimum, the residual is orthogonal to every column of <span class="math notranslate nohighlight">\(X\)</span>. Geometrically, <span class="math notranslate nohighlight">\(X\boldsymbol{\theta}^{\star}\)</span> is the closest vector to <span class="math notranslate nohighlight">\(Y\)</span> within the column space of <span class="math notranslate nohighlight">\(X\)</span>.</p>
+</section>
+<section id="why-a-pseudoinverse-and-when-is-the-fit-unique">
+<h3>Why a pseudoinverse, and when is the fit unique?<a class="headerlink" href="#why-a-pseudoinverse-and-when-is-the-fit-unique" title="Link to this heading">#</a></h3>
+<p>With many measurements and only a few parameters, <span class="math notranslate nohighlight">\(X\)</span> is tall. It has no ordinary matrix inverse, but we can still solve the least-squares problem. For full column rank, the matrix</p>
+<div class="math notranslate nohighlight">
+\[X^{\dagger}=(X^TX)^{-1}X^T\]</div>
+<p>is the <strong>Moore-Penrose pseudoinverse</strong>, and <span class="math notranslate nohighlight">\(\boldsymbol{\theta}^{\star}=X^{\dagger}Y\)</span>. In this case, <span class="math notranslate nohighlight">\(X^{\dagger}X=I_p\)</span>, although <span class="math notranslate nohighlight">\(XX^{\dagger}\)</span> generally is not <span class="math notranslate nohighlight">\(I_N\)</span>.</p>
+<p>The number of measurements alone does not establish uniqueness. We need <strong>independent information about all the parameters</strong>:</p>
+<ul class="simple">
+<li><p>If <span class="math notranslate nohighlight">\(N&gt;p\)</span> and <span class="math notranslate nohighlight">\(X\)</span> has full column rank, the least-squares fit is unique. An exact fit is possible when <span class="math notranslate nohighlight">\(Y\)</span> lies in the column space of <span class="math notranslate nohighlight">\(X\)</span>; otherwise a nonzero residual remains.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(N=p\)</span> and <span class="math notranslate nohighlight">\(X\)</span> is invertible, the unique exact solution is <span class="math notranslate nohighlight">\(\boldsymbol{\theta}=X^{-1}Y\)</span>.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(X\)</span> has dependent columns, some combinations of parameters cannot be distinguished by these data. This includes every case with <span class="math notranslate nohighlight">\(N&lt;p\)</span>. The least-squares minimizer is then nonunique, and <span class="math notranslate nohighlight">\((X^TX)^{-1}\)</span> does not exist.</p></li>
+</ul>
+<p>The pseudoinverse is also defined for rank-deficient matrices, using a more general construction. Then <span class="math notranslate nohighlight">\(X^{\dagger}Y\)</span> selects the least-squares solution with the smallest Euclidean parameter norm. A selected solution does not establish that the measurements uniquely identify the physical parameters.</p>
+<p>For example, when fitting <span class="math notranslate nohighlight">\(\theta_0+\theta_1x\)</span>, collecting every sample at <span class="math notranslate nohighlight">\(x=2\)</span> produces identical rows <span class="math notranslate nohighlight">\([1,2]\)</span>. We can estimate the combination <span class="math notranslate nohighlight">\(\theta_0+2\theta_1\)</span>, but cannot determine the offset and slope separately. Repeating that same measurement reduces some effects of random noise without providing the missing information about slope.</p>
+</section>
+<section id="compute-the-fit-in-matlab">
+<h3>Compute the fit in MATLAB<a class="headerlink" href="#compute-the-fit-in-matlab" title="Link to this heading">#</a></h3>
+<p>The inverse formula is useful for understanding the derivation. In numerical calculations, solve the least-squares problem directly rather than explicitly forming <span class="math notranslate nohighlight">\((X^TX)^{-1}\)</span>. Forming <span class="math notranslate nohighlight">\(X^TX\)</span> can make numerical conditioning worse, especially when columns have very different scales or are nearly dependent.</p>
+<p>For a tall, full-column-rank design matrix, MATLAB’s backslash operator computes a least-squares solution. The four-point example becomes</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="mi">4</span><span class="p">];</span>
+<span class="n">Y</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2.10</span><span class="p">;</span><span class="w"> </span><span class="mf">3.95</span><span class="p">;</span><span class="w"> </span><span class="mf">6.05</span><span class="p">;</span><span class="w"> </span><span class="mf">7.98</span><span class="p">];</span>
+<span class="n">X</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">                       </span><span class="c">% Model: y_hat = theta*x</span>
+<span class="n">theta_hat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">\</span><span class="w"> </span><span class="n">Y</span><span class="p">;</span><span class="w">           </span><span class="c">% Approximately 2.00233</span>
+<span class="n">Y_hat</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">X</span><span class="o">*</span><span class="n">theta_hat</span><span class="p">;</span>
+<span class="n">residual</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Y_hat</span><span class="p">;</span>
+<span class="n">squared_error</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">residual</span><span class="p">.</span><span class="o">&#39;*</span><span class="n">residual</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Changing the model means changing the columns of <span class="math notranslate nohighlight">\(X\)</span>. For an affine model, use <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">[ones(size(x)),</span> <span class="pre">x]</span></code>; for a quadratic, use <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">[ones(size(x)),</span> <span class="pre">x,</span> <span class="pre">x.^2]</span></code>. The corresponding parameter vectors contain two and three entries, respectively. If a minimum-norm solution is specifically needed for a rank-deficient problem, <code class="docutils literal notranslate"><span class="pre">pinv(X)*Y</span></code> expresses the pseudoinverse calculation.</p>
+</section>
+<section id="connect-the-fit-to-an-equation-of-motion">
+<h3>Connect the fit to an equation of motion<a class="headerlink" href="#connect-the-fit-to-an-equation-of-motion" title="Link to this heading">#</a></h3>
+<p>In dynamics learning, the target can be a measured or estimated time derivative. Consider the familiar forced mechanical model</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}+b\dot{x}+kx=u(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(u(t)\)</span> is a calibrated applied force. Rearranging gives</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}=\theta_1x+\theta_2\dot{x}+\theta_3u,
+\qquad
+\theta_1=-\frac{k}{m},\quad
+\theta_2=-\frac{b}{m},\quad
+\theta_3=\frac{1}{m}.\]</div>
+<p>Suppose samples at times <span class="math notranslate nohighlight">\(t_i\)</span> provide <span class="math notranslate nohighlight">\(x_i=x(t_i)\)</span>, <span class="math notranslate nohighlight">\(v_i=\dot{x}(t_i)\)</span>, <span class="math notranslate nohighlight">\(a_i=\ddot{x}(t_i)\)</span>, and <span class="math notranslate nohighlight">\(u_i=u(t_i)\)</span>. We can fit these coefficients using</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}Y=\begin{bmatrix}a_1\\\vdots\\a_N\end{bmatrix},
+\qquad
+X=\begin{bmatrix}
+x_1&amp;v_1&amp;u_1\\
+\vdots&amp;\vdots&amp;\vdots\\
+x_N&amp;v_N&amp;u_N
+\end{bmatrix},
+\qquad
+\boldsymbol{\theta}=\begin{bmatrix}\theta_1\\\theta_2\\\theta_3\end{bmatrix}.\end{split}\]</div>
+<p>Each sample supplies one acceleration equation. If the experiment provides independent information about the three coefficients, least squares estimates them. For a physically consistent fit with <span class="math notranslate nohighlight">\(\theta_3&gt;0\)</span>, recover the mass, damping, and stiffness from</p>
+<div class="math notranslate nohighlight">
+\[m=\frac{1}{\theta_3},
+\qquad b=-\frac{\theta_2}{\theta_3},
+\qquad k=-\frac{\theta_1}{\theta_3}.\]</div>
+<p>The experiment matters as much as the fitting formula. With <span class="math notranslate nohighlight">\(u_i=0\)</span> for every sample, the last column of <span class="math notranslate nohighlight">\(X\)</span> is zero, so the data cannot identify <span class="math notranslate nohighlight">\(\theta_3\)</span>. Free-motion measurements can reveal the ratios <span class="math notranslate nohighlight">\(k/m\)</span> and <span class="math notranslate nohighlight">\(b/m\)</span> when sufficiently informative, but cannot determine all three physical parameters independently. We need an informative, known force input to establish the mass scale.</p>
+<p>Derivative measurements also require care. Numerically differentiating noisy position data can greatly increase the noise. Measurement errors in the predictors can also bias ordinary least-squares estimates, so filtering, independent sensors, or alternative identification methods may be needed. After fitting, check the parameter signs and compare the predicted time response with a separate experiment.</p>
+</section>
+<section id="gradient-descent-and-more-complicated-models">
+<h3>Gradient descent and more complicated models<a class="headerlink" href="#gradient-descent-and-more-complicated-models" title="Link to this heading">#</a></h3>
+<p>For a differentiable loss, <strong>gradient descent</strong> starts with an initial parameter guess and repeatedly steps opposite the gradient:</p>
+<div class="math notranslate nohighlight">
+\[\boldsymbol{\theta}^{(j+1)}
+=\boldsymbol{\theta}^{(j)}
+-\eta\,\nabla_{\boldsymbol{\theta}}\ell\left(\boldsymbol{\theta}^{(j)}\right),
+\qquad \eta&gt;0.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(j\)</span> counts iterations and <span class="math notranslate nohighlight">\(\eta\)</span> is the step size. A suitable step size is important: a large step can overshoot the minimum or cause divergence. For linear least squares, the loss is convex and we have direct solution methods, so iteration is not required. The gradient formula above nevertheless lets us apply gradient descent to the same problem.</p>
+<p>Models that depend nonlinearly on their parameters often require iterative optimization. A neural network is one possible model class, with adjustable weights and nonlinear activation functions. Such models can represent complicated relationships, but training may involve a nonconvex loss, local minima, and sensitivity to initialization. Additional expressiveness also creates more opportunities to fit noise or behave poorly where measurements are sparse. We will focus here on models whose parameters can be fitted by linear least squares.</p>
+</section>
+<section id="check-whether-the-learned-model-is-useful">
+<h3>Check whether the learned model is useful<a class="headerlink" href="#check-whether-the-learned-model-is-useful" title="Link to this heading">#</a></h3>
+<p>Before accepting a fitted model, check the data coverage, the residuals, and predictions on measurements that were not used for fitting. A small training loss alone does not establish that the model will predict a new experiment well.</p>
+<ol class="arabic simple">
+<li><p><strong>Choose a model class</strong> using the physics and the intended operating range. Include an offset only when it is appropriate to the measurement or model.</p></li>
+<li><p><strong>Collect informative data</strong> that vary the relevant predictors enough to distinguish the parameters.</p></li>
+<li><p><strong>Construct the design matrix and solve</strong> the least-squares problem, checking dimensions and rank.</p></li>
+<li><p><strong>Inspect residuals and physical consistency.</strong> Systematic trends can indicate missing physics; implausible parameter values can indicate poor excitation, noise, or an unsuitable model.</p></li>
+<li><p><strong>Validate with separate data.</strong> For time histories, a separate experimental run is especially useful because adjacent samples can be strongly related. Check both derivative predictions and simulated motion when learning dynamics, since small local prediction errors can accumulate over time.</p></li>
+</ol>
+<p>This is the same experimental reasoning used with Bode plots: choose a model structure, estimate its parameters from measurements, and check whether it explains additional observations.</p>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="ch9-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 17 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>In a sinusoidal experiment on a stable LTI system, what measurements let us estimate <span class="math notranslate nohighlight">\(G(i\omega)\)</span>? Why should we wait for the transient to decay?</p></li>
+<li><p>At a corner frequency, the magnitude slope changes from <span class="math notranslate nohighlight">\(-20\)</span> to <span class="math notranslate nohighlight">\(-40\)</span> dB per decade. What additional building block does this suggest? If its phase contribution is a decrease, what root location is consistent with it?</p></li>
+<li><p>Can a magnitude plot alone distinguish an LHP zero from an RHP zero at the same distance from the origin? What other information should we examine?</p></li>
+<li><p>An idealized plot has a positive low-frequency gain of <span class="math notranslate nohighlight">\(20\)</span> dB, an LHP pole at <span class="math notranslate nohighlight">\(-2\)</span>, and an LHP zero at <span class="math notranslate nohighlight">\(-20\)</span>, with no other factors. Write the inferred transfer function in normalized and unnormalized forms. What high-frequency magnitude should we expect?</p></li>
+<li><p>What do an initial slope of <span class="math notranslate nohighlight">\(-20\)</span> dB per decade and phase near <span class="math notranslate nohighlight">\(-90^\circ\)</span> suggest? Why should we use a magnitude reading at a specified positive frequency to determine the gain in this case?</p></li>
+<li><p>After assembling a candidate transfer function, what features should we check against the measurements? Why is matching one corner or one magnitude value insufficient?</p></li>
+<li><p>In supervised regression, what are the data, labels, model parameters, and loss? What is adjusted during training?</p></li>
+<li><p>Why can <span class="math notranslate nohighlight">\(\widehat y=\theta_0+\theta_1x^2\)</span> be fitted by linear least squares even though it is a curved function of <span class="math notranslate nohighlight">\(x\)</span>? Does the same argument apply to <span class="math notranslate nohighlight">\(\widehat y=\sin(\theta_1x)\)</span>?</p></li>
+<li><p>With <span class="math notranslate nohighlight">\(N=20\)</span> samples and <span class="math notranslate nohighlight">\(p=3\)</span> basis functions, state the dimensions of <span class="math notranslate nohighlight">\(X\)</span>, <span class="math notranslate nohighlight">\(Y\)</span>, and <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span>. Write the normal equations and the condition for a unique fit.</p></li>
+<li><p>When fitting <span class="math notranslate nohighlight">\(\widehat y=\theta_0+\theta_1x\)</span>, why do repeated measurements at <span class="math notranslate nohighlight">\(x=2\)</span> fail to determine the offset and slope separately?</p></li>
+<li><p>In the mechanical dynamics-learning example, why can measurements with no applied force fail to identify <span class="math notranslate nohighlight">\(m\)</span>, <span class="math notranslate nohighlight">\(b\)</span>, and <span class="math notranslate nohighlight">\(k\)</span> individually?</p></li>
+<li><p>Why can a flexible model with a very small training loss still perform poorly on a new experiment? What should we check before using its predictions?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic">
+<li><p><strong>Measure the output-to-input amplitude ratio and phase shift at the input frequency.</strong> These give the magnitude and phase of <span class="math notranslate nohighlight">\(G(i\omega)\)</span>. Waiting removes transient contributions that would distort the sinusoidal steady-state measurement.</p></li>
+<li><p><strong>One additional first-order pole.</strong> Its contribution changes the slope by <span class="math notranslate nohighlight">\(-20\)</span>, rather than by the total slope of <span class="math notranslate nohighlight">\(-40\)</span> dB per decade. A phase decrease is consistent with an LHP pole after accounting for the other blocks.</p></li>
+<li><p><strong>No.</strong> Their magnitude contributions are identical for matching gain magnitudes. Examine the phase, including the gain’s sign and contributions from the other factors: an LHP zero adds phase, while an RHP zero subtracts it.</p></li>
+<li><p><strong>The low-frequency amplitude ratio is <span class="math notranslate nohighlight">\(10^{20/20}=10\)</span>.</strong> Thus,</p>
+<div class="math notranslate nohighlight">
+\[G(s)=10\frac{1+s/20}{1+s/2}
+=\frac{s+20}{s+2}.\]</div>
+<p>At high frequency, <span class="math notranslate nohighlight">\(G(i\omega)\to1\)</span>, giving a flat magnitude of <span class="math notranslate nohighlight">\(0\)</span> dB and phase tending to <span class="math notranslate nohighlight">\(0^\circ\)</span>.</p>
+</li>
+<li><p><strong>An integrator with positive gain is a natural candidate.</strong> It has no finite static gain at <span class="math notranslate nohighlight">\(\omega=0\)</span>. A magnitude reading at a known positive frequency lets us account for its <span class="math notranslate nohighlight">\(1/\omega\)</span> dependence and estimate the gain.</p></li>
+<li><p><strong>Check both magnitude and phase over the measured frequency range.</strong> Compare starting values, slopes, corner locations, phase transitions, and high-frequency behavior, then test against additional measurements. Different collections of factors can match an isolated feature while disagreeing elsewhere.</p></li>
+<li><p><strong>The data are paired predictors and targets, and the targets are the labels.</strong> The model parameters are adjustable coefficients. Least squares uses the sum of squared residuals as its loss. Training adjusts the parameters while the supplied dataset remains fixed.</p></li>
+<li><p><strong>It is linear in the unknown coefficients.</strong> The chosen basis functions are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(x^2\)</span>, whose values are known at each sample. In <span class="math notranslate nohighlight">\(\sin(\theta_1x)\)</span>, the unknown parameter is inside the sine, so this linear-in-parameters representation does not apply.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\(20\times3\)</span>, <span class="math notranslate nohighlight">\(Y\)</span> is <span class="math notranslate nohighlight">\(20\times1\)</span>, and <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span> is <span class="math notranslate nohighlight">\(3\times1\)</span>.</strong> The normal equations are <span class="math notranslate nohighlight">\(X^TX\boldsymbol{\theta}=X^TY\)</span>. The fit is unique when all three columns of <span class="math notranslate nohighlight">\(X\)</span> are linearly independent; having twenty samples alone does not guarantee this.</p></li>
+<li><p><strong>Every row of <span class="math notranslate nohighlight">\(X\)</span> is <span class="math notranslate nohighlight">\([1,2]\)</span>.</strong> Its columns are dependent. The predictions depend only on <span class="math notranslate nohighlight">\(\theta_0+2\theta_1\)</span>, so many different offset-slope pairs give exactly the same predictions at the measured input.</p></li>
+<li><p><strong>The applied-force column of <span class="math notranslate nohighlight">\(X\)</span> is zero.</strong> The coefficient <span class="math notranslate nohighlight">\(1/m\)</span> cannot be identified. Informative free-motion data may identify <span class="math notranslate nohighlight">\(b/m\)</span> and <span class="math notranslate nohighlight">\(k/m\)</span>, but multiplying all three physical parameters by the same positive factor leaves those ratios unchanged.</p></li>
+<li><p><strong>It may fit measurement noise or rely on relationships specific to the training experiment.</strong> Examine residual patterns, data coverage, rank, and physical consistency, then evaluate predictions on separate measurements. For a learned dynamics model, also compare simulated trajectories with an independent experiment.</p></li>
+</ol>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="08-bode-plot-sketching.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Bode plot sketching</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="10-multiple-degrees-of-freedom-systems.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Multiple degrees of freedom systems</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inferring-a-transfer-function-from-a-bode-plot">Inferring a transfer function from a Bode plot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-and-linear-least-squares">Machine learning and linear least squares</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-predictions-and-model-choice">Data, predictions, and model choice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-the-prediction-error">Measure the prediction error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#start-with-a-straight-line">Start with a straight line</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#more-flexible-models-linear-in-the-parameters">More flexible models: linear in the parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#collect-the-measurements-in-matrices">Collect the measurements in matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derive-the-normal-equations">Derive the normal equations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-a-pseudoinverse-and-when-is-the-fit-unique">Why a pseudoinverse, and when is the fit unique?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compute-the-fit-in-matlab">Compute the fit in MATLAB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-the-fit-to-an-equation-of-motion">Connect the fit to an equation of motion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-descent-and-more-complicated-models">Gradient descent and more complicated models</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-whether-the-learned-model-is-useful">Check whether the learned model is useful</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

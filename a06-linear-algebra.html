@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Linear algebra refresher &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea486ef3" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'a06-linear-algebra';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Logarithm rules" href="a05-logarithm-rules.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/book-logo-light.png" class="logo__image only-light" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>
+    <script>document.write(`<img src="_static/book-logo-dark.png" class="logo__image only-dark" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: LTI Fundamentals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Frequency Response</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Coupled Systems</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html">Multiple degrees of freedom systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="a03-complex-numbers.html">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Linear algebra refresher</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/a06-linear-algebra.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Linear algebra refresher</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors-matrices-and-dimensions">Vectors, matrices, and dimensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrix-multiplication-and-coupling">Matrix multiplication and coupling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transposes-inner-products-and-lengths">Transposes, inner products, and lengths</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identity-matrices-inverses-and-determinants">Identity matrices, inverses, and determinants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-independence-bases-and-changes-of-coordinates">Linear independence, bases, and changes of coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#block-matrices-and-state-augmentation">Block matrices and state augmentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eigenvalues-and-eigenvectors">Eigenvalues and eigenvectors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eigendecomposition-and-decoupling">Eigendecomposition and decoupling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetric-matrices-and-the-mechanical-eigenvalue-problem">Symmetric matrices and the mechanical eigenvalue problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-matrix-exponential">The matrix exponential</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-it-solves-the-state-equation">Why it solves the state equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-used-in-this-book">Properties used in this book</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-exponential-using-eigendecomposition">Computing the exponential using eigendecomposition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="linear-algebra-refresher">
+<span id="linear-algebra-reference"></span><h1>Linear algebra refresher<a class="headerlink" href="#linear-algebra-refresher" title="Link to this heading">#</a></h1>
+<p>Vectors and matrices let us describe many coupled variables with one equation. This appendix reviews the linear algebra used in <a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html"><span class="std std-doc">multiple degrees of freedom systems</span></a> and <a class="reference internal" href="11-modal-decomposition.html"><span class="std std-doc">modal decomposition</span></a>, from checking matrix dimensions to interpreting the matrix exponential. The main connection to keep in mind is</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}=A\mathbf{q}
+\quad\Longrightarrow\quad
+\mathbf{q}(t)=e^{At}\mathbf{q}(0).\]</div>
+<p>Eigenvalues and eigenvectors help us understand the structure of this response. We use <span class="math notranslate nohighlight">\(N\)</span> for the number of state variables and <span class="math notranslate nohighlight">\(n\)</span> for the number of mechanical degrees of freedom. For a second-order mechanical system whose state contains positions and velocities, <span class="math notranslate nohighlight">\(N=2n\)</span>.</p>
+<section id="vectors-matrices-and-dimensions">
+<h2>Vectors, matrices, and dimensions<a class="headerlink" href="#vectors-matrices-and-dimensions" title="Link to this heading">#</a></h2>
+<p>A <strong>column vector</strong> collects scalar components into one object. A matrix collects entries into rows and columns:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}=\begin{bmatrix}q_1\\\vdots\\q_N\end{bmatrix}
+\in\mathbb{R}^{N},
+\qquad
+A=\begin{bmatrix}
+a_{11}&amp;\cdots&amp;a_{1N}\\
+\vdots&amp;\ddots&amp;\vdots\\
+a_{N1}&amp;\cdots&amp;a_{NN}
+\end{bmatrix}
+\in\mathbb{R}^{N\times N}.\end{split}\]</div>
+<p>The first dimension is the number of rows, and the second is the number of columns. For a state-space model with <span class="math notranslate nohighlight">\(N\)</span> states, <span class="math notranslate nohighlight">\(m\)</span> inputs, and <span class="math notranslate nohighlight">\(p\)</span> outputs,</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{q}}=A\mathbf{q}+B\mathbf{u},
+\qquad
+\mathbf{y}=C\mathbf{q}+D\mathbf{u},\]</div>
+<p>the dimensions must be</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Object</p></th>
+<th class="head text-left"><p>Size</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{q}\)</span> and <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(N\times1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{u}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(m\times1\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(\mathbf{y}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(p\times1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(A\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(N\times N\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(B\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(N\times m\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(C\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(p\times N\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(D\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(p\times m\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Matrix addition requires matching sizes. Matrix multiplication requires matching <strong>inner dimensions</strong>: if <span class="math notranslate nohighlight">\(P\)</span> is <span class="math notranslate nohighlight">\(r\times k\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> is <span class="math notranslate nohighlight">\(k\times s\)</span>, then <span class="math notranslate nohighlight">\(PQ\)</span> is <span class="math notranslate nohighlight">\(r\times s\)</span>.</p>
+<section id="matrix-multiplication-and-coupling">
+<h3>Matrix multiplication and coupling<a class="headerlink" href="#matrix-multiplication-and-coupling" title="Link to this heading">#</a></h3>
+<p>The <span class="math notranslate nohighlight">\(i\)</span>th component of <span class="math notranslate nohighlight">\(A\mathbf{q}\)</span> is a sum,</p>
+<div class="math notranslate nohighlight">
+\[(A\mathbf{q})_i=\sum_{j=1}^{N}a_{ij}q_j.\]</div>
+<p>Thus, <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A\mathbf{q}\)</span> represents <span class="math notranslate nohighlight">\(N\)</span> scalar equations. An off-diagonal entry <span class="math notranslate nohighlight">\(a_{ij}\)</span>, with <span class="math notranslate nohighlight">\(i\ne j\)</span>, allows the rate of change of <span class="math notranslate nohighlight">\(q_i\)</span> to depend on <span class="math notranslate nohighlight">\(q_j\)</span>. This is how coupling appears in a state matrix. If <span class="math notranslate nohighlight">\(A\)</span> is diagonal, the equations are decoupled in those coordinates.</p>
+<p>Matrix multiplication is associative and distributes over addition, but it is generally <strong>not commutative</strong>:</p>
+<div class="math notranslate nohighlight">
+\[(PQ)R=P(QR),
+\qquad P(Q+R)=PQ+PR,
+\qquad PQ\ne QP\ \text{in general}.\]</div>
+<p>For example,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}P=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix},
+\qquad Q=\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix}
+\quad\Longrightarrow\quad
+PQ=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix},
+\quad QP=\begin{bmatrix}0&amp;0\\0&amp;1\end{bmatrix}.\end{split}\]</div>
+<p>Keep the order of matrix factors when rearranging an expression.</p>
+</section>
+<section id="transposes-inner-products-and-lengths">
+<h3>Transposes, inner products, and lengths<a class="headerlink" href="#transposes-inner-products-and-lengths" title="Link to this heading">#</a></h3>
+<p>The <strong>transpose</strong> <span class="math notranslate nohighlight">\(P^T\)</span> interchanges rows and columns. In particular,</p>
+<div class="math notranslate nohighlight">
+\[(PQ)^T=Q^TP^T.\]</div>
+<p>For real vectors, the inner product <span class="math notranslate nohighlight">\(\mathbf{v}^T\mathbf{w}\)</span> is a scalar, and the Euclidean length is <span class="math notranslate nohighlight">\(\|\mathbf{v}\|=\sqrt{\mathbf{v}^T\mathbf{v}}\)</span>. Nonzero vectors are <strong>orthogonal</strong> if their inner product is zero. A set is <strong>orthonormal</strong> if its vectors are mutually orthogonal and each has length one.</p>
+<p>Eigenvectors may be complex even when a system matrix is real. For complex vectors, use the <strong>conjugate transpose</strong>, <span class="math notranslate nohighlight">\(\mathbf{v}^*=\overline{\mathbf{v}}^{\,T}\)</span>, in the inner product: <span class="math notranslate nohighlight">\(\mathbf{v}^*\mathbf{w}\)</span>. Their length is <span class="math notranslate nohighlight">\(\sqrt{\mathbf{v}^*\mathbf{v}}\)</span>. See the <a class="reference internal" href="a03-complex-numbers.html"><span class="std std-doc">complex numbers appendix</span></a> for a refresher on conjugates.</p>
+</section>
+</section>
+<section id="identity-matrices-inverses-and-determinants">
+<h2>Identity matrices, inverses, and determinants<a class="headerlink" href="#identity-matrices-inverses-and-determinants" title="Link to this heading">#</a></h2>
+<p>The <strong>identity matrix</strong> <span class="math notranslate nohighlight">\(I_N\)</span> has ones on its diagonal and zeros elsewhere. It satisfies <span class="math notranslate nohighlight">\(I_N\mathbf{q}=\mathbf{q}\)</span> and <span class="math notranslate nohighlight">\(I_NA=AI_N=A\)</span>. We usually write <span class="math notranslate nohighlight">\(I\)</span> when its size is clear. A zero matrix, written <span class="math notranslate nohighlight">\(0\)</span>, has all entries equal to zero; its dimensions depend on the surrounding expression.</p>
+<p>A square matrix <span class="math notranslate nohighlight">\(P\)</span> is <strong>invertible</strong>, or <strong>nonsingular</strong>, if a matrix <span class="math notranslate nohighlight">\(P^{-1}\)</span> exists such that</p>
+<div class="math notranslate nohighlight">
+\[P^{-1}P=PP^{-1}=I.\]</div>
+<p>To solve <span class="math notranslate nohighlight">\(P\mathbf{q}=\mathbf{b}\)</span>, multiply on the left by <span class="math notranslate nohighlight">\(P^{-1}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q}=P^{-1}\mathbf{b}.\]</div>
+<p>There is no general operation of dividing by a matrix. The side on which we apply the inverse matters. For invertible square matrices,</p>
+<div class="math notranslate nohighlight">
+\[(PQ)^{-1}=Q^{-1}P^{-1}.\]</div>
+<p>The <strong>determinant</strong> is a scalar associated with a square matrix. For a <span class="math notranslate nohighlight">\(2\times2\)</span> matrix,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc,
+\qquad
+\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}
+=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix},\end{split}\]</div>
+<p>where the inverse formula requires <span class="math notranslate nohighlight">\(ad-bc\ne0\)</span>. In any dimension, a square matrix is invertible exactly when its determinant is nonzero. Useful determinant properties include</p>
+<div class="math notranslate nohighlight">
+\[\det(PQ)=\det(P)\det(Q),
+\qquad
+\det(P^T)=\det(P).\]</div>
+<p>For a diagonal or triangular matrix, the determinant is the product of its diagonal entries. In numerical calculations, solve <span class="math notranslate nohighlight">\(P\mathbf{q}=\mathbf{b}\)</span> with a linear-system solver rather than explicitly forming <span class="math notranslate nohighlight">\(P^{-1}\)</span>; the inverse notation remains useful in derivations.</p>
+</section>
+<section id="linear-independence-bases-and-changes-of-coordinates">
+<h2>Linear independence, bases, and changes of coordinates<a class="headerlink" href="#linear-independence-bases-and-changes-of-coordinates" title="Link to this heading">#</a></h2>
+<p>Vectors <span class="math notranslate nohighlight">\(\mathbf{v}_1,\ldots,\mathbf{v}_N\)</span> are <strong>linearly independent</strong> if</p>
+<div class="math notranslate nohighlight">
+\[\alpha_1\mathbf{v}_1+\cdots+\alpha_N\mathbf{v}_N=0\]</div>
+<p>holds only when every coefficient <span class="math notranslate nohighlight">\(\alpha_i\)</span> is zero. The <strong>rank</strong> of a matrix is the number of independent columns. A square <span class="math notranslate nohighlight">\(N\times N\)</span> matrix has an inverse when its rank is <span class="math notranslate nohighlight">\(N\)</span>.</p>
+<p>A set of <span class="math notranslate nohighlight">\(N\)</span> independent vectors in <span class="math notranslate nohighlight">\(\mathbb{R}^N\)</span> forms a <strong>basis</strong>: every vector in that space has a unique expansion in those basis vectors. Collect them into the columns of <span class="math notranslate nohighlight">\(V\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[V=\begin{bmatrix}\mathbf{v}_1&amp;\cdots&amp;\mathbf{v}_N\end{bmatrix},
+\qquad
+\mathbf{q}=V\mathbf{z}
+=\sum_{i=1}^{N}z_i\mathbf{v}_i,
+\qquad
+\mathbf{z}=V^{-1}\mathbf{q}.\]</div>
+<p>The vectors <span class="math notranslate nohighlight">\(\mathbf{q}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{z}\)</span> describe the same state using different coordinates. The entries of <span class="math notranslate nohighlight">\(\mathbf{z}\)</span> are the coefficients in the new basis. They are generally found using <span class="math notranslate nohighlight">\(V^{-1}\)</span>, not by taking ordinary inner products with the columns of <span class="math notranslate nohighlight">\(V\)</span>. If <span class="math notranslate nohighlight">\(V\)</span> is real and orthonormal, then <span class="math notranslate nohighlight">\(V^{-1}=V^T\)</span>, and the coefficients simplify to <span class="math notranslate nohighlight">\(z_i=\mathbf{v}_i^T\mathbf{q}\)</span>.</p>
+<p>For constant <span class="math notranslate nohighlight">\(V\)</span>, substituting <span class="math notranslate nohighlight">\(\mathbf{q}=V\mathbf{z}\)</span> into the dynamics gives</p>
+<div class="math notranslate nohighlight">
+\[V\dot{\mathbf{z}}=AV\mathbf{z}
+\quad\Longrightarrow\quad
+\dot{\mathbf{z}}=(V^{-1}AV)\mathbf{z}.\]</div>
+<p>The matrices <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(V^{-1}AV\)</span> are <strong>similar</strong>. They describe the same linear dynamics in different bases and have the same eigenvalues.</p>
+</section>
+<section id="block-matrices-and-state-augmentation">
+<h2>Block matrices and state augmentation<a class="headerlink" href="#block-matrices-and-state-augmentation" title="Link to this heading">#</a></h2>
+<p>A <strong>block matrix</strong> groups entries into smaller matrices. Block multiplication follows the usual row-by-column rule, with the order of factors preserved and their dimensions compatible.</p>
+<p>For a mechanical system with <span class="math notranslate nohighlight">\(n\)</span> degrees of freedom,</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{\mathbf{x}}+C\dot{\mathbf{x}}+K\mathbf{x}=B\mathbf{u},\]</div>
+<p>let <span class="math notranslate nohighlight">\(M,C,K\in\mathbb{R}^{n\times n}\)</span> and <span class="math notranslate nohighlight">\(B\in\mathbb{R}^{n\times m}\)</span>, with <span class="math notranslate nohighlight">\(M\)</span> invertible. The augmented state and its dynamics are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}=\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix},
+\qquad
+\dot{\mathbf{q}}=
+\underbrace{\begin{bmatrix}0&amp;I\\-M^{-1}K&amp;-M^{-1}C\end{bmatrix}}_{A_q}
+\begin{bmatrix}\mathbf{x}\\\dot{\mathbf{x}}\end{bmatrix}
++\underbrace{\begin{bmatrix}0\\M^{-1}B\end{bmatrix}}_{B_q}\mathbf{u}.\end{split}\]</div>
+<p>Each block of <span class="math notranslate nohighlight">\(A_q\)</span> is <span class="math notranslate nohighlight">\(n\times n\)</span>, so <span class="math notranslate nohighlight">\(A_q\)</span> is <span class="math notranslate nohighlight">\(2n\times2n\)</span>. Each block of <span class="math notranslate nohighlight">\(B_q\)</span> is <span class="math notranslate nohighlight">\(n\times m\)</span>, so <span class="math notranslate nohighlight">\(B_q\)</span> is <span class="math notranslate nohighlight">\(2n\times m\)</span>. The top block row gives <span class="math notranslate nohighlight">\(\dot{\mathbf{x}}=\dot{\mathbf{x}}\)</span>; the bottom block row gives the acceleration equation obtained by solving the original equation for <span class="math notranslate nohighlight">\(\ddot{\mathbf{x}}\)</span>. Here <span class="math notranslate nohighlight">\(C\)</span> is the damping matrix and <span class="math notranslate nohighlight">\(B\)</span> is the mechanical input matrix.</p>
+</section>
+<section id="eigenvalues-and-eigenvectors">
+<h2>Eigenvalues and eigenvectors<a class="headerlink" href="#eigenvalues-and-eigenvectors" title="Link to this heading">#</a></h2>
+<p>An <strong>eigenvector</strong> of a square matrix <span class="math notranslate nohighlight">\(A\)</span> is a nonzero vector <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> satisfying</p>
+<div class="math notranslate nohighlight">
+\[A\mathbf{v}=\lambda\mathbf{v}.\]</div>
+<p>The scalar <span class="math notranslate nohighlight">\(\lambda\)</span> is its <strong>eigenvalue</strong>. Applying <span class="math notranslate nohighlight">\(A\)</span> to this vector is equivalent to multiplying it by one scalar. Rearranging gives</p>
+<div class="math notranslate nohighlight">
+\[(\lambda I-A)\mathbf{v}=0.\]</div>
+<p>A nonzero solution exists only when <span class="math notranslate nohighlight">\(\lambda I-A\)</span> is singular. Therefore, the eigenvalues are the roots of the <strong>characteristic equation</strong></p>
+<div class="math notranslate nohighlight">
+\[\det(\lambda I-A)=0.\]</div>
+<p>This is the same polynomial equation as <span class="math notranslate nohighlight">\(\det(sI-A)=0\)</span> in the state-space chapter. Its degree is <span class="math notranslate nohighlight">\(N\)</span>, so an <span class="math notranslate nohighlight">\(N\times N\)</span> matrix has <span class="math notranslate nohighlight">\(N\)</span> eigenvalues over <span class="math notranslate nohighlight">\(\mathbb{C}\)</span>, counting repeated roots. To find an eigenvector for a particular root, solve <span class="math notranslate nohighlight">\((A-\lambda I)\mathbf{v}=0\)</span> for a nonzero vector. Multiplying an eigenvector by any nonzero scalar gives another eigenvector for the same eigenvalue.</p>
+<p>For real <span class="math notranslate nohighlight">\(A\)</span>, nonreal eigenvalues and eigenvectors occur in conjugate pairs: if <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span>, then <span class="math notranslate nohighlight">\(A\overline{\mathbf{v}}=\overline{\lambda}\,\overline{\mathbf{v}}\)</span>.</p>
+<section id="eigendecomposition-and-decoupling">
+<h3>Eigendecomposition and decoupling<a class="headerlink" href="#eigendecomposition-and-decoupling" title="Link to this heading">#</a></h3>
+<p>If <span class="math notranslate nohighlight">\(A\)</span> has <span class="math notranslate nohighlight">\(N\)</span> independent eigenvectors, it is <strong>diagonalizable</strong>. Collecting the eigenvector equations gives</p>
+<div class="math notranslate nohighlight">
+\[AV=V\Lambda,
+\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_N),
+\qquad
+A=V\Lambda V^{-1}.\]</div>
+<p>The diagonal matrix <span class="math notranslate nohighlight">\(\Lambda\)</span> plays the same role as <span class="math notranslate nohighlight">\(D\)</span> in the modal decomposition chapter. Using <span class="math notranslate nohighlight">\(\mathbf{z}=V^{-1}\mathbf{q}\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{z}}=\Lambda\mathbf{z},
+\qquad
+\dot z_i=\lambda_i z_i.\]</div>
+<p>Each transformed coordinate evolves independently. Distinct eigenvalues guarantee independent eigenvectors and hence diagonalizability. Repeated eigenvalues require more care: a matrix with repeated eigenvalues may or may not have enough independent eigenvectors. For example, <span class="math notranslate nohighlight">\(\begin{bmatrix}-1&amp;1\\0&amp;-1\end{bmatrix}\)</span> has only one independent eigenvector, whereas <span class="math notranslate nohighlight">\(-I_2\)</span> has two. Both have the repeated eigenvalue <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+</section>
+<section id="symmetric-matrices-and-the-mechanical-eigenvalue-problem">
+<h3>Symmetric matrices and the mechanical eigenvalue problem<a class="headerlink" href="#symmetric-matrices-and-the-mechanical-eigenvalue-problem" title="Link to this heading">#</a></h3>
+<p>A real matrix <span class="math notranslate nohighlight">\(S\)</span> is <strong>symmetric</strong> if <span class="math notranslate nohighlight">\(S^T=S\)</span>. Such a matrix has real eigenvalues and a complete orthonormal eigenvector basis, so <span class="math notranslate nohighlight">\(S=Q\Lambda Q^T\)</span> with <span class="math notranslate nohighlight">\(Q^TQ=I\)</span>.</p>
+<p>A symmetric matrix is <strong>positive definite</strong> if <span class="math notranslate nohighlight">\(\mathbf{w}^TS\mathbf{w}&gt;0\)</span> for every nonzero real vector <span class="math notranslate nohighlight">\(\mathbf{w}\)</span>. Its eigenvalues are then positive. For a mechanical model, these quadratic forms are related to kinetic and elastic potential energy:</p>
+<div class="math notranslate nohighlight">
+\[T=\tfrac12\dot{\mathbf{x}}^TM\dot{\mathbf{x}},
+\qquad
+U=\tfrac12\mathbf{x}^TK\mathbf{x}.\]</div>
+<p>For the undamped equation <span class="math notranslate nohighlight">\(M\ddot{\mathbf{x}}+K\mathbf{x}=0\)</span>, a trial motion <span class="math notranslate nohighlight">\(\mathbf{x}(t)=\boldsymbol{\phi}e^{i\omega t}\)</span> gives the <strong>generalized eigenvalue problem</strong></p>
+<div class="math notranslate nohighlight">
+\[K\boldsymbol{\phi}=\omega^2M\boldsymbol{\phi}
+\quad\Longleftrightarrow\quad
+M^{-1}K\boldsymbol{\phi}=\omega^2\boldsymbol{\phi}.\]</div>
+<p>If <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(K\)</span> are real, symmetric, and positive definite, the generalized eigenvalues <span class="math notranslate nohighlight">\(\mu_i=\omega_i^2\)</span> are positive and the natural angular frequencies are <span class="math notranslate nohighlight">\(\omega_i=\sqrt{\mu_i}\)</span>. The eigenvectors <span class="math notranslate nohighlight">\(\boldsymbol{\phi}_i\)</span> describe displacement mode shapes. Although <span class="math notranslate nohighlight">\(M^{-1}K\)</span> is generally not symmetric, these modes can be chosen <strong>orthonormal with respect to the mass matrix</strong>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\boldsymbol{\phi}_i^TM\boldsymbol{\phi}_j
+=\begin{cases}1,&amp;i=j,\\0,&amp;i\ne j.\end{cases}\end{split}\]</div>
+<p>This differs from ordinary Euclidean orthogonality. The corresponding state-space eigenvalues are <span class="math notranslate nohighlight">\(\lambda=\pm i\omega_i\)</span>. If the structure has unconstrained rigid-body motions, <span class="math notranslate nohighlight">\(K\)</span> can instead be positive semidefinite and zero natural frequencies can occur; the positive-definite assumption excludes those motions.</p>
+</section>
+</section>
+<section id="the-matrix-exponential">
+<h2>The matrix exponential<a class="headerlink" href="#the-matrix-exponential" title="Link to this heading">#</a></h2>
+<p>For a constant square matrix <span class="math notranslate nohighlight">\(A\)</span>, define the <strong>matrix exponential</strong> by the convergent series</p>
+<div class="math notranslate nohighlight" id="equation-eq-appendix-matrix-exponential">
+<span class="eqno">(45)<a class="headerlink" href="#equation-eq-appendix-matrix-exponential" title="Link to this equation">#</a></span>\[e^{At}=\sum_{k=0}^{\infty}\frac{A^kt^k}{k!}
+=I+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots,
+\qquad A^0=I.\]</div>
+<p>The result is an <span class="math notranslate nohighlight">\(N\times N\)</span> matrix. The powers are matrix products, so this operation differs from taking the exponential of each entry. In particular, <span class="math notranslate nohighlight">\(e^{0}=I\)</span>, where <span class="math notranslate nohighlight">\(0\)</span> denotes the zero matrix. For a diagonal matrix, the series simplifies to</p>
+<div class="math notranslate nohighlight">
+\[e^{\Lambda t}=\operatorname{diag}(e^{\lambda_1t},\ldots,e^{\lambda_Nt}).\]</div>
+<p>The series definition applies even when <span class="math notranslate nohighlight">\(A\)</span> is singular or cannot be diagonalized.</p>
+<section id="why-it-solves-the-state-equation">
+<h3>Why it solves the state equation<a class="headerlink" href="#why-it-solves-the-state-equation" title="Link to this heading">#</a></h3>
+<p>Differentiating the series term by term gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{d}{dt}e^{At}
+&amp;=A+A^2t+\frac{A^3t^2}{2!}+\cdots\\
+&amp;=Ae^{At}=e^{At}A.
+\end{aligned}\end{split}\]</div>
+<p>Together with <span class="math notranslate nohighlight">\(e^{A0}=I\)</span>, this shows that</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q}(t)=e^{At}\mathbf{q}_0\]</div>
+<p>satisfies both <span class="math notranslate nohighlight">\(\dot{\mathbf{q}}=A\mathbf{q}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{q}(0)=\mathbf{q}_0\)</span>. The matrix <span class="math notranslate nohighlight">\(\Phi(t)=e^{At}\)</span> is the <strong>state-transition matrix</strong>. Column <span class="math notranslate nohighlight">\(j\)</span> of <span class="math notranslate nohighlight">\(\Phi(t)\)</span> is the response to a unit initial value in state component <span class="math notranslate nohighlight">\(j\)</span>, with every other initial component zero.</p>
+</section>
+<section id="properties-used-in-this-book">
+<h3>Properties used in this book<a class="headerlink" href="#properties-used-in-this-book" title="Link to this heading">#</a></h3>
+<p>For constant <span class="math notranslate nohighlight">\(A\)</span> and real times <span class="math notranslate nohighlight">\(t\)</span> and <span class="math notranslate nohighlight">\(\tau\)</span>, the following identities hold:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property</p></th>
+<th class="head text-left"><p>Identity and meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Initial value</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(e^{A0}=I\)</span>. At the initial time, the state is unchanged.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Successive time intervals</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(e^{At}e^{A\tau}=e^{A(t+\tau)}\)</span>. Propagating twice is equivalent to propagating over the combined interval.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Inverse</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\((e^{At})^{-1}=e^{-At}\)</span>. The exponential is invertible even if <span class="math notranslate nohighlight">\(A\)</span> is singular.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Derivative</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\dfrac{d}{dt}e^{At}=Ae^{At}=e^{At}A\)</span>. The matrix commutes with its own exponential.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Transpose</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\((e^{At})^T=e^{A^Tt}\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Change of basis</p></td>
+<td class="text-left"><p>If <span class="math notranslate nohighlight">\(A=VHV^{-1}\)</span>, then <span class="math notranslate nohighlight">\(e^{At}=Ve^{Ht}V^{-1}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Action on an eigenvector</p></td>
+<td class="text-left"><p>If <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span>, then <span class="math notranslate nohighlight">\(e^{At}\mathbf{v}=e^{\lambda t}\mathbf{v}\)</span>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The familiar scalar rule for the exponential of a sum requires care. For square matrices of the same size, <strong>if <span class="math notranslate nohighlight">\(AB=BA\)</span></strong>, then</p>
+<div class="math notranslate nohighlight">
+\[e^{(A+B)t}=e^{At}e^{Bt}.\]</div>
+<p>This identity generally fails when <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> do not commute. The successive-time identity in the table always holds because <span class="math notranslate nohighlight">\(At\)</span> and <span class="math notranslate nohighlight">\(A\tau\)</span> commute.</p>
+</section>
+<section id="computing-the-exponential-using-eigendecomposition">
+<h3>Computing the exponential using eigendecomposition<a class="headerlink" href="#computing-the-exponential-using-eigendecomposition" title="Link to this heading">#</a></h3>
+<p>If <span class="math notranslate nohighlight">\(A=V\Lambda V^{-1}\)</span>, then <span class="math notranslate nohighlight">\(A^k=V\Lambda^kV^{-1}\)</span>. Substituting into the series gives</p>
+<div class="math notranslate nohighlight">
+\[e^{At}=V\left(I+\Lambda t+\frac{\Lambda^2t^2}{2!}+\cdots\right)V^{-1}
+=Ve^{\Lambda t}V^{-1}.\]</div>
+<p>Consequently,</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{q}(t)=\sum_{i=1}^{N}\alpha_i e^{\lambda_i t}\mathbf{v}_i,
+\qquad
+\begin{bmatrix}\alpha_1&amp;\cdots&amp;\alpha_N\end{bmatrix}^{T}=V^{-1}\mathbf{q}_0.\]</div>
+<p>This is the modal expansion of the initial-state response. Eigenvalues determine time dependence; eigenvectors and the initial state determine how those contributions appear in each state variable.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: Two coupled states</p>
+<p>Consider</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix},
+\qquad
+\mathbf{q}_0=\begin{bmatrix}1\\0\end{bmatrix}.\end{split}\]</div>
+<p>The eigenvalues and one choice of eigenvectors give</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}V=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},
+\qquad
+\Lambda=\begin{bmatrix}-1&amp;0\\0&amp;-3\end{bmatrix},
+\qquad
+V^{-1}=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}.\end{split}\]</div>
+<p>Therefore,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}e^{At}=\frac12\begin{bmatrix}
+e^{-t}+e^{-3t}&amp;e^{-t}-e^{-3t}\\
+e^{-t}-e^{-3t}&amp;e^{-t}+e^{-3t}
+\end{bmatrix},\end{split}\]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{q}(t)
+=\frac12e^{-t}\begin{bmatrix}1\\1\end{bmatrix}
++\frac12e^{-3t}\begin{bmatrix}1\\-1\end{bmatrix}.\end{split}\]</div>
+<p>Both contributions decay. The first has equal components, while the second has opposite components. Although only the first state is initially nonzero, coupling causes the second state to respond as well. At <span class="math notranslate nohighlight">\(t=0\)</span>, the two contributions combine to recover <span class="math notranslate nohighlight">\(\mathbf{q}_0\)</span>.</p>
+</div>
+<div class="example admonition">
+<p class="admonition-title">Example: An exponential without diagonalization</p>
+<p>Let</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A=\begin{bmatrix}-1&amp;1\\0&amp;-1\end{bmatrix}
+=-I+J,
+\qquad
+J=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}.\end{split}\]</div>
+<p>This <span class="math notranslate nohighlight">\(A\)</span> has only one independent eigenvector. However, <span class="math notranslate nohighlight">\(J^2=0\)</span>, so its exponential series stops after the linear term. Because <span class="math notranslate nohighlight">\(-I\)</span> and <span class="math notranslate nohighlight">\(J\)</span> commute,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}e^{At}=e^{-t}e^{Jt}
+=e^{-t}(I+Jt)
+=e^{-t}\begin{bmatrix}1&amp;t\\0&amp;1\end{bmatrix}.\end{split}\]</div>
+<p>The matrix exponential still gives the solution, but a term <span class="math notranslate nohighlight">\(te^{-t}\)</span> appears alongside <span class="math notranslate nohighlight">\(e^{-t}\)</span>. A sum of independent eigenvector contributions alone is insufficient for this matrix.</p>
+</div>
+<p>Every initial-state response approaches zero as <span class="math notranslate nohighlight">\(t\to\infty\)</span> exactly when all eigenvalues of <span class="math notranslate nohighlight">\(A\)</span> have strictly negative real parts. This remains true without diagonalizability: polynomial factors such as <span class="math notranslate nohighlight">\(t\)</span> cannot overcome exponential decay. Eigenvalues on the imaginary axis require more care, since repeated eigenvalues with too few independent eigenvectors can produce growing polynomial factors.</p>
+</section>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition">
+<p class="admonition-title">Knowledge check</p>
+<ol class="arabic simple">
+<li><p>A mechanical system has three degrees of freedom, two inputs, and one output. After stacking positions and velocities into the state, what are the sizes of the state-space matrices <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(C\)</span>, and <span class="math notranslate nohighlight">\(D\)</span>?</p></li>
+<li><p>Why must matrix factors keep their order? If <span class="math notranslate nohighlight">\(P\)</span> and <span class="math notranslate nohighlight">\(Q\)</span> are invertible, what is <span class="math notranslate nohighlight">\((PQ)^{-1}\)</span>?</p></li>
+<li><p>What does <span class="math notranslate nohighlight">\(\det(\lambda I-A)=0\)</span> tell us about the equation <span class="math notranslate nohighlight">\((\lambda I-A)\mathbf{v}=0\)</span>? Why must an eigenvector be nonzero?</p></li>
+<li><p>In <span class="math notranslate nohighlight">\(\mathbf{q}=V\mathbf{z}\)</span>, what do the entries of <span class="math notranslate nohighlight">\(\mathbf{z}\)</span> represent? When may we replace <span class="math notranslate nohighlight">\(V^{-1}\)</span> with <span class="math notranslate nohighlight">\(V^T\)</span>?</p></li>
+<li><p>Does a repeated eigenvalue prevent diagonalization? State the condition that actually determines whether diagonalization is possible.</p></li>
+<li><p>Why is <span class="math notranslate nohighlight">\(e^{At}\)</span> a matrix exponential rather than an entry-by-entry exponential? What are <span class="math notranslate nohighlight">\(e^{A0}\)</span> and <span class="math notranslate nohighlight">\((e^{At})^{-1}\)</span>? Must <span class="math notranslate nohighlight">\(A\)</span> itself be invertible?</p></li>
+<li><p>Under what condition can we use <span class="math notranslate nohighlight">\(e^{(A+B)t}=e^{At}e^{Bt}\)</span>? Why does <span class="math notranslate nohighlight">\(e^{At}e^{A\tau}=e^{A(t+\tau)}\)</span> always hold for constant <span class="math notranslate nohighlight">\(A\)</span>?</p></li>
+<li><p>In the two-coupled-state example, what initial state would excite only the mode with eigenvalue <span class="math notranslate nohighlight">\(-3\)</span>? Write its response.</p></li>
+<li><p>For an undamped mechanical model, distinguish the eigenvalues of <span class="math notranslate nohighlight">\(M^{-1}K\)</span> from those of the augmented state matrix. Assume <span class="math notranslate nohighlight">\(M\)</span> and <span class="math notranslate nohighlight">\(K\)</span> are symmetric and positive definite.</p></li>
+</ol>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions</p>
+<ol class="arabic simple">
+<li><p>There are six states. The matrix sizes are <span class="math notranslate nohighlight">\(A:6\times6\)</span>, <span class="math notranslate nohighlight">\(B:6\times2\)</span>, <span class="math notranslate nohighlight">\(C:1\times6\)</span>, and <span class="math notranslate nohighlight">\(D:1\times2\)</span>. Here <span class="math notranslate nohighlight">\(C\)</span> denotes the output matrix, not the mechanical damping matrix.</p></li>
+<li><p>Matrix multiplication generally does not commute, so reversing factors can change the result. The inverse reverses their order: <span class="math notranslate nohighlight">\((PQ)^{-1}=Q^{-1}P^{-1}\)</span>.</p></li>
+<li><p>The matrix <span class="math notranslate nohighlight">\(\lambda I-A\)</span> is singular, so it has a nonzero null vector satisfying <span class="math notranslate nohighlight">\(A\mathbf{v}=\lambda\mathbf{v}\)</span>. The zero vector satisfies this equation for every <span class="math notranslate nohighlight">\(\lambda\)</span> and therefore cannot identify an eigenvalue or a modal pattern.</p></li>
+<li><p>They are the coefficients of the state in the basis formed by the columns of <span class="math notranslate nohighlight">\(V\)</span>. For a real orthonormal basis, <span class="math notranslate nohighlight">\(V^{-1}=V^T\)</span>.</p></li>
+<li><p>Repetition alone does not prevent diagonalization. An <span class="math notranslate nohighlight">\(N\times N\)</span> matrix is diagonalizable if it has <span class="math notranslate nohighlight">\(N\)</span> independent eigenvectors, including enough independent vectors for each repeated eigenvalue.</p></li>
+<li><p>The defining series uses matrix powers and starts with <span class="math notranslate nohighlight">\(I\)</span>. Thus, <span class="math notranslate nohighlight">\(e^{A0}=I\)</span> and <span class="math notranslate nohighlight">\((e^{At})^{-1}=e^{-At}\)</span>. These hold even if <span class="math notranslate nohighlight">\(A\)</span> is singular.</p></li>
+<li><p>Commutation, <span class="math notranslate nohighlight">\(AB=BA\)</span>, guarantees the factorization. The matrices <span class="math notranslate nohighlight">\(At\)</span> and <span class="math notranslate nohighlight">\(A\tau\)</span> always commute, so the successive-time identity holds.</p></li>
+<li><p>Choose <span class="math notranslate nohighlight">\(\mathbf{q}_0=c[1,-1]^T\)</span>, with <span class="math notranslate nohighlight">\(c\ne0\)</span>. Then <span class="math notranslate nohighlight">\(\mathbf{q}(t)=ce^{-3t}[1,-1]^T\)</span>.</p></li>
+<li><p>The eigenvalues of <span class="math notranslate nohighlight">\(M^{-1}K\)</span> are <span class="math notranslate nohighlight">\(\omega_i^2&gt;0\)</span>, while those of the augmented state matrix are the pairs <span class="math notranslate nohighlight">\(\lambda=\pm i\omega_i\)</span>. Taking the positive square roots gives the natural angular frequencies.</p></li>
+</ol>
+</div>
+<!--
+
+### Connect the result to the matrix exponential
+
+The eigendecomposition also provides a way to compute $e^{At}$. Since $V^{-1}V=I$, powers of $A$ simplify to
+
+```{math}
+A^2=(VDV^{-1})(VDV^{-1})=VD^2V^{-1},
+\qquad
+A^k=VD^kV^{-1}.
+```
+
+Substituting into the matrix exponential series gives
+
+```{math}
+\begin{aligned}
+e^{At}
+&=I+At+\frac{A^2t^2}{2!}+\frac{A^3t^3}{3!}+\cdots\\
+&=V\left(I+Dt+\frac{D^2t^2}{2!}+\frac{D^3t^3}{3!}+\cdots\right)V^{-1}\\
+&=Ve^{Dt}V^{-1}.
+\end{aligned}
+```
+
+Thus, the matrix exponential carries out the same three operations: express the initial state in the eigenvector basis, evolve each coordinate independently, and transform back. This explains the structure hidden in the compact expression $\mathbf{q}(t)=e^{At}\mathbf{q}_0$. -->
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="a05-logarithm-rules.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Logarithm rules</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors-matrices-and-dimensions">Vectors, matrices, and dimensions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#matrix-multiplication-and-coupling">Matrix multiplication and coupling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transposes-inner-products-and-lengths">Transposes, inner products, and lengths</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identity-matrices-inverses-and-determinants">Identity matrices, inverses, and determinants</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-independence-bases-and-changes-of-coordinates">Linear independence, bases, and changes of coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#block-matrices-and-state-augmentation">Block matrices and state augmentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eigenvalues-and-eigenvectors">Eigenvalues and eigenvectors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eigendecomposition-and-decoupling">Eigendecomposition and decoupling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetric-matrices-and-the-mechanical-eigenvalue-problem">Symmetric matrices and the mechanical eigenvalue problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-matrix-exponential">The matrix exponential</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-it-solves-the-state-equation">Why it solves the state equation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-used-in-this-book">Properties used in this book</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-the-exponential-using-eigendecomposition">Computing the exponential using eigendecomposition</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Karen Leung, Jasper Matthe, Jason Xie
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

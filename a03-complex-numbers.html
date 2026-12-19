@@ -2,11 +2,11 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="" >
+<html lang="en" data-content_root="./" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Complex Numbers &#8212; Introduction to Linear Systems for Aerospace Engineers</title>
   
@@ -28,41 +28,44 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/exercise.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea486ef3" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/sphinx_highlight.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js"></script>
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="_static/design-tabs.js"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'a03-complex-numbers';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Modal decomposition" href="08-modal-decomposition.html" />
+    <link rel="next" title="Laplace Transform Reference" href="a04-laplace-transforms.html" />
+    <link rel="prev" title="Modal decomposition" href="11-modal-decomposition.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -101,8 +104,8 @@
          class="form-control"
          name="q"
          id="search-input"
-         placeholder="Search this book..."
-         aria-label="Search this book..."
+         placeholder="Search..."
+         aria-label="Search..."
          autocomplete="off"
          autocorrect="off"
          autocapitalize="off"
@@ -154,8 +157,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>
-    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Introduction to Linear Systems for Aerospace Engineers - Home"/>`);</script>
+    <img src="_static/book-logo-light.png" class="logo__image only-light" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>
+    <script>document.write(`<img src="_static/book-logo-dark.png" class="logo__image only-dark" alt="Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers"/>`);</script>
   
   
 </a></div>
@@ -172,23 +175,32 @@
  </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        
-        <ul class="nav bd-sidenav bd-sidenav__home-link">
-            <li class="toctree-l1">
-                <a class="reference internal" href="intro.html">
-                    Introduction to Linear Systems for Aerospace Engineers
-                </a>
-            </li>
-        </ul>
-        <ul class="current nav bd-sidenav">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 1: LTI Fundamentals</span></p>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="01-introduction.html">Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02-LTI-systems.html">Linear Time-Invariant Systems</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03-laplace.html">The Laplace Transform</a></li>
 <li class="toctree-l1"><a class="reference internal" href="04-transfer-function.html">The Transfer Function</a></li>
 <li class="toctree-l1"><a class="reference internal" href="05-system-properties.html">System response properties</a></li>
-<li class="toctree-l1"><a class="reference internal" href="07-state-space.html">State-space representation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="08-modal-decomposition.html">Modal decomposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-modeling.html">Modeling</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 2: Frequency Response</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="07-frequency-response.html">Frequency response</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-bode-plot-sketching.html">Bode plot sketching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-system-identification.html">System identification</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Module 3: Coupled Systems</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="10-multiple-degrees-of-freedom-systems.html">Multiple degrees of freedom systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-modal-decomposition.html">Modal decomposition</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendices</span></p>
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Complex Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a04-laplace-transforms.html">Laplace Transform Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a05-logarithm-rules.html">Logarithm rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="a06-linear-algebra.html">Linear algebra refresher</a></li>
 </ul>
 
     </div>
@@ -230,53 +242,6 @@
         <div class="header-article-item">
 
 <div class="article-header-buttons">
-
-
-
-
-
-<div class="dropdown dropdown-source-buttons">
-  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
-    <i class="fab fa-github"></i>
-  </button>
-  <ul class="dropdown-menu">
-      
-      
-      
-      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers" target="_blank"
-   class="btn btn-sm btn-source-repository-button dropdown-item"
-   title="Source repository"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="btn__text-container">Repository</span>
-</a>
-</li>
-      
-      
-      
-      
-      <li><a href="https://github.com/UW-CTRL/linear-systems-for-aerospace-engineers/issues/new?title=Issue%20on%20page%20%2Fa03-complex-numbers.html&body=Your%20issue%20content%20here." target="_blank"
-   class="btn btn-sm btn-source-issues-button dropdown-item"
-   title="Open an issue"
-   data-bs-placement="left" data-bs-toggle="tooltip"
->
-  
-
-<span class="btn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="btn__text-container">Open issue</span>
-</a>
-</li>
-      
-  </ul>
-</div>
-
 
 
 
@@ -384,15 +349,22 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-number-basics">Complex number basics</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-of-complex-numbers">Arithmetic of Complex Numbers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">Addition and Subtraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-numbers-and-the-complex-plane">Complex numbers and the complex plane</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-conjugates">Complex conjugates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-in-cartesian-form">Arithmetic in Cartesian form</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">Addition and subtraction</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication">Multiplication</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#division">Division</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observations">Observations</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-of-complex-numbers-in-polar-form">Arithmetic of Complex numbers in Polar Form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-form-and-euler-s-formula">Polar form and Euler’s formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-in-polar-form">Arithmetic in polar form</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication-and-division">Multiplication and division</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#powers-and-square-roots">Powers and square roots</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-to-frequency-response">Connection to frequency response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
 </ul>
             </nav>
         </div>
@@ -405,87 +377,181 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="complex-numbers">
-<h1>Complex Numbers<a class="headerlink" href="#complex-numbers" title="Permalink to this heading">#</a></h1>
-<section id="complex-number-basics">
-<h2>Complex number basics<a class="headerlink" href="#complex-number-basics" title="Permalink to this heading">#</a></h2>
-<p>A complex number <span class="math notranslate nohighlight">\( z \)</span> belongs to the set of all complex numbers <span class="math notranslate nohighlight">\( \mathbb{C} \)</span>, and is given by:</p>
+<h1>Complex Numbers<a class="headerlink" href="#complex-numbers" title="Link to this heading">#</a></h1>
+<p>Complex numbers provide a convenient way to describe oscillation, decay, and phase in linear systems. This appendix reviews the operations used throughout the book, particularly in Laplace transforms and frequency response. The two representations below describe the same number: <strong>Cartesian form</strong> makes its real and imaginary parts explicit, while <strong>polar form</strong> makes its magnitude and angle explicit.</p>
+<section id="complex-numbers-and-the-complex-plane">
+<h2>Complex numbers and the complex plane<a class="headerlink" href="#complex-numbers-and-the-complex-plane" title="Link to this heading">#</a></h2>
+<p>A <strong>complex number</strong> is a number of the form</p>
 <div class="math notranslate nohighlight">
-\[
-z = a + ib, \quad a, b \in \mathbb{R}, \quad i = \sqrt{-1} \: \text{where} \:
-\operatorname{Re}(z) = a, \quad \operatorname{Im}(z) = b.
-\]</div>
-<p>The complex number <span class="math notranslate nohighlight">\( z = a + ib \)</span> can be represented as a point in the complex plane. The following diagram illustrates <span class="math notranslate nohighlight">\( z \)</span> in the first quadrant, showing the real and imaginary components, as well as the modulus <span class="math notranslate nohighlight">\( r \)</span> and argument <span class="math notranslate nohighlight">\( \theta \)</span>.</p>
-<p><img alt="" src="_images/complex_polar.png" /></p>
-<p>The complex number can be rewritten in terms of its modulus and argument:</p>
+\[z=a+ib,
+\qquad a,b\in\mathbb{R},
+\qquad i^2=-1.\]</div>
+<p>The symbol <span class="math notranslate nohighlight">\(i\)</span> is the <strong>imaginary unit</strong>, and the set of complex numbers is denoted by <span class="math notranslate nohighlight">\(\mathbb{C}\)</span>. The real and imaginary parts of <span class="math notranslate nohighlight">\(z\)</span> are</p>
 <div class="math notranslate nohighlight">
-\[
-z = a + ib = r\cos\theta + i r\sin\theta = r (\cos\theta + i\sin\theta) = re^{i\theta}, \:\: \text{where} \:\:
-r = \sqrt{a^2 + b^2}, \quad \theta = \tan^{-1} \left( \frac{b}{a} \right).
-\]</div>
-<p>This is the polar form of the complex number.</p>
+\[\operatorname{Re}(z)=a,
+\qquad \operatorname{Im}(z)=b.\]</div>
+<p>Both parts are real numbers: the imaginary part is <span class="math notranslate nohighlight">\(b\)</span>, rather than <span class="math notranslate nohighlight">\(ib\)</span>. A real number is a special case of a complex number with <span class="math notranslate nohighlight">\(b=0\)</span>.</p>
+<p>We represent <span class="math notranslate nohighlight">\(z=a+ib\)</span> as the point <span class="math notranslate nohighlight">\((a,b)\)</span> in the <strong>complex plane</strong>, with the real part on the horizontal axis and the imaginary part on the vertical axis. Equivalently, we can draw a vector from the origin to that point. Its length is the <strong>magnitude</strong>, or <strong>modulus</strong>, of <span class="math notranslate nohighlight">\(z\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[|z|=\sqrt{a^2+b^2}.\]</div>
+<p>The vector’s angle, measured counterclockwise from the positive real axis, is denoted by <span class="math notranslate nohighlight">\(\angle z\)</span>. It is also called the <strong>argument</strong> of the complex number, or its <strong>phase</strong> when interpreting a frequency response.</p>
+<figure class="align-center" id="fig-appendix-complex-plane">
+<a class="reference internal image-reference" href="_images/complex_polar.png"><img alt="A complex number z equals a plus i b is drawn as a vector in the first quadrant. Its horizontal and vertical components are a and b, its length is r, and its counterclockwise angle from the positive real axis is theta." src="_images/complex_polar.png" style="width: 85%;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 53 </span><span class="caption-text">Cartesian and polar descriptions of the same complex number. The point has coordinates <span class="math notranslate nohighlight">\((a,b)\)</span>, while the vector has length <span class="math notranslate nohighlight">\(r=|z|\)</span> and angle <span class="math notranslate nohighlight">\(\theta=\angle z\)</span>.</span><a class="headerlink" href="#fig-appendix-complex-plane" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 </section>
-<section id="arithmetic-of-complex-numbers">
-<h2>Arithmetic of Complex Numbers<a class="headerlink" href="#arithmetic-of-complex-numbers" title="Permalink to this heading">#</a></h2>
-<p>Let <span class="math notranslate nohighlight">\(z_1 = a_1 + i b_1, \quad z_2 = a_2 + i b_2, \:\: \text{where} \:\:a_1, a_2, b_1, b_2 \in \mathbb{R} \)</span>.</p>
-<section id="addition-and-subtraction">
-<h3>Addition and Subtraction<a class="headerlink" href="#addition-and-subtraction" title="Permalink to this heading">#</a></h3>
-<p>Complex numbers are added and subtracted by combining their real and imaginary components separately:</p>
+<section id="complex-conjugates">
+<h2>Complex conjugates<a class="headerlink" href="#complex-conjugates" title="Link to this heading">#</a></h2>
+<p>The <strong>complex conjugate</strong> of <span class="math notranslate nohighlight">\(z=a+ib\)</span> is</p>
 <div class="math notranslate nohighlight">
-\[
-z_1 \pm z_2 = (a_1 \pm a_2) + i (b_1 \pm b_2).
-\]</div>
+\[\bar z=a-ib.\]</div>
+<p>Geometrically, conjugation reflects the point across the real axis. Multiplying a number by its conjugate gives a nonnegative real number:</p>
+<div class="math notranslate nohighlight">
+\[z\bar z=(a+ib)(a-ib)=a^2+b^2=|z|^2.\]</div>
+<p>This identity is useful for division. Conjugates also let us extract the real and imaginary parts:</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{Re}(z)=\frac{z+\bar z}{2},
+\qquad
+\operatorname{Im}(z)=\frac{z-\bar z}{2i}.\]</div>
+</section>
+<section id="arithmetic-in-cartesian-form">
+<h2>Arithmetic in Cartesian form<a class="headerlink" href="#arithmetic-in-cartesian-form" title="Link to this heading">#</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(z_1=a_1+ib_1\)</span> and <span class="math notranslate nohighlight">\(z_2=a_2+ib_2\)</span>, where all four components are real.</p>
+<section id="addition-and-subtraction">
+<h3>Addition and subtraction<a class="headerlink" href="#addition-and-subtraction" title="Link to this heading">#</a></h3>
+<p>Combine the real parts and imaginary parts separately:</p>
+<div class="math notranslate nohighlight">
+\[z_1\pm z_2=(a_1\pm a_2)+i(b_1\pm b_2).\]</div>
 </section>
 <section id="multiplication">
-<h3>Multiplication<a class="headerlink" href="#multiplication" title="Permalink to this heading">#</a></h3>
-<p>Multiplication of two complex numbers follows the distributive property:</p>
+<h3>Multiplication<a class="headerlink" href="#multiplication" title="Link to this heading">#</a></h3>
+<p>Expand the product using the distributive property, then use <span class="math notranslate nohighlight">\(i^2=-1\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-z_1 z_2 = (a_1 + i b_1)(a_2 + i b_2).
-\]</div>
-<p>Expanding using the distributive property:</p>
-<div class="math notranslate nohighlight">
-\[
-z_1 z_2 = a_1 a_2 + i a_1 b_2 + i b_1 a_2 + i^2 b_1 b_2.
-\]</div>
-<p>Since <span class="math notranslate nohighlight">\( i^2 = -1 \)</span>, we simplify:</p>
-<div class="math notranslate nohighlight">
-\[
-z_1 z_2 = (a_1 a_2 - b_1 b_2) + i (a_1 b_2 + b_1 a_2).
-\]</div>
+\[\begin{split}\begin{aligned}
+z_1z_2
+&amp;=(a_1+ib_1)(a_2+ib_2)\\
+&amp;=(a_1a_2-b_1b_2)+i(a_1b_2+b_1a_2).
+\end{aligned}\end{split}\]</div>
 </section>
 <section id="division">
-<h3>Division<a class="headerlink" href="#division" title="Permalink to this heading">#</a></h3>
-<p>To divide two complex numbers, we multiply the numerator and denominator by the conjugate of the denominator:</p>
+<h3>Division<a class="headerlink" href="#division" title="Link to this heading">#</a></h3>
+<p>For <span class="math notranslate nohighlight">\(z_2\neq0\)</span>, multiply the numerator and denominator by <span class="math notranslate nohighlight">\(\bar z_2\)</span>. The denominator then becomes real:</p>
 <div class="math notranslate nohighlight">
-\[
-\frac{z_1}{z_2} = \frac{a_1 + i b_1}{a_2 + i b_2}.
-\]</div>
-<p>Multiplying by <span class="math notranslate nohighlight">\( \frac{a_2 - i b_2}{a_2 - i b_2} \)</span>:</p>
+\[\begin{split}\begin{aligned}
+\frac{z_1}{z_2}
+&amp;=\frac{z_1\bar z_2}{z_2\bar z_2}
+=\frac{(a_1+ib_1)(a_2-ib_2)}{a_2^2+b_2^2}\\
+&amp;=\frac{a_1a_2+b_1b_2}{a_2^2+b_2^2}
++i\frac{b_1a_2-a_1b_2}{a_2^2+b_2^2}.
+\end{aligned}\end{split}\]</div>
+<div class="example admonition">
+<p class="admonition-title">Example: Dividing two complex numbers</p>
+<p>To express <span class="math notranslate nohighlight">\((1+2i)/(3-i)\)</span> in Cartesian form, multiply by the conjugate <span class="math notranslate nohighlight">\(3+i\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[
-\frac{z_1}{z_2} = \frac{(a_1 + i b_1)(a_2 - i b_2)}{(a_2 + i b_2)(a_2 - i b_2)}.
-\]</div>
-<div class="math notranslate nohighlight">
-\[
-\frac{z_1}{z_2} = \frac{(a_1 + i b_1)(a_2 - i b_2)}{a_2^2 + b_2^2}.
-\]</div>
+\[\frac{1+2i}{3-i}
+=\frac{(1+2i)(3+i)}{(3-i)(3+i)}
+=\frac{1+7i}{10}
+=0.1+0.7i.\]</div>
+</div>
 </section>
-<section id="observations">
-<h3>Observations<a class="headerlink" href="#observations" title="Permalink to this heading">#</a></h3>
-<p>Clearly, other than addition/subtraction, multiplication and division are tedious in cartesian coordinates. Thus it is useful to use the polar form of complex numbers to perform multiplication and division of many complex numbers.</p>
+</section>
+<section id="polar-form-and-euler-s-formula">
+<h2>Polar form and Euler’s formula<a class="headerlink" href="#polar-form-and-euler-s-formula" title="Link to this heading">#</a></h2>
+<p><strong>Euler’s formula</strong> relates complex exponentials to sine and cosine:</p>
+<div class="math notranslate nohighlight">
+\[e^{i\theta}=\cos\theta+i\sin\theta,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta\)</span> is measured in radians. A nonzero complex number can therefore be written in <strong>polar form</strong> as</p>
+<div class="math notranslate nohighlight">
+\[z=r(\cos\theta+i\sin\theta)=re^{i\theta},
+\qquad r=|z|&gt;0.\]</div>
+<p>Comparing with <span class="math notranslate nohighlight">\(z=a+ib\)</span> gives the conversion from polar to Cartesian form:</p>
+<div class="math notranslate nohighlight">
+\[a=r\cos\theta,
+\qquad b=r\sin\theta.\]</div>
+<p>For the reverse conversion, calculate</p>
+<div class="math notranslate nohighlight">
+\[r=\sqrt{a^2+b^2},
+\qquad \theta=\angle z=\operatorname{atan2}(b,a).\]</div>
+<p>The two-argument function <span class="math notranslate nohighlight">\(\operatorname{atan2}(b,a)\)</span> uses the signs of both components to select the correct quadrant. The expression <span class="math notranslate nohighlight">\(\tan^{-1}(b/a)\)</span> alone loses this information and is undefined when <span class="math notranslate nohighlight">\(a=0\)</span>.</p>
+<p>Angles that differ by an integer multiple of <span class="math notranslate nohighlight">\(2\pi\)</span> describe the same number because <span class="math notranslate nohighlight">\(e^{i(\theta+2\pi n)}=e^{i\theta}\)</span>. A common convention is to report a <strong>principal angle</strong> in <span class="math notranslate nohighlight">\((-\pi,\pi]\)</span>. Other conventions are also valid, provided angles are compared consistently. For <span class="math notranslate nohighlight">\(z=0\)</span>, the magnitude is zero and the angle is undefined.</p>
+<div class="example admonition">
+<p class="admonition-title">Example: Choosing the correct quadrant</p>
+<p>For <span class="math notranslate nohighlight">\(z=-1+i\)</span>, the magnitude is <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> and the point lies in the second quadrant. Thus,</p>
+<div class="math notranslate nohighlight">
+\[\angle z=\frac{3\pi}{4},
+\qquad z=\sqrt{2}\,e^{i3\pi/4}.\]</div>
+<p>Using <span class="math notranslate nohighlight">\(\tan^{-1}(1/(-1))=-\pi/4\)</span> would place the point in the fourth quadrant and give the wrong complex number.</p>
+</div>
+</section>
+<section id="arithmetic-in-polar-form">
+<h2>Arithmetic in polar form<a class="headerlink" href="#arithmetic-in-polar-form" title="Link to this heading">#</a></h2>
+<p>Cartesian form is convenient for addition and subtraction. Polar form is often simpler for products, quotients, and powers, especially when a transfer function contains several factors.</p>
+<p>Let <span class="math notranslate nohighlight">\(z_1=r_1e^{i\theta_1}\)</span> and <span class="math notranslate nohighlight">\(z_2=r_2e^{i\theta_2}\)</span> be nonzero complex numbers.</p>
+<section id="multiplication-and-division">
+<h3>Multiplication and division<a class="headerlink" href="#multiplication-and-division" title="Link to this heading">#</a></h3>
+<p>To multiply, multiply the magnitudes and add the angles:</p>
+<div class="math notranslate nohighlight">
+\[z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)}.\]</div>
+<p>To divide, divide the magnitudes and subtract the angles:</p>
+<div class="math notranslate nohighlight">
+\[\frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}.\]</div>
+<p>The angle sums and differences are understood modulo <span class="math notranslate nohighlight">\(2\pi\)</span>; they need not lie in the chosen principal interval until adjusted by a multiple of <span class="math notranslate nohighlight">\(2\pi\)</span>. Conjugation preserves the magnitude and reverses the angle:</p>
+<div class="math notranslate nohighlight">
+\[\bar z=re^{-i\theta}.\]</div>
+</section>
+<section id="powers-and-square-roots">
+<h3>Powers and square roots<a class="headerlink" href="#powers-and-square-roots" title="Link to this heading">#</a></h3>
+<p>For a positive integer <span class="math notranslate nohighlight">\(n\)</span>, raising <span class="math notranslate nohighlight">\(z=re^{i\theta}\)</span> to a power gives</p>
+<div class="math notranslate nohighlight">
+\[z^n=r^ne^{in\theta}.\]</div>
+<p>Conversely, each nonzero complex number has <strong>two square roots</strong>. The solutions of <span class="math notranslate nohighlight">\(w^2=z\)</span> are</p>
+<div class="math notranslate nohighlight">
+\[w_1=\sqrt{r}\,e^{i\theta/2},
+\qquad w_2=-\sqrt{r}\,e^{i\theta/2}.\]</div>
+<p>Their angles differ by <span class="math notranslate nohighlight">\(\pi\)</span>, and squaring either gives <span class="math notranslate nohighlight">\(z\)</span>. For example, <span class="math notranslate nohighlight">\(-4=4e^{i\pi}\)</span> has roots <span class="math notranslate nohighlight">\(2i\)</span> and <span class="math notranslate nohighlight">\(-2i\)</span>. When the notation <span class="math notranslate nohighlight">\(\sqrt{z}\)</span> denotes a single value, it conventionally means the <strong>principal square root</strong>, obtained using the principal angle above and choosing <span class="math notranslate nohighlight">\(w_1\)</span>. Zero has only the square root zero.</p>
 </section>
 </section>
-<section id="arithmetic-of-complex-numbers-in-polar-form">
-<h2>Arithmetic of Complex numbers in Polar Form<a class="headerlink" href="#arithmetic-of-complex-numbers-in-polar-form" title="Permalink to this heading">#</a></h2>
-<p>Multiplication</p>
+<section id="connection-to-frequency-response">
+<h2>Connection to frequency response<a class="headerlink" href="#connection-to-frequency-response" title="Link to this heading">#</a></h2>
+<p>At a particular frequency, evaluating a real-coefficient transfer function at <span class="math notranslate nohighlight">\(s=i\omega\)</span> generally produces a complex number. Write</p>
 <div class="math notranslate nohighlight">
-\[ z_1 z_2 = (a_1 + i b_1)(a_2 + i b_2) = r_1 e^{i \theta_1 } r_2 e^{i \theta_2 } = (r_1 r_2)e^{i (\theta_1 + \theta_2)} \]</div>
-<p>Division</p>
+\[G(i\omega)=M(\omega)e^{i\phi(\omega)},
+\qquad
+M(\omega)=|G(i\omega)|,
+\qquad
+\phi(\omega)=\angle G(i\omega).\]</div>
+<p>Multiplication by the complex sinusoid <span class="math notranslate nohighlight">\(e^{i\omega t}\)</span> then gives</p>
 <div class="math notranslate nohighlight">
-\[ \frac{z_1}{z_2} = \frac{r_1 e^{i \theta_1}}{r_2 e^{i \theta_2}} = \frac{r_1}{r_2}e^{i (\theta_1 - \theta_2)} \]</div>
-<p>Square Root</p>
-<div class="math notranslate nohighlight">
-\[ \sqrt{z} = z^{1/2} = (re^{i \theta})^{1/2} = \sqrt{r} e^{i \theta/2} \]</div>
+\[G(i\omega)e^{i\omega t}
+=M(\omega)e^{i(\omega t+\phi(\omega))}.\]</div>
+<p>The magnitude scales the sinusoid’s amplitude, and the angle shifts its phase. Euler’s formula then lets us recover the real cosine response or the imaginary sine response. This is the complex-number calculation underlying the sinusoidal steady-state result in the <a class="reference internal" href="07-frequency-response.html"><span class="std std-doc">frequency-response chapter</span></a>.</p>
+</section>
+<section id="knowledge-check">
+<h2>Knowledge check<a class="headerlink" href="#knowledge-check" title="Link to this heading">#</a></h2>
+<div class="exercise admonition" id="appendix-complex-knowledge-check">
+
+<p class="admonition-title"><span class="caption-number">Exercise 21 </span> (Knowledge check)</p>
+<section id="exercise-content">
+<ol class="arabic simple">
+<li><p>For <span class="math notranslate nohighlight">\(z=-1+i\sqrt{3}\)</span>, find its complex conjugate, magnitude, and principal angle. Write it in polar form.</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(z_1=2e^{i\pi/3}\)</span> and <span class="math notranslate nohighlight">\(z_2=3e^{-i\pi/6}\)</span>, find the magnitude and angle of <span class="math notranslate nohighlight">\(z_1z_2\)</span>.</p></li>
+<li><p>Use Euler’s formula to simplify <span class="math notranslate nohighlight">\(e^{i\theta}+e^{-i\theta}\)</span>. Why is the result real?</p></li>
+<li><p>A stable real LTI system has <span class="math notranslate nohighlight">\(G(i\omega)=2e^{-i\pi/4}\)</span> at the input frequency. What is its steady-state response to <span class="math notranslate nohighlight">\(3\sin(\omega t)\)</span>?</p></li>
+</ol>
+</section>
+</div>
+<div class="dropdown admonition">
+<p class="admonition-title">Solutions: Knowledge check</p>
+<ol class="arabic simple">
+<li><p><strong><span class="math notranslate nohighlight">\(\bar z=-1-i\sqrt{3}\)</span>, <span class="math notranslate nohighlight">\(|z|=2\)</span>, and <span class="math notranslate nohighlight">\(\angle z=2\pi/3\)</span>.</strong> Thus <span class="math notranslate nohighlight">\(z=2e^{2\pi i/3}\)</span>. Its negative real part and positive imaginary part place it in the second quadrant.</p></li>
+<li><p><strong>The magnitude is <span class="math notranslate nohighlight">\(6\)</span>, and the angle is <span class="math notranslate nohighlight">\(\pi/6\)</span>.</strong> Magnitudes multiply and angles add, so <span class="math notranslate nohighlight">\(z_1z_2=6e^{i\pi/6}\)</span>.</p></li>
+<li><p><strong>The sum is <span class="math notranslate nohighlight">\(2\cos\theta\)</span>.</strong> The imaginary sine terms have opposite signs and cancel because the two exponentials are complex conjugates for real <span class="math notranslate nohighlight">\(\theta\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(6\sin(\omega t-\pi/4)\)</span>.</strong> The magnitude multiplies the input amplitude, and the angle shifts its phase after the transient has decayed.</p></li>
+</ol>
+</div>
 </section>
 </section>
 
@@ -520,13 +586,22 @@ z_1 z_2 = (a_1 a_2 - b_1 b_2) + i (a_1 b_2 + b_1 a_2).
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="08-modal-decomposition.html"
+       href="11-modal-decomposition.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Modal decomposition</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="a04-laplace-transforms.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Laplace Transform Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
@@ -544,15 +619,22 @@ z_1 z_2 = (a_1 a_2 - b_1 b_2) + i (a_1 b_2 + b_1 a_2).
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-number-basics">Complex number basics</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-of-complex-numbers">Arithmetic of Complex Numbers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">Addition and Subtraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-numbers-and-the-complex-plane">Complex numbers and the complex plane</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-conjugates">Complex conjugates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-in-cartesian-form">Arithmetic in Cartesian form</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition-and-subtraction">Addition and subtraction</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication">Multiplication</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#division">Division</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observations">Observations</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-of-complex-numbers-in-polar-form">Arithmetic of Complex numbers in Polar Form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-form-and-euler-s-formula">Polar form and Euler’s formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-in-polar-form">Arithmetic in polar form</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication-and-division">Multiplication and division</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#powers-and-square-roots">Powers and square roots</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#connection-to-frequency-response">Connection to frequency response</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#knowledge-check">Knowledge check</a></li>
 </ul>
   </nav></div>
 
