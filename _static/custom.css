@@ -78,3 +78,9 @@ div.admonition:is(.exercise, .example, .definition, .problem) a {
     color: var(--book-box-accent);
     text-decoration: underline;
 }
+
+/* Source homework diagrams use dark lines on transparent backgrounds. */
+.homework-figure img,
+img.homework-figure {
+    background-color: #fff;
+}

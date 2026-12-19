@@ -146,3 +146,23 @@ M_{\mathrm{dB}}=20n\log_{10}\left(\frac{\omega}{\omega_{\mathrm{ref}}}\right).
 ```
 
 Increasing $\omega$ by a factor of ten increases the logarithm by one, so the magnitude changes by $20n$ dB. This gives a straight line with slope $20n$ dB per decade on a Bode magnitude plot.
+
+## Knowledge check
+
+```{exercise} Knowledge check
+:label: appendix-logarithm-knowledge-check
+
+1. Evaluate $\log_{10}1000$ and $\log_{10}0.01$. How does $\ln x$ differ from $\log_{10}x$?
+2. For $x,y>0$, expand $\log_{10}(100x^2/y)$. Can the same product rule be used to split $\log_{10}(x+y)$?
+3. How many decades separate $2$ and $200$ rad/s? Why can a logarithmic frequency axis not include zero?
+4. What change in decibels corresponds to multiplying an amplitude ratio by $100$? If a magnitude is proportional to $\omega^{-2}$, what is its slope in dB per decade?
+```
+
+:::{admonition} Solutions: Knowledge check
+:class: dropdown
+
+1. **$3$ and $-2$, respectively.** The natural logarithm $\ln x$ uses base $e$, while $\log_{10}x$ uses base ten.
+2. **$2+2\log_{10}x-\log_{10}y$.** There is no rule that replaces the logarithm of a sum with the sum of logarithms.
+3. **Two decades**, since $\log_{10}(200/2)=2$. The real logarithm of zero is undefined, so zero cannot be placed at a finite point on that axis.
+4. **An increase of $40$ dB**, since $20\log_{10}100=40$. A magnitude proportional to $\omega^{-2}$ has slope $-40$ dB per decade.
+:::

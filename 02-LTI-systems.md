@@ -368,6 +368,8 @@ We also want more than a time history for one particular input. Will the system'
 
 In calculus, a useful substitution can turn a difficult integral into a simpler one. A similar strategy motivates our next step: represent signals in a form that makes the operations we need easier to perform. The **Laplace transform** takes us from the time domain to the **$s$-domain**, where convolution becomes multiplication. In the next chapter, we will develop this transform and use it to turn differential equations into algebraic equations, providing a new way to calculate responses and understand system behavior.
 
+## Knowledge check
+
 ```{exercise} Knowledge check
 :label: ch2-knowledge-check
 
@@ -400,49 +402,3 @@ In calculus, a useful substitution can turn a difficult integral into a simpler 
 
 8. **The Laplace transform simplifies calculations and helps reveal system behavior.** It turns convolution into multiplication and constant-coefficient differential equations into algebraic equations.
 :::
-
-## Problems
-
-For the algebraic input-output rules below, treat each equation as a rule defined for all real times $t$. Test the properties for arbitrary input signals, rather than for one particular choice of $u(t)$.
-
-<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 1. -->
-```{problem} Linearity of input-output maps
-:label: ch2-problem-linearity
-
-For each input-output rule below, determine whether the system is **linear** with respect to the input $u(t)$.
-
-1. $x(t)=3u(t)+5$.
-2. $x(t)=[u(t)]^2$.
-3. $x(t)=t\,u(t)$.
-4. $x(t)=3u(t)$.
-
-Justify each answer using homogeneity and additivity, or give a counterexample showing that one of these properties fails.
-```
-
-<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 2. -->
-```{problem} Time invariance of input-output maps
-:label: ch2-problem-time-invariance
-
-For each input-output rule below, determine whether the system is **time-invariant**.
-
-1. $x(t)=3u(t)+5$.
-2. $x(t)=[u(t)]^2$.
-3. $x(t)=t\,u(t)$.
-4. $x(t)=\sin\bigl(u(t)\bigr)$.
-
-Justify each answer by comparing the response to a shifted input $u(t-\tau)$ with the shifted original output $x(t-\tau)$. A time-invariant system must give the same result for every input and every time shift.
-```
-
-<!-- Adapted from AA312_2026/2025 material/hw1_2025.tex, Problem 3. -->
-```{problem} Identifying LTI systems
-:label: ch2-problem-identifying-lti
-
-For each input-output rule below, determine whether the system is **linear and time-invariant (LTI)**.
-
-1. $x(t)=[u(t)]^2-2u(t)$.
-2. $x(t)=5u(t)$.
-3. $x(t)=\lvert u(t)\rvert$.
-4. $x(t)=u(t)\sin t$.
-
-For each LTI system, show that both linearity and time invariance hold. For each system that is not LTI, identify at least one property that fails and demonstrate the failure with a calculation or counterexample.
-```

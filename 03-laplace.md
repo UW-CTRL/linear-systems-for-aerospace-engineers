@@ -6,7 +6,7 @@ The **Laplace transform** represents a time-domain signal $f(t)$ as a function $
 
 ```{figure} figs/laplace-solution-map.svg
 :name: fig-ch3-laplace-solution-map
-:alt: Two routes to the output x(t): evaluate a convolution integral in the time domain, or take the Laplace transforms of the input and impulse response, multiply them in the s-domain to find X(s), and apply the inverse Laplace transform to recover x(t).
+:alt: Two routes to the output x(t). Evaluate a convolution integral in the time domain, or take the Laplace transforms of the input and impulse response, multiply them in the s-domain to find X(s), and apply the inverse Laplace transform to recover x(t).
 :width: 100%
 :align: center
 
@@ -69,6 +69,7 @@ The theorem gives us a practical alternative to evaluating a convolution integra
 
 For an LTI system with zero initial state, this means that the response $x(t)=(u*\tilde{x})(t)$ becomes $X(s)=U(s)\widetilde{X}(s)$, where $\widetilde{X}(s)$ is the transform of the impulse response. As shown in {numref}`fig-ch3-laplace-solution-map`, we transform the input and impulse response, calculate $X(s)$ by multiplication, and apply the inverse transform to recover $x(t)$. We can also obtain $X(s)$ by transforming the governing differential equation and solving the resulting algebraic equation. Both approaches let us work in the $s$-domain before returning to the time response we want to predict.
 
+(worked-examples)=
 ## Worked examples
 
 The following examples illustrate how transform pairs, linearity, and the exponential-shift property let us move between the time domain and the $s$-domain. All time-domain expressions below apply for $t\geq 0$.
@@ -268,6 +269,8 @@ Use the Laplace transform to solve each initial-value problem:
 1. $\ddot{x}+5\dot{x}+6x=0$, with $x(0)=1$ and $\dot{x}(0)=1$.
 2. $\ddot{x}+4\dot{x}+5x=0$, with $x(0)=1$ and $\dot{x}(0)=1$.
 ```
+
+## Knowledge check
 
 ```{exercise} Knowledge check
 :label: ch3-knowledge-check

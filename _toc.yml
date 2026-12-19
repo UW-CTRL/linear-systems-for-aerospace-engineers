@@ -3,18 +3,27 @@
 
 format: jb-book
 root: intro
-chapters:
-- file: 01-introduction
-- file: 02-LTI-systems
-- file: 03-laplace
-- file: 04-transfer-function
-- file: 05-system-properties
-- file: 06-modeling
-- file: 07-frequency-response
-- file: 08-bode-plot-sketching
-- file: 09-system-identification
-- file: 10-state-space
-- file: 11-modal-decomposition
-- file: a03-complex-numbers
-- file: a04-laplace-transforms
-- file: a05-logarithm-rules
+parts:
+- caption: "Module 1: LTI Fundamentals"
+  chapters:
+  - file: 01-introduction
+  - file: 02-LTI-systems
+  - file: 03-laplace
+  - file: 04-transfer-function
+  - file: 05-system-properties
+  - file: 06-modeling
+- caption: "Module 2: Frequency Response"
+  chapters:
+  - file: 07-frequency-response
+  - file: 08-bode-plot-sketching
+  - file: 09-system-identification
+- caption: "Module 3: Coupled Systems"
+  chapters:
+  - file: 10-multiple-degrees-of-freedom-systems
+  - file: 11-modal-decomposition
+- caption: Appendices
+  chapters:
+  - file: a03-complex-numbers
+  - file: a04-laplace-transforms
+  - file: a05-logarithm-rules
+  - file: a06-linear-algebra

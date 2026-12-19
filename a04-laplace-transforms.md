@@ -111,4 +111,24 @@ Rewrite the expression to match the entries above. In particular, factor denomin
 2e^{-2t}\sin(3t).
 ```
 
-The worked examples in [Chapter 3](03-laplace.md#worked-examples) illustrate these techniques.
+The {ref}`worked examples in Chapter 3 <worked-examples>` illustrate these techniques.
+
+## Knowledge check
+
+```{exercise} Knowledge check
+:label: appendix-laplace-table-knowledge-check
+
+1. Use the tables to find the transform of $te^{-2t}$ and its region of convergence. Then invert $6/[(s+1)^2+9]$.
+2. What is the transform of $e^{-(t-2)}H(t-2)$? How does the factor $H(t-2)$ affect the signal?
+3. Write the one-sided Laplace transform of $\ddot{x}(t)$, including the initial displacement and velocity. When may we omit those initial-value terms?
+4. For $F(s)=s/(s^2+4)$, can the final-value theorem justify $\lim_{t\to\infty}f(t)=0$? Check its pole condition and identify $f(t)$.
+```
+
+:::{admonition} Solutions: Knowledge check
+:class: dropdown
+
+1. **$\mathcal{L}\{te^{-2t}\}=1/(s+2)^2$, with $\operatorname{Re}(s)>-2$.** The inverse transform is $2e^{-t}\sin(3t)$ for $t\ge0$, obtained by matching the weighted-sine pair.
+2. **$e^{-2s}/(s+1)$, with $\operatorname{Re}(s)>-1$.** The signal is zero before $t=2$ and then begins the delayed exponential decay.
+3. **$s^2X(s)-sx(0^+)-\dot{x}(0^+)$.** The initial-value terms vanish when both initial displacement and velocity are zero.
+4. **No.** The function $sF(s)=s^2/(s^2+4)$ has poles at $\pm2i$. The signal is $f(t)=\cos(2t)$, which does not approach a constant, despite the finite algebraic limit of $sF(s)$ at zero.
+:::

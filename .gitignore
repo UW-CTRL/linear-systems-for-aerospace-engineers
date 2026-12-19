@@ -1,0 +1,7 @@
+# Generated books can retain removed pages and private material.
+_build/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store

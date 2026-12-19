@@ -220,3 +220,23 @@ G(i\omega)e^{i\omega t}
 ```
 
 The magnitude scales the sinusoid's amplitude, and the angle shifts its phase. Euler's formula then lets us recover the real cosine response or the imaginary sine response. This is the complex-number calculation underlying the sinusoidal steady-state result in the [frequency-response chapter](07-frequency-response.md).
+
+## Knowledge check
+
+```{exercise} Knowledge check
+:label: appendix-complex-knowledge-check
+
+1. For $z=-1+i\sqrt{3}$, find its complex conjugate, magnitude, and principal angle. Write it in polar form.
+2. If $z_1=2e^{i\pi/3}$ and $z_2=3e^{-i\pi/6}$, find the magnitude and angle of $z_1z_2$.
+3. Use Euler's formula to simplify $e^{i\theta}+e^{-i\theta}$. Why is the result real?
+4. A stable real LTI system has $G(i\omega)=2e^{-i\pi/4}$ at the input frequency. What is its steady-state response to $3\sin(\omega t)$?
+```
+
+:::{admonition} Solutions: Knowledge check
+:class: dropdown
+
+1. **$\bar z=-1-i\sqrt{3}$, $|z|=2$, and $\angle z=2\pi/3$.** Thus $z=2e^{2\pi i/3}$. Its negative real part and positive imaginary part place it in the second quadrant.
+2. **The magnitude is $6$, and the angle is $\pi/6$.** Magnitudes multiply and angles add, so $z_1z_2=6e^{i\pi/6}$.
+3. **The sum is $2\cos\theta$.** The imaginary sine terms have opposite signs and cancel because the two exponentials are complex conjugates for real $\theta$.
+4. **$6\sin(\omega t-\pi/4)$.** The magnitude multiplies the input amplitude, and the angle shifts its phase after the transient has decayed.
+:::

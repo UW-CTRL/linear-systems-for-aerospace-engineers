@@ -315,6 +315,8 @@ $$ G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}. $$
 Starting from zero initial state, find its impulse and unit-step responses for the damping regimes described above. Explain how the poles determine the qualitative behavior of each response.
 ```
 
+## Knowledge check
+
 ```{exercise} Knowledge check
 :label: ch4-knowledge-check
 

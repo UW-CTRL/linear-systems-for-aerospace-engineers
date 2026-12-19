@@ -397,3 +397,29 @@ The denominator factors give poles at $p=-3\pm2i$, $p=-4$, and $p=1$. None cance
 :::
 
 This pole test concerns input-output stability. As noted in Chapter 4, canceled modes can remain in the full system's internal dynamics, so BIBO stability of a reduced transfer function does not by itself establish that every internal state response decays.
+
+## Knowledge check
+
+```{exercise} Knowledge check
+:label: ch5-knowledge-check
+
+1. What distinguishes the transient response from the steady-state response? Must the steady-state response be a constant?
+2. A standard underdamped second-order system has poles at $-2\pm3i$. Find $\sigma$, $\omega_d$, $\omega_n$, and $\zeta$. What are its peak time and approximate $2\%$ settling time?
+3. Why is the first time a response enters the $2\%$ band not necessarily its settling time? What two crossing times define the rise-time convention used in this chapter?
+4. For $G(s)=8/(s^2+2s+4)$, find the static gain and the final response to a step of amplitude $3$ from zero initial state. What justifies treating the static gain as a final-value multiplier?
+5. Suppose $X(s)=1/[s(s^2+1)]$. Evaluating $\lim_{s\to0}sX(s)$ gives $1$. Does this establish that $x(t)$ approaches $1$? Check the final-value theorem's condition.
+6. Which of the following causal systems are BIBO stable: $1/(s+2)$, $1/[s(s+2)]$, $1/(s^2+4)$, and $1/(s-1)$? Does observing one bounded output establish BIBO stability?
+7. The transfer function $(s-1)/[(s-1)(s+2)]$ reduces to $1/(s+2)$. What can we conclude about its input-output stability? Does this prove that every internal state response decays?
+```
+
+:::{admonition} Solutions: Knowledge check
+:class: dropdown
+
+1. **The transient dies away; the steady-state response describes the behavior that remains.** The latter can be a constant for a step input or an ongoing sinusoid for a sinusoidal input.
+2. **$\sigma=2$, $\omega_d=3$, $\omega_n=\sqrt{13}$, and $\zeta=2/\sqrt{13}$.** The peak time is $t_p=\pi/3$ s, and the usual settling-time estimate is $t_s\approx4/\sigma=2$ s. The settling-time result is an approximation for the standard model.
+3. **The response must enter the band and stay there.** It may leave again during a later oscillation. The rise time is $t_{90}-t_{10}$, using the first crossings of $90\%$ and $10\%$ of the final value.
+4. **$G(0)=2$, so the final displacement is $3G(0)=6$.** The poles are $-1\pm i\sqrt{3}$, so the transient decays and the final-value theorem applies to this step response.
+5. **No.** Here $sX(s)=1/(s^2+1)$ has imaginary-axis poles, so the theorem does not apply. In fact, $x(t)=1-\cos t$, which keeps oscillating and has no final value.
+6. **Only $1/(s+2)$ is BIBO stable.** The others have a pole at the origin, imaginary-axis poles, or a RHP pole, respectively. BIBO stability requires a bounded output for every bounded input from zero initial state; one bounded response is insufficient.
+7. **The reduced input-output map is BIBO stable.** Cancellation can hide an unstable internal mode at $s=1$, so the reduced transfer function alone does not establish decay of every internal state response.
+:::

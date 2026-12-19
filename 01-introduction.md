@@ -185,6 +185,8 @@ Similarly, the depth and versatility of linear system theory influences how engi
 
 
 
+## Knowledge check
+
 ```{exercise} Knowledge check 
 - As an engineer, why is it important to have a model of the system you are studying?
 - Is a more complex and detailed model always better?
