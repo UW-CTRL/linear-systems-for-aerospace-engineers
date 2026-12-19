@@ -3,7 +3,7 @@
 
 title: Introduction to Linear Systems for Aerospace Engineers
 author: Karen Leung, Jasper Matthe, Jason Xie
-logo: logo.png
+logo: _static/book-logo-light.png
 
 # Publish only the chapters explicitly listed in the public table of contents.
 only_build_toc_files: true
@@ -38,6 +38,12 @@ html:
     - "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"
 
 sphinx:
+  config:
+    html_theme_options:
+      logo:
+        image_light: _static/book-logo-light.png
+        image_dark: _static/book-logo-dark.png
+        alt_text: Airfoil with a sinusoidal trail — Linear Systems for Aerospace Engineers
   local_extensions:
     book_problems: _ext
   extra_extensions:
